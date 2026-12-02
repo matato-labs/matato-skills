@@ -19,23 +19,25 @@ jobs:
     name: matis
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Install Matis release
         env:
           GH_TOKEN: ${{ github.token }}
+          MATIS_VERSION: 0.1.19
+          MATIS_SHA256: 9d66e89799c8ff895584176a45ddcb6190944e7850b38788dce24e7e721c55ed
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/matis"
-          gh release download v0.1.7 --repo "$GITHUB_REPOSITORY_OWNER/matis" \
-            --pattern 'matis-v0.1.7-x86_64-unknown-linux-gnu.tar.gz' \
-            --pattern SHA256SUMS --dir "$RUNNER_TEMP/matis"
           cd "$RUNNER_TEMP/matis"
-          sha256sum --check SHA256SUMS
-          tar -xzf matis-v0.1.7-x86_64-unknown-linux-gnu.tar.gz matis
-          echo "$RUNNER_TEMP/matis" >> "$GITHUB_PATH"
+          package="matis-${MATIS_VERSION}-ubuntu.deb"
+          gh release download "v${MATIS_VERSION}" --repo "$GITHUB_REPOSITORY_OWNER/matis" \
+            --pattern "$package"
+          printf '%s  %s\n' "$MATIS_SHA256" "$package" | sha256sum --check
+          dpkg-deb --extract "$package" .
+          echo "$RUNNER_TEMP/matis/usr/bin" >> "$GITHUB_PATH"
       - name: Analyze and check the project
         shell: bash
         run: |
@@ -48,14 +50,14 @@ jobs:
     name: Pi
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: npm
-      - uses: oven-sh/setup-bun@v2
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
       - run: npm ci
       - run: npm test
       - run: npm run lint
