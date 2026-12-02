@@ -65,7 +65,7 @@ jobs:
 
   ci:
     name: ci
-    if: always()
+    if: ${{ !cancelled() }}
     needs: [matis, pi]
     runs-on: ubuntu-24.04
     steps:
