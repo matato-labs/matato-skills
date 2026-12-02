@@ -1,6 +1,6 @@
 # Matato Skills
 
-A [Pi](https://github.com/earendil-works/pi) package for coding, code review, testing, and code investigation. This repository includes 19 skills and two extensions. It does not include a standalone worker or the Matato web server.
+A [Pi](https://github.com/earendil-works/pi) package for coding, code review, testing, and code investigation. This repository includes 24 skills and two extensions. It does not include a standalone worker or the Matato web server.
 
 ## Install
 
@@ -30,18 +30,23 @@ Use `/skill:<name>` to invoke a skill. Skills marked **Explicit** have `disable-
 | [acceptance-criteria-validation](skills/acceptance-criteria-validation/SKILL.md) | Explicit | Checks acceptance criteria and fixes gaps as a specialist for `change-validation`. |
 | [agent-pr-comment-resolver](skills/agent-pr-comment-resolver/SKILL.md) | Explicit | Resolves actionable `AGENT:` feedback on supplied open PRs labelled `resolve-comments`. Uses a `/tmp` worktree, commits, and pushes changes. |
 | [architecture](skills/architecture/SKILL.md) | Automatic or explicit | Checks how a proposed or implemented change fits the codebase architecture. |
+| [audit](skills/audit/SKILL.md) | Explicit | Audits a repository or subsystem for bugs, safety and data risks, load failures, test gaps, and removable code. Reports findings without making changes. |
 | [break-me](skills/break-me/SKILL.md) | Explicit | Uses subagents to find realistic failure cases, then assigns subagents to fix findings. |
 | [browser-testing](skills/browser-testing/SKILL.md) | Automatic or explicit | Runs a focused local Brave smoke check with the bundled Bun runner and `playwright-cli`. Collects snapshots, a screenshot, console output, and HTTP evidence. |
 | [change-validation](skills/change-validation/SKILL.md) | Explicit | Uses a `/tmp` worktree and sequential fresh-context specialists for acceptance criteria, independent validation, test quality, architecture, and manual mutation testing. |
-| [cli](skills/cli/SKILL.md) | Automatic or explicit | Describes the Projects, Research, and Plans databases and template rules in the Personal Work Notion workspace. It is not a bundled Notion CLI. |
+| [coding](skills/coding/SKILL.md) | Automatic or explicit | Implements, fixes, or refactors code with the smallest complete change and relevant verification. |
 | [deep-dive](skills/deep-dive/SKILL.md) | Explicit | Investigates a precise question about code through subagents and reports evidence. |
+| [diagrams](skills/diagrams/SKILL.md) | Explicit | Investigates system flows and explains them with one or two detailed Mermaid diagrams and source evidence. |
 | [explain](skills/explain/SKILL.md) | Explicit | Explains a topic with `deep-dive`, `why`, evidence, and workflow diagrams. |
 | [explain-extensive](skills/explain-extensive/SKILL.md) | Explicit | Explains a PR, change, or existing code through entry points, domain behavior, outputs, and diagrams. |
+| [gathering](skills/gathering/SKILL.md) | Explicit | Clarifies a rough feature idea one question at a time, then saves an implementation explanation in `/docs/adrs`. |
 | [general-change-review](skills/general-change-validation/SKILL.md) | Explicit | Independently checks a change and fixes findings as a specialist for `change-validation`. |
 | [handoff](skills/handoff/SKILL.md) | Explicit | Summarizes a session into a compact handoff for a new session. |
 | [interactive-pr-comment-resolver](skills/interactive-pr-comment-resolver/SKILL.md) | Explicit | Reviews PR comments one at a time with the user and waits for approval before applying changes. |
 | [mutation-testing-validation](skills/mutation-testing-validation/SKILL.md) | Explicit | Applies and restores one manual mutation at a time, checks whether tests detect it, and improves tests for surviving mutations. |
+| [notion](skills/notion/SKILL.md) | Automatic or explicit | Describes the Projects, Research, and Plans databases and template rules in the Personal Work Notion workspace. It is not a bundled Notion CLI. |
 | [quality-checks-review](skills/quality-check-validation/SKILL.md) | Explicit | Reviews and fixes circular dependencies, complexity, and responsibility or dependency concentration. |
+| [review](skills/review/SKILL.md) | Explicit | Reviews a patch, branch, commit, or pull request for bugs, regressions, missing tests, and unnecessary complexity without making changes. |
 | [testing-quality](skills/testing-quality/SKILL.md) | Automatic or explicit | Checks that a change has meaningful scenario-based tests and reuses existing test patterns. |
 | [verify-me](skills/verify-me/SKILL.md) | Automatic or explicit | Uses subagents to verify only the requested behavior and collect evidence. |
 | [web-search](skills/web-search/SKILL.md) | Automatic or explicit | Searches the Brave Search API and fetches page content with Bun scripts. Requires `BRAVE_API_TOKEN` for search. |
