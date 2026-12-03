@@ -1,6 +1,7 @@
 ---
 name: understand
 description: Explain the architecture, structure, or logic of a project, package, module, file, class, or function with a diagram and short notes. Use when the user wants a mental model of how code fits together or behaves, not a review or an exhaustive walkthrough.
+disable-model-invocation: true
 ---
 
 # Understand
