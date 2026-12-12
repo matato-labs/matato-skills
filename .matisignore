@@ -1,2 +1,5 @@
 # Generated dependency metadata is not source code.
 /package-lock.json
+
+# Matis 0.1.19 reports missing parameter counts for Kotlin fixture lambdas.
+/eval/hard/fixtures/

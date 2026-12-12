@@ -64,6 +64,13 @@ function allowed(name: string, files: Files) {
       name.endsWith(".kt"))
   );
 }
+function changeRole(
+  name: string,
+  valid: boolean,
+): ReturnType<typeof fileChange>["role"] {
+  if (!valid) return "protected";
+  return name === scenario ? "test" : "implementation";
+}
 export function collect(dir: string, files: Files) {
   const updates: Files = {};
   const modifiedInputs: Array<string> = [];
@@ -85,8 +92,7 @@ export function collect(dir: string, files: Files) {
     else updates[name] = data;
     changes.push(
       fileChange(
-        name,
-        !valid ? "protected" : name === scenario ? "test" : "implementation",
+        { file: name, role: changeRole(name, valid) },
         files[name] ?? "",
         data,
       ),
@@ -101,14 +107,14 @@ export function run(files: Files, updates: Files, test: string) {
     );
     for (const name of Object.keys(updates))
       if (!allowed(name, files)) throw new Error("Invalid edit: " + name);
-    const chosen: Files = {};
-    for (const [name, body] of Object.entries({ ...files, ...updates }))
-      if (
-        units.includes(name) ||
-        name.startsWith("offline/") ||
-        extra.includes(name)
-      )
-        chosen[name] = body;
+    const chosen = Object.fromEntries(
+      Object.entries({ ...files, ...updates }).filter(
+        ([name]) =>
+          units.includes(name) ||
+          name.startsWith("offline/") ||
+          extra.includes(name),
+      ),
+    );
     chosen[scenario] = test;
     populate(dir, chosen);
     const res = execute(["bash", "offline/check.sh", ...extra], dir, 120);

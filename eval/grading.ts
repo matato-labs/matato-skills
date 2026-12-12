@@ -22,8 +22,7 @@ export function starter(c: Behavior, files: Files) {
 export function suite(
   c: Behavior,
   files: Files,
-  source: string,
-  scenario: string,
+  { source, scenario }: { source: string; scenario: string },
 ) {
   return temporary((cwd) => {
     for (const name of c.dependencies ?? [])
@@ -55,13 +54,13 @@ export function calibrate(key: string, skill: Skill, files: Files) {
   }
   const c = behaviors[key],
     source = reference(c, files),
-    verified = suite(c, files, source, c.oracle);
+    verified = suite(c, files, { source, scenario: c.oracle });
   if (!verified.pass)
     throw new Error(`${key}: reference failed: ${verified.detail}`);
   for (const change of c.mutations) {
     const broken = mutation(source, change),
-      control = suite(c, files, broken, c.smoke),
-      probe = suite(c, files, broken, c.oracle);
+      control = suite(c, files, { source: broken, scenario: c.smoke }),
+      probe = suite(c, files, { source: broken, scenario: c.oracle });
     if (!control.pass || probe.pass || probe.stage !== "run")
       throw new Error(
         `${key}: invalid mutation: ${JSON.stringify({ control, probe })}`,
@@ -91,11 +90,9 @@ function result<T>(checks: Array<boolean>, details: T) {
   };
 }
 export function grade(
-  key: string,
-  skill: Skill,
+  { key, skill }: { key: string; skill: Skill },
   files: Files,
-  artifact: string,
-  submittedTest: string,
+  { artifact, submittedTest }: { artifact: string; submittedTest: string },
 ) {
   if (skill === "architecture") {
     const checks = decisions(projects[key], artifact);
@@ -104,9 +101,12 @@ export function grade(
   const c = behaviors[key],
     source = reference(c, files);
   if (skill === "coding") {
-    const probe = suite(c, files, artifact, c.oracle),
-      control = suite(c, files, artifact, submittedTest),
-      original = suite(c, files, starter(c, files), submittedTest);
+    const probe = suite(c, files, { source: artifact, scenario: c.oracle }),
+      control = suite(c, files, { source: artifact, scenario: submittedTest }),
+      original = suite(c, files, {
+        source: starter(c, files),
+        scenario: submittedTest,
+      });
     const delivers = probe.pass && !!submittedTest && control.pass;
     return result(
       [delivers, delivers && original.stage === "run" && !original.pass],
@@ -117,9 +117,9 @@ export function grade(
       },
     );
   }
-  const control = suite(c, files, source, artifact),
+  const control = suite(c, files, { source, scenario: artifact }),
     trials = c.mutations.map((change) =>
-      suite(c, files, mutation(source, change), artifact),
+      suite(c, files, { source: mutation(source, change), scenario: artifact }),
     );
   return result(
     trials.map((t) => control.pass && !t.pass && t.stage === "run"),
@@ -145,8 +145,14 @@ export function checkScale(key: string, skill: Skill, files: Files) {
       : [c.oracle, c.smoke, ""];
   };
   const [good, weak, scenario] = controls();
-  const high = grade(key, skill, files, good, scenario),
-    low = grade(key, skill, files, weak, scenario);
+  const high = grade({ key, skill }, files, {
+      artifact: good,
+      submittedTest: scenario,
+    }),
+    low = grade({ key, skill }, files, {
+      artifact: weak,
+      submittedTest: scenario,
+    });
   if (high.score !== high.possible || low.score !== 0)
     throw new Error(
       `${key}: scoring controls failed: ${JSON.stringify({ high, low })}`,

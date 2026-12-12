@@ -118,30 +118,27 @@ function signature(run: Run) {
     ]),
   ]);
 }
+function earlierMatch(path: string, run: Run, startedAt: string) {
+  if (!existsSync(join(path, "manifest.json"))) return null;
+  try {
+    const prev = load(path);
+    const previousStart = prev.manifest.startedAt;
+    if (!previousStart || previousStart >= startedAt) return null;
+    return signature(prev) === signature(run) ? prev : null;
+  } catch {
+    return null;
+  }
+}
 function history(run: Run) {
   const parent = dirname(run.dir);
   const runs = [run];
-  if (!run.manifest.startedAt || run.done.length !== run.keys.length)
-    return runs;
+  const startedAt = run.manifest.startedAt;
+  if (!startedAt || run.done.length !== run.keys.length) return runs;
   for (const entry of readdirSync(parent, { withFileTypes: true })) {
     const path = join(parent, entry.name);
-    if (
-      path === run.dir ||
-      !entry.isDirectory() ||
-      !existsSync(join(path, "manifest.json"))
-    )
-      continue;
-    try {
-      const prev = load(path);
-      if (
-        prev.manifest.startedAt &&
-        prev.manifest.startedAt < run.manifest.startedAt &&
-        signature(prev) === signature(run)
-      )
-        runs.push(prev);
-    } catch {
-      continue;
-    }
+    if (path === run.dir || !entry.isDirectory()) continue;
+    const prev = earlierMatch(path, run, startedAt);
+    if (prev) runs.push(prev);
   }
   return runs.sort((a, b) =>
     (a.manifest.startedAt ?? "").localeCompare(b.manifest.startedAt ?? ""),
@@ -218,67 +215,79 @@ function trend(run: Run) {
     .join("");
   return `<h2>Run history</h2><p>${comparison}</p>${evolution(list)}<table><thead><tr><th>UTC · skill hash</th><th>Points / ${run.skill.max}</th><th>Tokens</th><th>Δ pts</th></tr></thead><tbody>${rows}</tbody></table>${versions(list)}`;
 }
-function metrics(run: Run, key?: string) {
+function measureRow(name: string, x: number, y: number) {
+  return `<tr><td>${name}</td><td>${number.format(x)}</td><td>${number.format(y)}</td><td>${signed(y - x)}</td></tr>`;
+}
+function usageRows(run: Run, keys: Array<string>, key?: string) {
   const a = key ? run.scores[key].baseline.usage : null,
     b = key ? run.scores[key].skill.usage : null;
-  const row = (name: string, x: number, y: number) =>
-    `<tr><td>${name}</td><td>${number.format(x)}</td><td>${number.format(y)}</td><td>${signed(y - x)}</td></tr>`;
   let rows =
-    row(
+    measureRow(
       "Tokens",
       a?.tokens ?? run.baseline.tokens,
       b?.tokens ?? run.skill.tokens,
     ) +
-    row("Turns", a?.turns ?? run.baseline.turns, b?.turns ?? run.skill.turns);
-  const keys = key ? [key] : run.done;
-  if (
-    keys.every((k) =>
-      labels.every((l) => run.scores[k][l].usage.elapsedMs !== undefined),
-    )
-  )
-    rows += row(
+    measureRow(
+      "Turns",
+      a?.turns ?? run.baseline.turns,
+      b?.turns ?? run.skill.turns,
+    );
+  const usages = keys.flatMap((k) =>
+    labels.map((arm) => run.scores[k][arm].usage),
+  );
+  if (usages.every((usage) => usage.elapsedMs !== undefined))
+    rows += measureRow(
       "Seconds",
       Math.round((a?.elapsedMs ?? run.baseline.time) / 1000),
       Math.round((b?.elapsedMs ?? run.skill.time) / 1000),
     );
-  if (
-    keys.every((k) =>
-      labels.every((l) => run.scores[k][l].usage.costUsd !== undefined),
-    )
-  ) {
-    const cost = (arm: Arm) =>
-      keys.reduce(
-        (total, k) => total + (run.scores[k][arm].usage.costUsd ?? 0),
-        0,
-      );
-    rows += row("Pi estimate (USD)", cost("baseline"), cost("skill"));
-  }
-  if (run.manifest.skill !== "architecture") {
-    const pairs = keys.map((k) => readChanges(run.dir, k));
-    if (pairs.every((p) => p !== null)) {
-      const edits = (arm: Arm) =>
-        pairs.flatMap((p) => p[arm]).filter((c) => c.patch);
-      rows += row(
-        "Files changed",
-        edits("baseline").length,
-        edits("skill").length,
-      );
-      for (const role of ["implementation", "test", "protected"] as const) {
-        const count = (arm: Arm, metric: "added" | "removed") =>
-          edits(arm).reduce((n, c) => n + (c.role === role ? c[metric] : 0), 0);
-        for (const metric of ["added", "removed"] as const) {
-          const x = count("baseline", metric),
-            y = count("skill", metric);
-          if (
-            role === "test" ||
-            x + y ||
-            (role === "implementation" && run.manifest.skill === "coding")
-          )
-            rows += row(role + " lines " + metric, x, y);
-        }
-      }
-    }
-  }
+  return rows + costRow(run, keys, usages);
+}
+function costRow(run: Run, keys: Array<string>, usages: Array<Usage>) {
+  if (usages.some((usage) => usage.costUsd === undefined)) return "";
+  const cost = (arm: Arm) =>
+    keys.reduce(
+      (total, k) => total + (run.scores[k][arm].usage.costUsd ?? 0),
+      0,
+    );
+  return measureRow("Pi estimate (USD)", cost("baseline"), cost("skill"));
+}
+const roles = ["implementation", "test", "protected"] as const;
+const lineMetrics = ["added", "removed"] as const;
+type Edits = NonNullable<ReturnType<typeof readChanges>>;
+function lineRows(edits: Edits, skill: Skill, role: (typeof roles)[number]) {
+  const count = (arm: Arm, metric: (typeof lineMetrics)[number]) =>
+    edits[arm].reduce((n, c) => n + (c.role === role ? c[metric] : 0), 0);
+  return lineMetrics
+    .map((metric) => {
+      const x = count("baseline", metric),
+        y = count("skill", metric);
+      if (
+        role === "test" ||
+        x + y ||
+        (role === "implementation" && skill === "coding")
+      )
+        return measureRow(role + " lines " + metric, x, y);
+      return "";
+    })
+    .join("");
+}
+function editRows(run: Run, keys: Array<string>) {
+  const { skill } = run.manifest;
+  if (skill === "architecture") return "";
+  const pairs = keys.map((k) => readChanges(run.dir, k));
+  if (!pairs.every((p) => p !== null)) return "";
+  const changes = (arm: Arm) =>
+    pairs.flatMap((p) => p[arm]).filter((c) => c.patch);
+  const edits = { baseline: changes("baseline"), skill: changes("skill") };
+  return (
+    measureRow("Files changed", edits.baseline.length, edits.skill.length) +
+    roles.map((role) => lineRows(edits, skill, role)).join("")
+  );
+}
+function metrics(run: Run, key?: string) {
+  const keys = key ? [key] : run.done;
+  const rows = usageRows(run, keys, key) + editRows(run, keys);
   return `<table><thead><tr><th>Measure</th><th>No skill</th><th>With skill</th><th>Δ</th></tr></thead><tbody>${rows}</tbody></table>`;
 }
 function detail(run: Run, key: string) {
@@ -356,35 +365,42 @@ function testQuality(run: Run) {
     : "";
   return `<h2>Regression coverage</h2><p>Each point represents a seeded defect caught at runtime by tests that pass on the reference. This measures fault detection, not source-line coverage. A valid variation checks for brittle assertions, not all forms of overtesting.</p>${defectMatrix(run)}<p>✓ detected · × missed. Each row follows the defect order in the case details.</p><table><thead><tr><th>Automated checks</th><th>No skill</th><th>With skill</th></tr></thead><tbody>${all}${valid}</tbody></table>${reviewSummary(run.dir, run.done)}`;
 }
-function overview(run: Run) {
-  const { baseline: a, skill: b, done, keys, scores } = run;
-  const pending = keys.filter((k) => !done.includes(k));
+function lead(a: number, b: number) {
+  if (b === a) return "Equal scores";
+  return b > a ? "With skill leads" : "No skill leads";
+}
+function scoreSummary(run: Run) {
+  const { baseline: a, skill: b, done, scores } = run;
   const wins = done.filter(
     (k) => scores[k].skill.score > scores[k].baseline.score,
   ).length;
   const losses = done.filter(
     (k) => scores[k].skill.score < scores[k].baseline.score,
   ).length;
-  const outcome =
-    b.points === a.points
-      ? "Equal scores"
-      : b.points > a.points
-        ? "With skill leads"
-        : "No skill leads";
   const cost =
     b.tokens === a.tokens
       ? "Token use was equal."
       : `With skill used ${number.format(Math.abs(b.tokens - a.tokens))} ${b.tokens > a.tokens ? "more" : "fewer"} tokens.`;
-  return `<h1>${pending.length ? "Incomplete run" : outcome}</h1>
- ${pending.length ? `<p>Not scored: ${esc(pending.join(", "))}.</p>` : ""}
- ${
-   done.length
-     ? `<p>${done.length} ${done.length === 1 ? "pair" : "pairs"} · With skill: ${wins} won, ${done.length - wins - losses} tied, ${losses} lost. ${cost}</p>
+  return `<p>${done.length} ${done.length === 1 ? "pair" : "pairs"} · With skill: ${wins} won, ${done.length - wins - losses} tied, ${losses} lost. ${cost}</p>`;
+}
+function overview(run: Run) {
+  const { baseline: a, skill: b, done, keys } = run;
+  const pending = keys.filter((k) => !done.includes(k));
+  const title = pending.length ? "Incomplete run" : lead(a.points, b.points);
+  const status = pending.length
+    ? `<p>Not scored: ${esc(pending.join(", "))}.</p>`
+    : "";
+  return `<h1>${title}</h1>
+ ${status}
+ ${done.length ? completedOverview(run, !pending.length) : ""}`;
+}
+function completedOverview(run: Run, complete: boolean) {
+  const { baseline: a, skill: b } = run;
+  const quality = run.manifest.skill === "testing-quality";
+  return `${scoreSummary(run)}
  <div class="legend"><span>No skill</span><span>With skill</span></div>
- <div class="grid"><div><h2>${run.manifest.skill === "testing-quality" ? "Defects detected" : "Points"} / ${b.max}</h2>${bar(a.points, b.points, b.max)}</div><div><h2>Reported tokens</h2>${bar(a.tokens, b.tokens)}</div></div>
- ${run.manifest.skill === "testing-quality" ? testQuality(run) : ""}${!pending.length ? trend(run) : ""}<h2>Effort and scope</h2>${metrics(run)}<p>Δ = with skill minus no skill. Pi cost uses reported usage pricing, not an invoice. Seconds measure model sessions, not grading. Size and time do not determine the winner.</p>`
-     : ""
- }`;
+ <div class="grid"><div><h2>${quality ? "Defects detected" : "Points"} / ${b.max}</h2>${bar(a.points, b.points, b.max)}</div><div><h2>Reported tokens</h2>${bar(a.tokens, b.tokens)}</div></div>
+ ${quality ? testQuality(run) : ""}${complete ? trend(run) : ""}<h2>Effort and scope</h2>${metrics(run)}<p>Δ = with skill minus no skill. Pi cost uses reported usage pricing, not an invoice. Seconds measure model sessions, not grading. Size and time do not determine the winner.</p>`;
 }
 function reproduce(run: Run) {
   const m = run.manifest;

@@ -17,10 +17,14 @@ const help = `Usage: npm run eval -- [--projects DIR] COMMAND
   run SKILL --model PROVIDER/MODEL --out NEW_DIR [--case ID] [--thinking LEVEL] [--timeout SECONDS]
   replay RUN_DIR
 Skills: ${skills.join(", ")}. See eval/protocol.md.`;
-function keysFor(skill: Skill, id?: string) {
+function caseKeys(skill: Skill) {
   const keys = Object.keys(skill === "architecture" ? projects : behaviors);
   if (skill !== "testing-quality") keys.splice(keys.indexOf("pathClasses"), 1);
   if (skill !== "architecture") keys.push(...Object.keys(tasks));
+  return keys;
+}
+function keysFor(skill: Skill, id?: string) {
+  const keys = caseKeys(skill);
   if (id === "quality" && skill === "testing-quality") return qualityCases;
   if (id === "hard" && skill !== "architecture") return Object.keys(tasks);
   if (id === undefined) return keys;
@@ -30,8 +34,8 @@ function keysFor(skill: Skill, id?: string) {
     );
   return [id];
 }
-async function main() {
-  const { positionals, values } = parseArgs({
+function parseCommand() {
+  return parseArgs({
     args: process.argv.slice(2),
     allowPositionals: true,
     options: {
@@ -44,16 +48,10 @@ async function main() {
       timeout: { type: "string" },
     },
   });
-  if (values.help) {
-    console.log(help);
-    return;
-  }
-  const [action, arg] = positionals;
-  const root = resolve(
-    values.projects ??
-      process.env.EVAL_PROJECTS ??
-      join(homedir(), "workspace/projects"),
-  );
+}
+type Options = ReturnType<typeof parseCommand>["values"];
+function validateCommand(positionals: Array<string>, values: Options) {
+  const [action] = positionals;
   const allowed =
     action === "run"
       ? ["case", "model", "out", "thinking", "timeout"]
@@ -64,41 +62,48 @@ async function main() {
     if (name !== "projects" && !allowed.includes(name))
       throw new Error(`Unexpected --${name} for ${action}`);
   if (positionals.length !== (action === "list" ? 1 : 2)) throw new Error(help);
-  if (action === "list") {
-    for (const [key, p] of Object.entries(projects))
-      console.log(
-        key,
-        p.repo,
-        p.sha,
-        skills.filter((s) => keysFor(s).includes(key)).join(", "),
-      );
-    for (const key of Object.keys(tasks))
-      console.log(
-        key,
-        projects.producerCache.repo,
-        pin,
-        "coding, testing-quality (hard)",
-      );
-    return;
-  }
-  if (action === "replay") {
-    replay(resolve(arg), root);
-    return;
-  }
-  const skill = skills.find((s) => s === arg);
-  if (!skill || (action !== "check" && action !== "run")) throw new Error(help);
-  const keys = keysFor(skill, values.case);
-  const timeout = Number(values.timeout ?? 600),
-    thinking = values.thinking ?? "medium";
+}
+function listCases() {
+  for (const [key, p] of Object.entries(projects))
+    console.log(
+      key,
+      p.repo,
+      p.sha,
+      skills.filter((s) => keysFor(s).includes(key)).join(", "),
+    );
+  for (const key of Object.keys(tasks))
+    console.log(
+      key,
+      projects.producerCache.repo,
+      pin,
+      "coding, testing-quality (hard)",
+    );
+}
+function runOptions(skill: Skill, values: Options) {
+  const timeout = Number(values.timeout ?? 600);
+  const thinking = values.thinking ?? "medium";
   if (
-    action === "run" &&
-    (!values.model ||
-      !values.out ||
-      !Number.isSafeInteger(timeout) ||
-      timeout <= 0 ||
-      !["off", "minimal", "low", "medium", "high"].includes(thinking))
+    !values.model ||
+    !values.out ||
+    !Number.isSafeInteger(timeout) ||
+    timeout <= 0
   )
     throw new Error(help);
+  if (!["off", "minimal", "low", "medium", "high"].includes(thinking))
+    throw new Error(help);
+  return {
+    skill,
+    model: values.model,
+    out: resolve(values.out),
+    timeout,
+    thinking,
+  };
+}
+function prepareInputs(
+  { skill, keys }: { skill: Skill; keys: Array<string> },
+  root: string,
+  check: boolean,
+) {
   const inputs = Object.fromEntries(
     keys.map((k) => [
       k,
@@ -116,20 +121,39 @@ async function main() {
       continue;
     }
     calibrate(key, skill, inputs[key]);
-    if (action === "check") checkScale(key, skill, inputs[key]);
+    if (check) checkScale(key, skill, inputs[key]);
     else console.log(`${key}: fixture ready`);
   }
-  if (action === "run" && values.out && values.model)
-    await runPairs(
-      {
-        skill,
-        model: values.model,
-        thinking,
-        timeout,
-        out: resolve(values.out),
-      },
-      inputs,
-    );
+  return inputs;
+}
+function projectRoot(projectsOption?: string) {
+  return resolve(
+    projectsOption ??
+      process.env.EVAL_PROJECTS ??
+      join(homedir(), "workspace/projects"),
+  );
+}
+async function main() {
+  const { positionals, values } = parseCommand();
+  if (values.help) return console.log(help);
+  validateCommand(positionals, values);
+  const [action, arg] = positionals;
+  if (action === "list") return listCases();
+  const root = projectRoot(values.projects);
+  if (action === "replay") return replay(resolve(arg), root);
+  await evaluate({ action, arg }, root, values);
+}
+async function evaluate(
+  { action, arg }: { action: string; arg: string },
+  root: string,
+  values: Options,
+) {
+  const skill = skills.find((s) => s === arg);
+  if (!skill || (action !== "check" && action !== "run")) throw new Error(help);
+  const keys = keysFor(skill, values.case);
+  const options = action === "run" ? runOptions(skill, values) : null;
+  const inputs = prepareInputs({ skill, keys }, root, action === "check");
+  if (options) await runPairs(options, inputs);
 }
 try {
   await main();

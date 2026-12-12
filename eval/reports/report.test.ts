@@ -9,8 +9,10 @@ import { writeReport } from "./report.ts";
 function save(
   dir: string,
   day: number,
-  model = "example/model",
-  complete = true,
+  {
+    model = "example/model",
+    complete = true,
+  }: { model?: string; complete?: boolean } = {},
 ) {
   const path = join(dir, "trial" + day);
   mkdirSync(path);
@@ -100,8 +102,8 @@ describe("Offline comparison", () => {
   test("only complete earlier runs with the same conditions enter history, even after skill changes", () =>
     temporary((dir) => {
       save(dir, 1);
-      save(dir, 2, "other/model");
-      save(dir, 3, undefined, false);
+      save(dir, 2, { model: "other/model" });
+      save(dir, 3, { complete: false });
       save(dir, 5);
       const current = save(dir, 4);
       const html = readFileSync(writeReport(current), "utf8");
@@ -117,7 +119,7 @@ describe("Offline comparison", () => {
   test("an interrupted pair has no verdict", () =>
     temporary((dir) => {
       const html = readFileSync(
-        writeReport(save(dir, 1, undefined, false)),
+        writeReport(save(dir, 1, { complete: false })),
         "utf8",
       );
       expect(html).toContain("Not scored: first");

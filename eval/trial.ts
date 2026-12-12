@@ -57,12 +57,10 @@ function prepare(skill: Skill, key: string, files: Files) {
     prompt: `${task}\nRequirement: ${c.contract}\nThis is a focused project slice. Run: ${run}`,
   };
 }
-export function invoke(
-  work: string,
-  dest: string,
+function invoke(
   args: RunOptions,
-  prompt: string,
-  skillFile?: string,
+  { work, dest }: { work: string; dest: string },
+  { prompt, skillFile }: { prompt: string; skillFile?: string },
 ) {
   const flags = [
     "--offline",
@@ -110,6 +108,30 @@ export function invoke(
     closeSync(stdout);
   }
 }
+type EndMessage = Extract<
+  JsonAgentSessionEvent,
+  { type: "message_end" }
+>["message"];
+type UserMessage = Extract<EndMessage, { role: "user" }>;
+type AssistantMessage = Extract<EndMessage, { role: "assistant" }>;
+
+function skillExpanded({ content }: UserMessage, skill: Skill) {
+  const expected = `<skill name="${skill}"`;
+  return typeof content === "string"
+    ? content.startsWith(expected)
+    : content.some(
+        (block) => block.type === "text" && block.text.startsWith(expected),
+      );
+}
+
+function recordUsage(usage: Usage, message: AssistantMessage) {
+  usage.turns++;
+  if (usage.costUsd !== undefined) usage.costUsd += message.usage.cost.total;
+  usage.tokens += message.usage.totalTokens;
+  usage.provider = message.provider;
+  usage.model = message.model;
+}
+
 export async function readUsage(
   dest: string,
   skill: Skill,
@@ -133,22 +155,10 @@ export async function readUsage(
     const event = JSON.parse(line) as JsonAgentSessionEvent;
     if (event.type !== "message_end") continue;
     const message = event.message;
-    if (message.role === "user") {
-      const expected = `<skill name="${skill}"`;
-      expanded ||=
-        typeof message.content === "string"
-          ? message.content.startsWith(expected)
-          : message.content.some(
-              (b) => b.type === "text" && b.text.startsWith(expected),
-            );
-    }
+    if (message.role === "user") expanded ||= skillExpanded(message, skill);
     if (message.role !== "assistant") continue;
     complete = message.stopReason === "stop";
-    usage.turns++;
-    if (usage.costUsd !== undefined) usage.costUsd += message.usage.cost.total;
-    usage.tokens += message.usage.totalTokens;
-    usage.provider = message.provider;
-    usage.model = message.model;
+    recordUsage(usage, message);
   }
   if (!complete || expanded !== (arm === "skill"))
     throw new Error(
@@ -164,11 +174,8 @@ function artifact(work: string, name: string) {
 }
 export async function capture(
   args: RunOptions,
-  key: string,
-  inputs: Files,
-  dest: string,
-  arm: Arm,
-  skillText: string,
+  { key, inputs }: { key: string; inputs: Files },
+  { dest, arm, skillText }: { dest: string; arm: Arm; skillText: string },
 ) {
   mkdirSync(dest, { recursive: true });
   const files = { ...inputs };
@@ -193,7 +200,7 @@ export async function capture(
       skillFile = join(temp, args.skill, "SKILL.md");
       writeFileSync(skillFile, skillText);
     }
-    invoke(work, dest, args, prompt, skillFile);
+    invoke(args, { work, dest }, { prompt, skillFile });
     if (hard) {
       const { updates, modifiedInputs, changes } = collect(work, files);
       dump(join(dest, "changes.json"), changes);
@@ -226,12 +233,15 @@ export async function capture(
       const changes = [...new Set([task.target, test, ...modifiedInputs])].map(
         (name) =>
           fileChange(
-            name,
-            name === test
-              ? "test"
-              : name === task.target
-                ? "implementation"
-                : "protected",
+            {
+              file: name,
+              role:
+                name === test
+                  ? "test"
+                  : name === task.target
+                    ? "implementation"
+                    : "protected",
+            },
             files[name],
             artifact(work, name),
           ),

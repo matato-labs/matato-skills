@@ -12,8 +12,7 @@ export type FileChange = {
 
 // Diff only the supplied text files. Compiler outputs are not submissions.
 export function fileChange(
-  file: string,
-  role: FileChange["role"],
+  { file, role }: Pick<FileChange, "file" | "role">,
   before: string,
   after: string | null,
 ): FileChange {

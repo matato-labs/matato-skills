@@ -171,13 +171,15 @@ function pathFor(key: string, files: Files, change: Mutation) {
 function qualityTrial(
   key: string,
   files: Files,
-  test: string,
-  change?: Mutation,
+  { test, change }: { test: string; change?: Mutation },
 ) {
   if (!Object.hasOwn(tasks, key)) {
     const c = behaviors[key],
       src = reference(c, files);
-    return suite(c, files, change ? mutation(src, change) : src, test);
+    return suite(c, files, {
+      source: change ? mutation(src, change) : src,
+      scenario: test,
+    });
   }
   const updates = solution(key, files);
   if (change) {
@@ -189,10 +191,13 @@ function qualityTrial(
 }
 export function qualityGrade(key: string, files: Files, test: string) {
   const labels = Object.keys(faults[key]);
-  const correctImplementation = qualityTrial(key, files, test);
-  const alternative = qualityTrial(key, files, test, alternatives[key]);
+  const correctImplementation = qualityTrial(key, files, { test });
+  const alternative = qualityTrial(key, files, {
+    test,
+    change: alternatives[key],
+  });
   const mutants = Object.values(faults[key]).map((change) =>
-    qualityTrial(key, files, test, change),
+    qualityTrial(key, files, { test, change }),
   );
   const score = mutants.filter(
     (m) => correctImplementation.pass && !m.pass && m.stage === "run",
@@ -216,7 +221,7 @@ export function calibrateQuality(key: string, files: Files) {
     throw new Error(key + ": failed quality controls " + JSON.stringify(high));
   const smoke = hard ? files[scenario] : behaviors[key].smoke;
   for (const change of Object.values(faults[key])) {
-    const weak = qualityTrial(key, files, smoke, change);
+    const weak = qualityTrial(key, files, { test: smoke, change });
     if (!weak.pass)
       throw new Error(
         key + ": starter caught fault " + JSON.stringify({ change, weak }),
