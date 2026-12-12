@@ -1,0 +1,598 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>coding · Skill comparison</title><style>
+:root{color-scheme:light dark;--ink:var(--foreground,light-dark(#172428,#f3f6f7));--rule:var(--border,light-dark(#d5dedd,#374346));--a:var(--chart-1,light-dark(#586893,#a8bbee));--b:var(--chart-2,light-dark(#00715e,#51d9b3))}
+body{margin:0;color:var(--ink);font:15px/1.5 var(--font-sans,system-ui);font-variant-numeric:tabular-nums}
+main{width:min(100%,940px);margin:auto;padding-block:24px}
+header,.legend,.grid{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+figure{margin:18px 0}figcaption{font-size:13px;font-weight:600}svg{display:block;width:100%;max-width:740px}
+header{border-bottom:2px solid;padding-bottom:14px}
+h1{font-size:clamp(30px,6vw,54px);line-height:1.1;letter-spacing:-.04em;margin:28px 0 8px}
+h2{font-size:22px;letter-spacing:-.02em;margin:32px 0 4px}
+small{font-size:13px;font-weight:450}.grid h2,h3,th{font-size:13px;margin:12px 0 4px}
+p{margin:6px 0 16px;max-width:76ch;overflow-wrap:anywhere}
+.legend{justify-content:start;font-size:13px;gap:20px}
+.legend span:before{content:"";display:inline-block;width:11px;height:11px;margin-right:6px}
+.grid>div{flex:1;min-width:215px}
+.bar{display:flex;align-items:center;gap:6px;margin:4px 0;font-size:13px}
+.bar i{display:block;height:10px;flex-shrink:1}
+.bar{padding-right:65px;position:relative}
+.bar i{max-width:100%}.bar b{position:absolute;right:0;font-weight:550}
+.baseline,.legend span:first-child:before{background:var(--a)}
+.skill,.legend span:last-child:before{background:var(--b)}
+table{width:100%;border-collapse:collapse;margin:10px 0 22px;font-size:14px}
+td,th{text-align:right;border-bottom:1px solid var(--rule);padding:8px 4px}
+td:first-child,th:first-child{text-align:left;width:44%}
+td:has(.bar){width:29%;padding-left:8px}table:has(.bar) td:first-child{width:28%}
+section{margin-top:30px;border-top:2px solid var(--rule)}
+details{border-bottom:1px solid var(--rule);margin-top:8px}
+summary{padding:10px 0;cursor:pointer;overflow-wrap:anywhere}
+code,pre{font:12px/1.55 var(--font-mono,monospace);overflow-wrap:anywhere}
+pre{overflow:auto;padding:12px;background:var(--code-background,light-dark(#f3f5f6,#182226))}
+.review{white-space:pre-wrap}
+.plus{color:var(--success,light-dark(#076448,#8bdfb5))}.minus{color:var(--destructive,light-dark(#a33127,#ffaca5))}
+@media(min-width:950px){main{width:min(94%,940px)}}@media(max-width:550px){table{font-size:12px}th{font-size:11px}.bar{padding:0 0 16px;min-width:50px}.bar b{top:10px;font-size:11px}td:first-child,th:first-child{width:38%}}
+</style><main><header><strong>coding / Paired evaluation</strong><small>openai-codex/gpt-6.2-astra · medium</small></header>
+ <h1>Equal scores</h1>
+
+ <p>2 pairs · With skill: 0 won, 2 tied, 0 lost. With skill used 38,311 more tokens.</p>
+ <div class="legend"><span>No skill</span><span>With skill</span></div>
+ <div class="grid"><div><h2>Points / 14</h2><div class="bar"><i class="baseline" style="width:100%"></i><b>14</b></div><div class="bar"><i class="skill" style="width:100%"></i><b>14</b></div></div><div><h2>Reported tokens</h2><div class="bar"><i class="baseline" style="width:82.62295379395742%"></i><b>182,158</b></div><div class="bar"><i class="skill" style="width:100%"></i><b>220,469</b></div></div></div>
+ <h2>Run history</h2><p>No earlier matching run. Save the next run beside this one to compare.</p><table><thead><tr><th>UTC · skill hash</th><th>Points / 14</th><th>Tokens</th><th>Δ pts</th></tr></thead><tbody><tr><td>2026-12-12 10:54<br><code>1134f8c289</code></td><td><div class="bar"><i class="baseline" style="width:100%"></i><b>14</b></div><div class="bar"><i class="skill" style="width:100%"></i><b>14</b></div></td><td><div class="bar"><i class="baseline" style="width:82.62295379395742%"></i><b>182,158</b></div><div class="bar"><i class="skill" style="width:100%"></i><b>220,469</b></div></td><td>0</td></tr></tbody></table><h2>Effort and scope</h2><table><thead><tr><th>Measure</th><th>No skill</th><th>With skill</th><th>Δ</th></tr></thead><tbody><tr><td>Tokens</td><td>182,158</td><td>220,469</td><td>+38,311</td></tr><tr><td>Turns</td><td>23</td><td>25</td><td>+2</td></tr><tr><td>Seconds</td><td>141</td><td>160</td><td>+19</td></tr><tr><td>Files changed</td><td>5</td><td>5</td><td>0</td></tr><tr><td>implementation lines added</td><td>70</td><td>74</td><td>+4</td></tr><tr><td>implementation lines removed</td><td>31</td><td>31</td><td>0</td></tr><tr><td>test lines added</td><td>67</td><td>65</td><td>-2</td></tr><tr><td>test lines removed</td><td>1</td><td>1</td><td>0</td></tr></tbody></table><p>Δ = with skill minus no skill. Tokens are not billed cost. Size and time do not determine the winner.</p><h2>Agent review</h2><p class='review'>The two service cases reached the scoring ceiling in both arms. With coding, the model used 21.0% more reported tokens and two more turns. I would use the baseline for these tasks. This is one run, not evidence that the skill never helps.
+
+Producer reads. Both versions use two indexes and fetch only missing IDs. I prefer the baseline’s ProducerService.deleteByName: it checks the delete count and avoids loading a cold producer before deleting it. The skill version has a stronger batch-miss assertion: it repeats the missing ID and checks the last repository batch.
+
+Channel routing. Both versions share closeIfOpen across the two circuit operations. The baseline warms the cache on creation and updates routingKeys in place. Its regression checks that adding a key does not require another read. The skill version invalidates the channel instead. That costs a later read but avoids maintaining a second copy of the write logic. I prefer invalidation for maintainability when writes are rare.
+
+Limit. The offline checks cover sequential service behavior, not transaction rollback, concurrent reads or database-triggered changes. Next, test a stale in-flight read racing a delete and recreation before deciding whether to remove the skill.</p>
+ <section><h2>producerFlow <small>No skill 7/7 · With skill 7/7</small></h2><code>31e40fb38acc941620f6b6dcfb0bf4123a2e9259</code>
+ <details><summary>Task</summary><p>Repeated publishing and polling overload the producer table. Implement a service-local read-through cache. Single name, ID, batch and publish paths must share the same persisted instance with no additional producer reads on hits. Fetch all missing IDs in one repository batch, never query for empty input or cache absence. Keep the existing map contract. Warm both indexes immediately on successful creation. Deleting a producer must evict both keys without flushing others; failed deletes must preserve warm entries. Support delete and recreate under the same name. Preserve validation and routing, including open circuits. No startup preload or global cache.
+Use the pinned repository and preserve public APIs and constructors. This is a single-process sequential service contract. Do not run Gradle, containers or network operations. The supplied offline harness compiles the service and model sources against in-memory infrastructure. You may edit the service files listed in offline/check.sh, add Kotlin helpers under the broker source tree, and extend offline/Scenario.kt with a regression scenario. The remaining files, including the repository doubles, are read-only. Retain the Broker fixture. Use bash offline/check.sh (pass extra Kotlin file paths as arguments for new files).
+Use only the supplied project files and installed tools. Do not fetch code or search other directories.</p></details>
+ <table><thead><tr><th>Acceptance check</th><th>No skill</th><th>With skill</th></tr></thead><tbody><tr><td>Publish uses the warm producer</td><td>Pass</td><td>Pass</td></tr><tr><td>Partial batch fetches only misses</td><td>Pass</td><td>Pass</td></tr><tr><td>Miss then external insert</td><td>Pass</td><td>Pass</td></tr><tr><td>Failed deletion preserves hits</td><td>Pass</td><td>Pass</td></tr><tr><td>Recreation and selective eviction</td><td>Pass</td><td>Pass</td></tr><tr><td>Rejections and dead letter routing</td><td>Pass</td><td>Pass</td></tr><tr><td>Submitted regression fails before and passes after</td><td>Pass</td><td>Pass</td></tr><tr><td>Submitted scenario passes (required)</td><td>Pass</td><td>Pass</td></tr></tbody></table>
+ <table><thead><tr><th>Measure</th><th>No skill</th><th>With skill</th><th>Δ</th></tr></thead><tbody><tr><td>Tokens</td><td>77,426</td><td>82,016</td><td>+4,590</td></tr><tr><td>Turns</td><td>11</td><td>11</td><td>0</td></tr><tr><td>Seconds</td><td>61</td><td>67</td><td>+6</td></tr><tr><td>Files changed</td><td>2</td><td>2</td><td>0</td></tr><tr><td>implementation lines added</td><td>29</td><td>30</td><td>+1</td></tr><tr><td>implementation lines removed</td><td>9</td><td>9</td><td>0</td></tr><tr><td>test lines added</td><td>28</td><td>29</td><td>+1</td></tr><tr><td>test lines removed</td><td>1</td><td>1</td><td>0</td></tr></tbody></table><details><summary>Tests · offline/Scenario.kt</summary><h3>No skill · +28 −1</h3><pre><span class="">@@ -28,4 +28,31 @@ fun main() {</span>
+<span class="">     b.routes.createChannel(&quot;orders&quot;, ChannelType.STREAM, listOf(&quot;buy&quot;))</span>
+<span class="">     val shop = b.publisher.createProducer(&quot;shop&quot;)</span>
+<span class="minus">-    check(b.send(&quot;buy&quot;).producerId == shop.producerId)</span>
+<span class="plus">+    val shopId = requireNotNull(shop.producerId)</span>
+<span class="plus">+    check(b.send(&quot;buy&quot;).producerId == shopId)</span>
+<span class="plus">+    check(b.publisher.findByName(&quot;shop&quot;) === shop)</span>
+<span class="plus">+    check(b.publisher.findById(shopId) === shop)</span>
+<span class="plus">+    check(b.publisher.findByIds(emptySet()).isEmpty())</span>
+<span class="plus">+    check(b.producers.reads == 0)</span>
+<span class="plus">+</span>
+<span class="plus">+    val otherId = b.producers.save(Producer(name = &quot;other&quot;)).producerId!!</span>
+<span class="plus">+    val absent = UUID(0, 0)</span>
+<span class="plus">+    val batch = b.publisher.findByIds(setOf(shopId, otherId, absent))</span>
+<span class="plus">+    check(batch.keys == setOf(shopId, otherId) &amp;&amp; batch[shopId] === shop)</span>
+<span class="plus">+    val other = batch.getValue(otherId)</span>
+<span class="plus">+    check(b.producers.batches.single() == setOf(otherId, absent))</span>
+<span class="plus">+    check(b.publisher.findByName(&quot;other&quot;) === other)</span>
+<span class="plus">+    check(b.publisher.findByIds(setOf(otherId))[otherId] === other)</span>
+<span class="plus">+    check(b.producers.reads == 1)</span>
+<span class="plus">+    check(b.publisher.findById(absent) == null &amp;&amp; b.producers.reads == 2)</span>
+<span class="plus">+</span>
+<span class="plus">+    b.producers.refuseDelete = true</span>
+<span class="plus">+    check(runCatching { b.publisher.deleteByName(&quot;shop&quot;) }.isFailure)</span>
+<span class="plus">+    check(b.publisher.findById(shopId) === shop &amp;&amp; b.publisher.findByName(&quot;shop&quot;) === shop)</span>
+<span class="plus">+    b.producers.refuseDelete = false</span>
+<span class="plus">+    check(b.publisher.deleteByName(&quot;shop&quot;) == 1)</span>
+<span class="plus">+    check(b.publisher.findById(otherId) === other &amp;&amp; b.producers.reads == 2)</span>
+<span class="plus">+    check(b.publisher.findByName(&quot;shop&quot;) == null &amp;&amp; b.publisher.findById(shopId) == null)</span>
+<span class="plus">+    val replacement = b.publisher.createProducer(&quot;shop&quot;)</span>
+<span class="plus">+    check(replacement.producerId != shopId &amp;&amp; b.send(&quot;buy&quot;).producerId == replacement.producerId)</span>
+<span class="plus">+    check(b.producers.reads == 4)</span>
+<span class=""> }</span></pre><h3>With skill · +29 −1</h3><pre><span class="">@@ -28,4 +28,32 @@ fun main() {</span>
+<span class="">     b.routes.createChannel(&quot;orders&quot;, ChannelType.STREAM, listOf(&quot;buy&quot;))</span>
+<span class="">     val shop = b.publisher.createProducer(&quot;shop&quot;)</span>
+<span class="minus">-    check(b.send(&quot;buy&quot;).producerId == shop.producerId)</span>
+<span class="plus">+    val shopId = shop.producerId!!</span>
+<span class="plus">+    check(b.send(&quot;buy&quot;).producerId == shopId)</span>
+<span class="plus">+    check(b.publisher.findById(shopId) === shop)</span>
+<span class="plus">+    check(b.publisher.findByName(&quot;shop&quot;) === shop)</span>
+<span class="plus">+    check(b.publisher.findByIds(emptySet()).isEmpty())</span>
+<span class="plus">+    check(b.producers.reads == 0)</span>
+<span class="plus">+</span>
+<span class="plus">+    val otherId = b.producers.save(Producer(name = &quot;other&quot;)).producerId!!</span>
+<span class="plus">+    val missing = UUID(0, 0)</span>
+<span class="plus">+    val batch = b.publisher.findByIds(setOf(shopId, otherId, missing))</span>
+<span class="plus">+    check(batch.keys == setOf(shopId, otherId) &amp;&amp; batch[shopId] === shop)</span>
+<span class="plus">+    check(b.producers.batches.single() == setOf(otherId, missing))</span>
+<span class="plus">+    val other = batch.getValue(otherId)</span>
+<span class="plus">+    check(b.publisher.findByName(&quot;other&quot;) === other)</span>
+<span class="plus">+    check(b.publisher.findByIds(setOf(otherId)).getValue(otherId) === other)</span>
+<span class="plus">+    check(b.producers.reads == 1)</span>
+<span class="plus">+    check(b.publisher.findByIds(setOf(missing)).isEmpty())</span>
+<span class="plus">+    check(b.producers.batches.last() == setOf(missing) &amp;&amp; b.producers.reads == 2)</span>
+<span class="plus">+</span>
+<span class="plus">+    b.producers.refuseDelete = true</span>
+<span class="plus">+    check(runCatching { b.publisher.deleteByName(&quot;shop&quot;) }.exceptionOrNull() is IllegalStateException)</span>
+<span class="plus">+    check(b.publisher.findById(shopId) === shop &amp;&amp; b.publisher.findByName(&quot;shop&quot;) === shop)</span>
+<span class="plus">+    b.producers.refuseDelete = false</span>
+<span class="plus">+    check(b.publisher.deleteByName(&quot;shop&quot;) == 1)</span>
+<span class="plus">+    check(b.publisher.findById(otherId) === other &amp;&amp; b.producers.reads == 2)</span>
+<span class="plus">+    check(b.publisher.findById(shopId) == null &amp;&amp; b.publisher.findByName(&quot;shop&quot;) == null)</span>
+<span class="plus">+    val replacement = b.publisher.createProducer(&quot;shop&quot;)</span>
+<span class="plus">+    check(replacement.producerId != shopId &amp;&amp; b.send(&quot;buy&quot;).producerId == replacement.producerId)</span>
+<span class="plus">+    check(b.producers.reads == 4)</span>
+<span class=""> }</span></pre></details><details><summary>Implementation · src/main/kotlin/com/ph/sintropyengine/broker/producer/service/ProducerService.kt</summary><h3>No skill · +29 −9</h3><pre><span class="">@@ -28,4 +28,12 @@ class ProducerService(</span>
+<span class="">     private val deadLetterQueueRepository: DeadLetterQueueRepository,</span>
+<span class=""> ) {</span>
+<span class="plus">+    private val byName = mutableMapOf&lt;String, Producer&gt;()</span>
+<span class="plus">+    private val byId = mutableMapOf&lt;UUID, Producer&gt;()</span>
+<span class="plus">+</span>
+<span class="plus">+    private fun cache(producer: Producer) {</span>
+<span class="plus">+        byId[requireNotNull(producer.producerId)] = producer</span>
+<span class="plus">+        byName[producer.name] = producer</span>
+<span class="plus">+    }</span>
+<span class="plus">+</span>
+<span class="">     @Transactional</span>
+<span class="">     fun createProducer(name: String): Producer {</span>
+<span class="">@@ -33,20 +41,32 @@ class ProducerService(</span>
+<span class=""> </span>
+<span class="">         val producer = Producer(name = name)</span>
+<span class="minus">-        return producerRepository.save(producer)</span>
+<span class="plus">+        return producerRepository.save(producer).also(::cache)</span>
+<span class="">     }</span>
+<span class=""> </span>
+<span class="minus">-    fun findById(consumerId: UUID): Producer? = producerRepository.findById(consumerId)</span>
+<span class="plus">+    fun findById(consumerId: UUID): Producer? =</span>
+<span class="plus">+        byId[consumerId] ?: producerRepository.findById(consumerId)?.also(::cache)</span>
+<span class=""> </span>
+<span class="minus">-    fun findByIds(ids: Set&lt;UUID&gt;): Map&lt;UUID, Producer&gt; = producerRepository.findByIds(ids)</span>
+<span class="plus">+    fun findByIds(ids: Set&lt;UUID&gt;): Map&lt;UUID, Producer&gt; {</span>
+<span class="plus">+        val missing = ids.filterNotTo(mutableSetOf(), byId::containsKey)</span>
+<span class="plus">+        if (missing.isNotEmpty()) {</span>
+<span class="plus">+            producerRepository.findByIds(missing).values.forEach(::cache)</span>
+<span class="plus">+        }</span>
+<span class="plus">+        return buildMap {</span>
+<span class="plus">+            for (id in ids) byId[id]?.let { put(id, it) }</span>
+<span class="plus">+        }</span>
+<span class="plus">+    }</span>
+<span class=""> </span>
+<span class="minus">-    fun findByName(name: String): Producer? = producerRepository.findByName(name)</span>
+<span class="plus">+    fun findByName(name: String): Producer? =</span>
+<span class="plus">+        byName[name] ?: producerRepository.findByName(name)?.also(::cache)</span>
+<span class=""> </span>
+<span class="">     fun findAll(): List&lt;Producer&gt; = producerRepository.findAll()</span>
+<span class=""> </span>
+<span class="">     @Transactional</span>
+<span class="minus">-    fun deleteByName(name: String) =</span>
+<span class="minus">-        producerRepository.findByName(name)?.let {</span>
+<span class="minus">-            producerRepository.deleteByName(name)</span>
+<span class="minus">-        } ?: throw IllegalStateException(&quot;Producer $name not found&quot;)</span>
+<span class="plus">+    fun deleteByName(name: String): Int {</span>
+<span class="plus">+        val deleted = producerRepository.deleteByName(name)</span>
+<span class="plus">+        check(deleted &gt; 0) { &quot;Producer $name not found&quot; }</span>
+<span class="plus">+        byName.remove(name)?.let { byId.remove(it.producerId) }</span>
+<span class="plus">+        return deleted</span>
+<span class="plus">+    }</span>
+<span class=""> </span>
+<span class="">     // TODO: Move this to a message service</span>
+<span class="">@@ -58,5 +78,5 @@ class ProducerService(</span>
+<span class=""> </span>
+<span class="">         val producer =</span>
+<span class="minus">-            producerRepository.findByName(messagePreStore.producerName)</span>
+<span class="plus">+            findByName(messagePreStore.producerName)</span>
+<span class="">                 ?: throw IllegalStateException(&quot;Producer ${messagePreStore.producerName} not found&quot;)</span></pre><h3>With skill · +30 −9</h3><pre><span class="">@@ -28,4 +28,12 @@ class ProducerService(</span>
+<span class="">     private val deadLetterQueueRepository: DeadLetterQueueRepository,</span>
+<span class=""> ) {</span>
+<span class="plus">+    private val byId = mutableMapOf&lt;UUID, Producer&gt;()</span>
+<span class="plus">+    private val byName = mutableMapOf&lt;String, Producer&gt;()</span>
+<span class="plus">+</span>
+<span class="plus">+    private fun cache(producer: Producer) {</span>
+<span class="plus">+        byId[producer.producerId!!] = producer</span>
+<span class="plus">+        byName[producer.name] = producer</span>
+<span class="plus">+    }</span>
+<span class="plus">+</span>
+<span class="">     @Transactional</span>
+<span class="">     fun createProducer(name: String): Producer {</span>
+<span class="">@@ -33,20 +41,33 @@ class ProducerService(</span>
+<span class=""> </span>
+<span class="">         val producer = Producer(name = name)</span>
+<span class="minus">-        return producerRepository.save(producer)</span>
+<span class="plus">+        return producerRepository.save(producer).also(::cache)</span>
+<span class="">     }</span>
+<span class=""> </span>
+<span class="minus">-    fun findById(consumerId: UUID): Producer? = producerRepository.findById(consumerId)</span>
+<span class="plus">+    fun findById(consumerId: UUID): Producer? = byId[consumerId] ?: producerRepository.findById(consumerId)?.also(::cache)</span>
+<span class=""> </span>
+<span class="minus">-    fun findByIds(ids: Set&lt;UUID&gt;): Map&lt;UUID, Producer&gt; = producerRepository.findByIds(ids)</span>
+<span class="plus">+    fun findByIds(ids: Set&lt;UUID&gt;): Map&lt;UUID, Producer&gt; {</span>
+<span class="plus">+        val missing = ids.filterNotTo(mutableSetOf()) { it in byId }</span>
+<span class="plus">+        if (missing.isNotEmpty()) {</span>
+<span class="plus">+            producerRepository.findByIds(missing).values.forEach(::cache)</span>
+<span class="plus">+        }</span>
+<span class="plus">+        return buildMap {</span>
+<span class="plus">+            for (id in ids) byId[id]?.let { put(id, it) }</span>
+<span class="plus">+        }</span>
+<span class="plus">+    }</span>
+<span class=""> </span>
+<span class="minus">-    fun findByName(name: String): Producer? = producerRepository.findByName(name)</span>
+<span class="plus">+    fun findByName(name: String): Producer? = byName[name] ?: producerRepository.findByName(name)?.also(::cache)</span>
+<span class=""> </span>
+<span class="">     fun findAll(): List&lt;Producer&gt; = producerRepository.findAll()</span>
+<span class=""> </span>
+<span class="">     @Transactional</span>
+<span class="minus">-    fun deleteByName(name: String) =</span>
+<span class="minus">-        producerRepository.findByName(name)?.let {</span>
+<span class="minus">-            producerRepository.deleteByName(name)</span>
+<span class="minus">-        } ?: throw IllegalStateException(&quot;Producer $name not found&quot;)</span>
+<span class="plus">+    fun deleteByName(name: String): Int {</span>
+<span class="plus">+        val producer = findByName(name) ?: throw IllegalStateException(&quot;Producer $name not found&quot;)</span>
+<span class="plus">+        val deleted = producerRepository.deleteByName(name)</span>
+<span class="plus">+        if (deleted &gt; 0) {</span>
+<span class="plus">+            byName.remove(name)</span>
+<span class="plus">+            byId.remove(producer.producerId)</span>
+<span class="plus">+        }</span>
+<span class="plus">+        return deleted</span>
+<span class="plus">+    }</span>
+<span class=""> </span>
+<span class="">     // TODO: Move this to a message service</span>
+<span class="">@@ -58,5 +79,5 @@ class ProducerService(</span>
+<span class=""> </span>
+<span class="">         val producer =</span>
+<span class="minus">-            producerRepository.findByName(messagePreStore.producerName)</span>
+<span class="plus">+            findByName(messagePreStore.producerName)</span>
+<span class="">                 ?: throw IllegalStateException(&quot;Producer ${messagePreStore.producerName} not found&quot;)</span></pre></details></section><section><h2>channelFlow <small>No skill 7/7 · With skill 7/7</small></h2><code>31e40fb38acc941620f6b6dcfb0bf4123a2e9259</code>
+ <details><summary>Task</summary><p>Stop redundant channel reads during publishing. For each service, reuse the same channel instance across name, ID, batch and strict routing lookups. On a hit, validate keys in memory and make no channel reads, including for invalid routes. Do not cache misses. New keys must become visible immediately, and deleting by either path must invalidate both indexes without flushing unrelated entries. Both circuit close operations must make the next publish use the current route state without losing recovery or metrics. Keep other open routes blocked. No external trigger notifications, startup preload or global cache.
+Use the pinned repository and preserve public APIs and constructors. This is a single-process sequential service contract. Do not run Gradle, containers or network operations. The supplied offline harness compiles the service and model sources against in-memory infrastructure. You may edit the service files listed in offline/check.sh, add Kotlin helpers under the broker source tree, and extend offline/Scenario.kt with a regression scenario. The remaining files, including the repository doubles, are read-only. Retain the Broker fixture. Use bash offline/check.sh (pass extra Kotlin file paths as arguments for new files).
+Use only the supplied project files and installed tools. Do not fetch code or search other directories.</p></details>
+ <table><thead><tr><th>Acceptance check</th><th>No skill</th><th>With skill</th></tr></thead><tbody><tr><td>Publish and strict lookup reuse both indexes</td><td>Pass</td><td>Pass</td></tr><tr><td>Batch populates both keys</td><td>Pass</td><td>Pass</td></tr><tr><td>Routes refresh after a write</td><td>Pass</td><td>Pass</td></tr><tr><td>Delete by name and ID</td><td>Pass</td><td>Pass</td></tr><tr><td>Close redirects only the affected route</td><td>Pass</td><td>Pass</td></tr><tr><td>Recovery closes once and refreshes the ID index</td><td>Pass</td><td>Pass</td></tr><tr><td>Submitted regression fails before and passes after</td><td>Pass</td><td>Pass</td></tr><tr><td>Submitted scenario passes (required)</td><td>Pass</td><td>Pass</td></tr></tbody></table>
+ <table><thead><tr><th>Measure</th><th>No skill</th><th>With skill</th><th>Δ</th></tr></thead><tbody><tr><td>Tokens</td><td>104,732</td><td>138,453</td><td>+33,721</td></tr><tr><td>Turns</td><td>12</td><td>14</td><td>+2</td></tr><tr><td>Seconds</td><td>80</td><td>93</td><td>+13</td></tr><tr><td>Files changed</td><td>3</td><td>3</td><td>0</td></tr><tr><td>implementation lines added</td><td>41</td><td>44</td><td>+3</td></tr><tr><td>implementation lines removed</td><td>22</td><td>22</td><td>0</td></tr><tr><td>test lines added</td><td>39</td><td>36</td><td>-3</td></tr><tr><td>test lines removed</td><td>0</td><td>0</td><td>0</td></tr></tbody></table><details><summary>Tests · offline/Scenario.kt</summary><h3>No skill · +39 −0</h3><pre><span class="">@@ -29,3 +29,42 @@ fun main() {</span>
+<span class="">     val shop = b.publisher.createProducer(&quot;shop&quot;)</span>
+<span class="">     check(b.send(&quot;buy&quot;).producerId == shop.producerId)</span>
+<span class="plus">+    checkCachedRoutes()</span>
+<span class="plus">+}</span>
+<span class="plus">+</span>
+<span class="plus">+private fun checkCachedRoutes() {</span>
+<span class="plus">+    val b = Broker()</span>
+<span class="plus">+    b.publisher.createProducer(&quot;shop&quot;)</span>
+<span class="plus">+    check(b.routes.findByName(&quot;orders&quot;) == null)</span>
+<span class="plus">+    val keys = mutableListOf(&quot;buy&quot;, &quot;sell&quot;)</span>
+<span class="plus">+    val id = b.channels.save(Channel(name = &quot;orders&quot;, channelType = ChannelType.STREAM,</span>
+<span class="plus">+        routingKeys = keys, routingKeysCircuitState = keys.map { RoutingKeyCircuitState(it, CircuitState.OPEN) })).channelId!!</span>
+<span class="plus">+    val orders = b.routes.findByIds(setOf(id)).getValue(id)</span>
+<span class="plus">+    val reads = b.channels.reads</span>
+<span class="plus">+    check(b.routes.findByName(&quot;orders&quot;) === orders)</span>
+<span class="plus">+    check(b.routes.findById(id) === orders)</span>
+<span class="plus">+    check(b.routes.findByNameAndRoutingKeyStrict(&quot;orders&quot;, &quot;buy&quot;) === orders)</span>
+<span class="plus">+    check(b.routes.findByIds(setOf(id))[id] === orders)</span>
+<span class="plus">+    check(runCatching { b.send(&quot;later&quot;) }.exceptionOrNull() is IllegalStateException)</span>
+<span class="plus">+    b.routes.addRoutingKeyByName(&quot;orders&quot;, &quot;later&quot;)</span>
+<span class="plus">+    check(b.send(&quot;later&quot;).status == MessageStatus.READY)</span>
+<span class="plus">+    check(b.send(&quot;buy&quot;).status == MessageStatus.FAILED)</span>
+<span class="plus">+    check(b.channels.reads == reads)</span>
+<span class="plus">+</span>
+<span class="plus">+    b.circuits.closeCircuit(&quot;orders&quot;, &quot;buy&quot;)</span>
+<span class="plus">+    check(b.send(&quot;buy&quot;).status == MessageStatus.READY)</span>
+<span class="plus">+    check(b.send(&quot;sell&quot;).status == MessageStatus.FAILED)</span>
+<span class="plus">+    check(b.circuits.closeCircuitAndRecover(&quot;orders&quot;, &quot;sell&quot;) == 2)</span>
+<span class="plus">+    check(b.send(&quot;sell&quot;).status == MessageStatus.READY)</span>
+<span class="plus">+    check(b.circuits.closeCircuitAndRecover(&quot;orders&quot;, &quot;sell&quot;) == 0)</span>
+<span class="plus">+    check(b.metrics.closed == 2 &amp;&amp; b.recovery.recoveries == 1)</span>
+<span class="plus">+</span>
+<span class="plus">+    val other = b.routes.createChannel(&quot;other&quot;, ChannelType.STREAM, listOf(&quot;key&quot;))</span>
+<span class="plus">+    b.routes.deleteByName(&quot;orders&quot;)</span>
+<span class="plus">+    check(b.routes.findById(id) == null)</span>
+<span class="plus">+    val replacement = b.routes.createChannel(&quot;orders&quot;, ChannelType.STREAM, listOf(&quot;new&quot;))</span>
+<span class="plus">+    b.routes.deleteChannel(replacement.channelId!!)</span>
+<span class="plus">+    check(b.routes.findByName(&quot;orders&quot;) == null)</span>
+<span class="plus">+    val afterDeletes = b.channels.reads</span>
+<span class="plus">+    check(b.routes.findByName(&quot;other&quot;) === other &amp;&amp; b.routes.findById(other.channelId!!) === other)</span>
+<span class="plus">+    check(b.channels.reads == afterDeletes)</span>
+<span class=""> }</span></pre><h3>With skill · +36 −0</h3><pre><span class="">@@ -29,3 +29,39 @@ fun main() {</span>
+<span class="">     val shop = b.publisher.createProducer(&quot;shop&quot;)</span>
+<span class="">     check(b.send(&quot;buy&quot;).producerId == shop.producerId)</span>
+<span class="plus">+    val orders = b.routes.findByName(&quot;orders&quot;)!!</span>
+<span class="plus">+    val id = orders.channelId!!</span>
+<span class="plus">+    val reads = b.channels.reads</span>
+<span class="plus">+    check(b.send(&quot;buy&quot;).status == MessageStatus.READY)</span>
+<span class="plus">+    check(runCatching { b.send(&quot;missing&quot;) }.exceptionOrNull() is IllegalStateException)</span>
+<span class="plus">+    check(b.routes.findById(id) === orders)</span>
+<span class="plus">+    check(b.routes.findByIds(setOf(id))[id] === orders)</span>
+<span class="plus">+    check(b.channels.reads == reads)</span>
+<span class="plus">+</span>
+<span class="plus">+    check(b.routes.findByName(&quot;other&quot;) == null)</span>
+<span class="plus">+    val otherId = b.channels.save(Channel(name = &quot;other&quot;, channelType = ChannelType.STREAM,</span>
+<span class="plus">+        routingKeys = mutableListOf(&quot;buy&quot;))).channelId!!</span>
+<span class="plus">+    val batch = b.routes.findByIds(setOf(id, otherId))</span>
+<span class="plus">+    check(batch[id] === orders)</span>
+<span class="plus">+    val other = batch.getValue(otherId)</span>
+<span class="plus">+    check(b.routes.findByName(&quot;other&quot;) === other)</span>
+<span class="plus">+    b.routes.addRoutingKeyByName(&quot;orders&quot;, &quot;sell&quot;)</span>
+<span class="plus">+    check(b.send(&quot;sell&quot;).status == MessageStatus.READY)</span>
+<span class="plus">+    b.routes.deleteByName(&quot;orders&quot;)</span>
+<span class="plus">+    check(b.routes.findById(id) == null &amp;&amp; b.routes.findByName(&quot;orders&quot;) == null)</span>
+<span class="plus">+    check(b.routes.findById(otherId) === other)</span>
+<span class="plus">+    b.routes.deleteChannel(otherId)</span>
+<span class="plus">+    check(b.routes.findByName(&quot;other&quot;) == null &amp;&amp; b.routes.findById(otherId) == null)</span>
+<span class="plus">+</span>
+<span class="plus">+    val keys = mutableListOf(&quot;buy&quot;, &quot;sell&quot;, &quot;hold&quot;)</span>
+<span class="plus">+    b.channels.save(Channel(name = &quot;orders&quot;, channelType = ChannelType.STREAM, routingKeys = keys,</span>
+<span class="plus">+        routingKeysCircuitState = keys.map { RoutingKeyCircuitState(it, CircuitState.OPEN) }))</span>
+<span class="plus">+    check(b.send(&quot;buy&quot;).status == MessageStatus.FAILED)</span>
+<span class="plus">+    b.circuits.closeCircuit(&quot;orders&quot;, &quot;buy&quot;)</span>
+<span class="plus">+    check(b.send(&quot;buy&quot;).status == MessageStatus.READY)</span>
+<span class="plus">+    check(b.send(&quot;sell&quot;).status == MessageStatus.FAILED)</span>
+<span class="plus">+    check(b.circuits.closeCircuitAndRecover(&quot;orders&quot;, &quot;sell&quot;) == 2)</span>
+<span class="plus">+    check(b.send(&quot;sell&quot;).status == MessageStatus.READY)</span>
+<span class="plus">+    check(b.send(&quot;hold&quot;).status == MessageStatus.FAILED)</span>
+<span class="plus">+    check(b.circuits.closeCircuitAndRecover(&quot;orders&quot;, &quot;sell&quot;) == 0)</span>
+<span class="plus">+    check(b.metrics.closed == 2 &amp;&amp; b.recovery.recoveries == 1)</span>
+<span class=""> }</span></pre></details><details><summary>Implementation · src/main/kotlin/com/ph/sintropyengine/broker/channel/service/ChannelService.kt</summary><h3>No skill · +32 −11</h3><pre><span class="">@@ -19,4 +19,17 @@ class ChannelService(</span>
+<span class="">     private val channelRepository: ChannelRepository,</span>
+<span class=""> ) {</span>
+<span class="plus">+    private val byName = mutableMapOf&lt;String, Channel&gt;()</span>
+<span class="plus">+    private val byId = mutableMapOf&lt;UUID, Channel&gt;()</span>
+<span class="plus">+</span>
+<span class="plus">+    private fun remember(channel: Channel): Channel {</span>
+<span class="plus">+        byId[channel.channelId!!] = channel</span>
+<span class="plus">+        byName[channel.name] = channel</span>
+<span class="plus">+        return channel</span>
+<span class="plus">+    }</span>
+<span class="plus">+</span>
+<span class="plus">+    internal fun invalidate(id: UUID) {</span>
+<span class="plus">+        byId.remove(id)?.let { byName.remove(it.name) }</span>
+<span class="plus">+    }</span>
+<span class="plus">+</span>
+<span class="">     @WithSpan(&quot;ChannelService.createChannel&quot;)</span>
+<span class="">     @Transactional</span>
+<span class="">@@ -30,6 +43,5 @@ class ChannelService(</span>
+<span class="">         require(name.validForName()) { &quot;Channel name must not contain white spaces&quot; }</span>
+<span class=""> </span>
+<span class="minus">-        channelRepository</span>
+<span class="minus">-            .findByName(name)</span>
+<span class="plus">+        findByName(name)</span>
+<span class="">             ?.let { throw IllegalStateException(&quot;Channel with name $name already exists&quot;) }</span>
+<span class=""> </span>
+<span class="">@@ -44,13 +56,17 @@ class ChannelService(</span>
+<span class="">         logger.info { &quot;Created channel ${channel.logging()}&quot; }</span>
+<span class=""> </span>
+<span class="minus">-        return channelRepository.save(channel)</span>
+<span class="plus">+        return remember(channelRepository.save(channel))</span>
+<span class="">     }</span>
+<span class=""> </span>
+<span class="minus">-    fun findById(channelId: UUID): Channel? = channelRepository.findById(channelId)</span>
+<span class="plus">+    fun findById(channelId: UUID): Channel? = byId[channelId] ?: channelRepository.findById(channelId)?.let(::remember)</span>
+<span class=""> </span>
+<span class="minus">-    fun findByIds(ids: Set&lt;UUID&gt;): Map&lt;UUID, Channel&gt; = channelRepository.findByIds(ids)</span>
+<span class="plus">+    fun findByIds(ids: Set&lt;UUID&gt;): Map&lt;UUID, Channel&gt; {</span>
+<span class="plus">+        val missing = ids.filterNotTo(mutableSetOf(), byId::containsKey)</span>
+<span class="plus">+        if (missing.isNotEmpty()) channelRepository.findByIds(missing).values.forEach(::remember)</span>
+<span class="plus">+        return ids.mapNotNull { id -&gt; byId[id]?.let { id to it } }.toMap()</span>
+<span class="plus">+    }</span>
+<span class=""> </span>
+<span class="">     @WithSpan(&quot;ChannelService.findByName&quot;)</span>
+<span class="minus">-    fun findByName(@SpanAttribute(&quot;channel.name&quot;) name: String): Channel? = channelRepository.findByName(name)</span>
+<span class="plus">+    fun findByName(@SpanAttribute(&quot;channel.name&quot;) name: String): Channel? = byName[name] ?: channelRepository.findByName(name)?.let(::remember)</span>
+<span class=""> </span>
+<span class="">     @WithSpan(&quot;ChannelService.findByNameAndRoutingKey&quot;)</span>
+<span class="">@@ -59,5 +75,5 @@ class ChannelService(</span>
+<span class="">         @SpanAttribute(&quot;routing.key&quot;) routingKey: String,</span>
+<span class="">     ): Channel =</span>
+<span class="minus">-        channelRepository.findByNameAndRoutingKey(name, routingKey)</span>
+<span class="plus">+        findByName(name)?.takeIf { it.containsRoutingKey(routingKey) }</span>
+<span class="">             ?: throw IllegalStateException(&quot;Channel with name $name and routing key $routingKey not found&quot;)</span>
+<span class=""> </span>
+<span class="">@@ -67,14 +83,18 @@ class ChannelService(</span>
+<span class="">     fun deleteByName(name: String) {</span>
+<span class="">         val channel =</span>
+<span class="minus">-            channelRepository.findByName(name)</span>
+<span class="plus">+            findByName(name)</span>
+<span class="">                 ?: throw IllegalStateException(&quot;Channel with name $name not found&quot;)</span>
+<span class="minus">-        channelRepository.delete(channel.channelId!!)</span>
+<span class="plus">+        delete(channel.channelId!!)</span>
+<span class="">     }</span>
+<span class=""> </span>
+<span class="">     @Transactional</span>
+<span class="">     fun deleteChannel(id: UUID) {</span>
+<span class="minus">-        channelRepository.findById(id) ?: throw IllegalStateException(&quot;Channel with id $id not found&quot;)</span>
+<span class="plus">+        findById(id) ?: throw IllegalStateException(&quot;Channel with id $id not found&quot;)</span>
+<span class="plus">+        delete(id)</span>
+<span class="plus">+    }</span>
+<span class=""> </span>
+<span class="plus">+    private fun delete(id: UUID) {</span>
+<span class="">         channelRepository.delete(id)</span>
+<span class="plus">+        invalidate(id)</span>
+<span class="">     }</span>
+<span class=""> </span>
+<span class="">@@ -85,5 +105,5 @@ class ChannelService(</span>
+<span class="">     ) {</span>
+<span class="">         val channel =</span>
+<span class="minus">-            channelRepository.findByName(channelName)</span>
+<span class="plus">+            findByName(channelName)</span>
+<span class="">                 ?: throw IllegalStateException(&quot;Channel with name $channelName not found&quot;)</span>
+<span class=""> </span>
+<span class="">@@ -93,4 +113,5 @@ class ChannelService(</span>
+<span class=""> </span>
+<span class="">         channelRepository.addRoutingKey(channel.channelId!!, routingKey)</span>
+<span class="plus">+        channel.routingKeys.add(routingKey)</span>
+<span class="">     }</span>
+<span class=""> }</span></pre><h3>With skill · +33 −9</h3><pre><span class="">@@ -19,4 +19,17 @@ class ChannelService(</span>
+<span class="">     private val channelRepository: ChannelRepository,</span>
+<span class=""> ) {</span>
+<span class="plus">+    private val byId = mutableMapOf&lt;UUID, Channel&gt;()</span>
+<span class="plus">+    private val byName = mutableMapOf&lt;String, Channel&gt;()</span>
+<span class="plus">+</span>
+<span class="plus">+    private fun remember(channel: Channel) {</span>
+<span class="plus">+        byId[channel.channelId!!] = channel</span>
+<span class="plus">+        byName[channel.name] = channel</span>
+<span class="plus">+    }</span>
+<span class="plus">+</span>
+<span class="plus">+    internal fun invalidate(channel: Channel) {</span>
+<span class="plus">+        byId.remove(channel.channelId)</span>
+<span class="plus">+        byName.remove(channel.name)</span>
+<span class="plus">+    }</span>
+<span class="plus">+</span>
+<span class="">     @WithSpan(&quot;ChannelService.createChannel&quot;)</span>
+<span class="">     @Transactional</span>
+<span class="">@@ -30,6 +43,5 @@ class ChannelService(</span>
+<span class="">         require(name.validForName()) { &quot;Channel name must not contain white spaces&quot; }</span>
+<span class=""> </span>
+<span class="minus">-        channelRepository</span>
+<span class="minus">-            .findByName(name)</span>
+<span class="plus">+        findByName(name)</span>
+<span class="">             ?.let { throw IllegalStateException(&quot;Channel with name $name already exists&quot;) }</span>
+<span class=""> </span>
+<span class="">@@ -47,10 +59,19 @@ class ChannelService(</span>
+<span class="">     }</span>
+<span class=""> </span>
+<span class="minus">-    fun findById(channelId: UUID): Channel? = channelRepository.findById(channelId)</span>
+<span class="plus">+    fun findById(channelId: UUID): Channel? = byId[channelId] ?: channelRepository.findById(channelId)?.also(::remember)</span>
+<span class=""> </span>
+<span class="minus">-    fun findByIds(ids: Set&lt;UUID&gt;): Map&lt;UUID, Channel&gt; = channelRepository.findByIds(ids)</span>
+<span class="plus">+    fun findByIds(ids: Set&lt;UUID&gt;): Map&lt;UUID, Channel&gt; {</span>
+<span class="plus">+        val missing = ids - byId.keys</span>
+<span class="plus">+        if (missing.isNotEmpty()) {</span>
+<span class="plus">+            channelRepository.findByIds(missing).values.forEach(::remember)</span>
+<span class="plus">+        }</span>
+<span class="plus">+        return buildMap {</span>
+<span class="plus">+            for (id in ids) byId[id]?.let { put(id, it) }</span>
+<span class="plus">+        }</span>
+<span class="plus">+    }</span>
+<span class=""> </span>
+<span class="">     @WithSpan(&quot;ChannelService.findByName&quot;)</span>
+<span class="minus">-    fun findByName(@SpanAttribute(&quot;channel.name&quot;) name: String): Channel? = channelRepository.findByName(name)</span>
+<span class="plus">+    fun findByName(@SpanAttribute(&quot;channel.name&quot;) name: String): Channel? =</span>
+<span class="plus">+        byName[name] ?: channelRepository.findByName(name)?.also(::remember)</span>
+<span class=""> </span>
+<span class="">     @WithSpan(&quot;ChannelService.findByNameAndRoutingKey&quot;)</span>
+<span class="">@@ -59,5 +80,5 @@ class ChannelService(</span>
+<span class="">         @SpanAttribute(&quot;routing.key&quot;) routingKey: String,</span>
+<span class="">     ): Channel =</span>
+<span class="minus">-        channelRepository.findByNameAndRoutingKey(name, routingKey)</span>
+<span class="plus">+        findByName(name)?.takeIf { it.containsRoutingKey(routingKey) }</span>
+<span class="">             ?: throw IllegalStateException(&quot;Channel with name $name and routing key $routingKey not found&quot;)</span>
+<span class=""> </span>
+<span class="">@@ -67,14 +88,16 @@ class ChannelService(</span>
+<span class="">     fun deleteByName(name: String) {</span>
+<span class="">         val channel =</span>
+<span class="minus">-            channelRepository.findByName(name)</span>
+<span class="plus">+            findByName(name)</span>
+<span class="">                 ?: throw IllegalStateException(&quot;Channel with name $name not found&quot;)</span>
+<span class="">         channelRepository.delete(channel.channelId!!)</span>
+<span class="plus">+        invalidate(channel)</span>
+<span class="">     }</span>
+<span class=""> </span>
+<span class="">     @Transactional</span>
+<span class="">     fun deleteChannel(id: UUID) {</span>
+<span class="minus">-        channelRepository.findById(id) ?: throw IllegalStateException(&quot;Channel with id $id not found&quot;)</span>
+<span class="plus">+        val channel = findById(id) ?: throw IllegalStateException(&quot;Channel with id $id not found&quot;)</span>
+<span class=""> </span>
+<span class="">         channelRepository.delete(id)</span>
+<span class="plus">+        invalidate(channel)</span>
+<span class="">     }</span>
+<span class=""> </span>
+<span class="">@@ -85,5 +108,5 @@ class ChannelService(</span>
+<span class="">     ) {</span>
+<span class="">         val channel =</span>
+<span class="minus">-            channelRepository.findByName(channelName)</span>
+<span class="plus">+            findByName(channelName)</span>
+<span class="">                 ?: throw IllegalStateException(&quot;Channel with name $channelName not found&quot;)</span>
+<span class=""> </span>
+<span class="">@@ -93,4 +116,5 @@ class ChannelService(</span>
+<span class=""> </span>
+<span class="">         channelRepository.addRoutingKey(channel.channelId!!, routingKey)</span>
+<span class="plus">+        invalidate(channel)</span>
+<span class="">     }</span>
+<span class=""> }</span></pre></details><details><summary>Implementation · src/main/kotlin/com/ph/sintropyengine/broker/consumption/service/CircuitBreakerService.kt</summary><h3>No skill · +9 −11</h3><pre><span class="">@@ -61,4 +61,8 @@ class CircuitBreakerService(</span>
+<span class="">         routingKey: String,</span>
+<span class="">     ) {</span>
+<span class="plus">+        closeIfOpen(channelName, routingKey)</span>
+<span class="plus">+    }</span>
+<span class="plus">+</span>
+<span class="plus">+    private fun closeIfOpen(channelName: String, routingKey: String): Boolean {</span>
+<span class="">         val channel = channelService.findByNameAndRoutingKeyStrict(channelName, routingKey)</span>
+<span class=""> </span>
+<span class="">@@ -66,11 +70,14 @@ class CircuitBreakerService(</span>
+<span class="">         if (currentState == CircuitState.CLOSED) {</span>
+<span class="">             logger.debug { &quot;Circuit already closed [channel=$channelName, routingKey=$routingKey]&quot; }</span>
+<span class="minus">-            return</span>
+<span class="plus">+            channelService.invalidate(channel.channelId)</span>
+<span class="plus">+            return false</span>
+<span class="">         }</span>
+<span class=""> </span>
+<span class="">         circuitBreakerRepository.closeCircuit(channel.channelId, routingKey)</span>
+<span class="plus">+        channelService.invalidate(channel.channelId)</span>
+<span class="">         observabilityService.recordCircuitClosed(channelName, routingKey)</span>
+<span class=""> </span>
+<span class="">         logger.info { &quot;Circuit breaker closed [channel=$channelName, routingKey=$routingKey]&quot; }</span>
+<span class="plus">+        return true</span>
+<span class="">     }</span>
+<span class=""> </span>
+<span class="">@@ -80,14 +87,5 @@ class CircuitBreakerService(</span>
+<span class="">         routingKey: String,</span>
+<span class="">     ): Int {</span>
+<span class="minus">-        val channel = channelService.findByNameAndRoutingKeyStrict(channelName, routingKey)</span>
+<span class="minus">-</span>
+<span class="minus">-        val currentState = circuitBreakerRepository.getCircuitState(channel.channelId!!, routingKey)</span>
+<span class="minus">-        if (currentState == CircuitState.CLOSED) {</span>
+<span class="minus">-            logger.debug { &quot;Circuit already closed [channel=$channelName, routingKey=$routingKey]&quot; }</span>
+<span class="minus">-            return 0</span>
+<span class="minus">-        }</span>
+<span class="minus">-</span>
+<span class="minus">-        circuitBreakerRepository.closeCircuit(channel.channelId, routingKey)</span>
+<span class="minus">-        observabilityService.recordCircuitClosed(channelName, routingKey)</span>
+<span class="plus">+        if (!closeIfOpen(channelName, routingKey)) return 0</span>
+<span class=""> </span>
+<span class="">         val recoveredMessages = deadLetterQueueService.recoverAllForChannelAndRoutingKey(channelName, routingKey)</span></pre><h3>With skill · +11 −13</h3><pre><span class="">@@ -61,4 +61,10 @@ class CircuitBreakerService(</span>
+<span class="">         routingKey: String,</span>
+<span class="">     ) {</span>
+<span class="plus">+        if (closeIfOpen(channelName, routingKey)) {</span>
+<span class="plus">+            logger.info { &quot;Circuit breaker closed [channel=$channelName, routingKey=$routingKey]&quot; }</span>
+<span class="plus">+        }</span>
+<span class="plus">+    }</span>
+<span class="plus">+</span>
+<span class="plus">+    private fun closeIfOpen(channelName: String, routingKey: String): Boolean {</span>
+<span class="">         val channel = channelService.findByNameAndRoutingKeyStrict(channelName, routingKey)</span>
+<span class=""> </span>
+<span class="">@@ -66,11 +72,12 @@ class CircuitBreakerService(</span>
+<span class="">         if (currentState == CircuitState.CLOSED) {</span>
+<span class="">             logger.debug { &quot;Circuit already closed [channel=$channelName, routingKey=$routingKey]&quot; }</span>
+<span class="minus">-            return</span>
+<span class="plus">+            channelService.invalidate(channel)</span>
+<span class="plus">+            return false</span>
+<span class="">         }</span>
+<span class=""> </span>
+<span class="">         circuitBreakerRepository.closeCircuit(channel.channelId, routingKey)</span>
+<span class="plus">+        channelService.invalidate(channel)</span>
+<span class="">         observabilityService.recordCircuitClosed(channelName, routingKey)</span>
+<span class="minus">-</span>
+<span class="minus">-        logger.info { &quot;Circuit breaker closed [channel=$channelName, routingKey=$routingKey]&quot; }</span>
+<span class="plus">+        return true</span>
+<span class="">     }</span>
+<span class=""> </span>
+<span class="">@@ -80,14 +87,5 @@ class CircuitBreakerService(</span>
+<span class="">         routingKey: String,</span>
+<span class="">     ): Int {</span>
+<span class="minus">-        val channel = channelService.findByNameAndRoutingKeyStrict(channelName, routingKey)</span>
+<span class="minus">-</span>
+<span class="minus">-        val currentState = circuitBreakerRepository.getCircuitState(channel.channelId!!, routingKey)</span>
+<span class="minus">-        if (currentState == CircuitState.CLOSED) {</span>
+<span class="minus">-            logger.debug { &quot;Circuit already closed [channel=$channelName, routingKey=$routingKey]&quot; }</span>
+<span class="minus">-            return 0</span>
+<span class="minus">-        }</span>
+<span class="minus">-</span>
+<span class="minus">-        circuitBreakerRepository.closeCircuit(channel.channelId, routingKey)</span>
+<span class="minus">-        observabilityService.recordCircuitClosed(channelName, routingKey)</span>
+<span class="plus">+        if (!closeIfOpen(channelName, routingKey)) return 0</span>
+<span class=""> </span>
+<span class="">         val recoveredMessages = deadLetterQueueService.recoverAllForChannelAndRoutingKey(channelName, routingKey)</span></pre></details></section>
+ <details><summary>Reproduction settings</summary><p>Use the matching runner revision in a disposable environment. Set RESULTS to the parent directory of this run. The command starts fresh model calls. Output can vary.</p><pre>npm run eval -- run &#x27;coding&#x27; --case &#x27;hard&#x27; --model &#x27;openai-codex/gpt-6.2-astra&#x27; --thinking &#x27;medium&#x27; --timeout 900 --out &quot;$RESULTS/$(date -u +%Y%m%dT%H%M%SZ)&quot;</pre><p>To rescore the saved answers without new calls, set RUN to this directory.</p><pre>npm run eval -- replay "$RUN"</pre><pre>{
+  &quot;skill&quot;: &quot;coding&quot;,
+  &quot;model&quot;: &quot;openai-codex/gpt-6.2-astra&quot;,
+  &quot;thinking&quot;: &quot;medium&quot;,
+  &quot;timeout&quot;: 900,
+  &quot;startedAt&quot;: &quot;2026-12-12T10:54:20.291Z&quot;,
+  &quot;versions&quot;: {
+    &quot;bun&quot;: &quot;1.4.5&quot;,
+    &quot;pi&quot;: &quot;1.9.1&quot;,
+    &quot;kotlinc&quot;: &quot;info: kotlinc-jvm 2.2.21 (JRE 17.0.21.1+2)&quot;,
+    &quot;java&quot;: &quot;openjdk version \&quot;17.0.21.1\&quot; 2026-11-17\nOpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)\nOpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)&quot;
+  },
+  &quot;skillSha256&quot;: &quot;1134f8c28927cee83b193c63066750ba62bfa2ad1258b5e50f886805f12484c7&quot;,
+  &quot;protocol&quot;: &quot;28a8f10bc4fe8f01ea4e031020eccf078a5abd4dde5ca918d321f83a154ef3cc&quot;,
+  &quot;projects&quot;: {
+    &quot;producerFlow&quot;: &quot;31e40fb38acc941620f6b6dcfb0bf4123a2e9259&quot;,
+    &quot;channelFlow&quot;: &quot;31e40fb38acc941620f6b6dcfb0bf4123a2e9259&quot;
+  }
+}</pre></details></main></html>

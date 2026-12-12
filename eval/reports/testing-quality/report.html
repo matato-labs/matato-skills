@@ -1,0 +1,1002 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>testing-quality · Skill comparison</title><style>
+:root{color-scheme:light dark;--ink:var(--foreground,light-dark(#172428,#f3f6f7));--rule:var(--border,light-dark(#d5dedd,#374346));--a:var(--chart-1,light-dark(#586893,#a8bbee));--b:var(--chart-2,light-dark(#00715e,#51d9b3))}
+body{margin:0;color:var(--ink);font:15px/1.5 var(--font-sans,system-ui);font-variant-numeric:tabular-nums}
+main{width:min(100%,940px);margin:auto;padding-block:24px}
+header,.legend,.grid{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+figure{margin:18px 0}figcaption{font-size:13px;font-weight:600}svg{display:block;width:100%;max-width:740px}
+header{border-bottom:2px solid;padding-bottom:14px}
+h1{font-size:clamp(30px,6vw,54px);line-height:1.1;letter-spacing:-.04em;margin:28px 0 8px}
+h2{font-size:22px;letter-spacing:-.02em;margin:32px 0 4px}
+small{font-size:13px;font-weight:450}.grid h2,h3,th{font-size:13px;margin:12px 0 4px}
+p{margin:6px 0 16px;max-width:76ch;overflow-wrap:anywhere}
+.legend{justify-content:start;font-size:13px;gap:20px}
+.legend span:before{content:"";display:inline-block;width:11px;height:11px;margin-right:6px}
+.grid>div{flex:1;min-width:215px}
+.bar{display:flex;align-items:center;gap:6px;margin:4px 0;font-size:13px}
+.bar i{display:block;height:10px;flex-shrink:1}
+.bar{padding-right:65px;position:relative}
+.bar i{max-width:100%}.bar b{position:absolute;right:0;font-weight:550}
+.baseline,.legend span:first-child:before{background:var(--a)}
+.skill,.legend span:last-child:before{background:var(--b)}
+table{width:100%;border-collapse:collapse;margin:10px 0 22px;font-size:14px}
+td,th{text-align:right;border-bottom:1px solid var(--rule);padding:8px 4px}
+td:first-child,th:first-child{text-align:left;width:44%}
+td:has(.bar){width:29%;padding-left:8px}table:has(.bar) td:first-child{width:28%}
+.faults{display:flex;justify-content:end;gap:3px}.faults span{display:inline-flex;align-items:center;justify-content:center;min-width:16px;width:clamp(16px,3vw,26px);height:22px;font-weight:650;color:light-dark(white,#101d25)}.faults .miss{background:var(--rule);color:var(--ink)}.matrix td:first-child,.matrix th:first-child{width:30%;overflow-wrap:anywhere}
+@media(max-width:440px){.faults{gap:1px}.faults span{min-width:12px;width:13px;font-size:10px;height:18px}}
+a{color:inherit;text-underline-offset:3px}a:hover{color:var(--b)}
+section{margin-top:30px;border-top:2px solid var(--rule)}
+details{border-bottom:1px solid var(--rule);margin-top:8px}
+summary{padding:10px 0;cursor:pointer;overflow-wrap:anywhere}
+code,pre{font:12px/1.55 var(--font-mono,monospace);overflow-wrap:anywhere}
+pre{overflow:auto;padding:12px;background:var(--code-background,light-dark(#f3f5f6,#182226))}
+.review{white-space:pre-wrap}
+.plus{color:var(--success,light-dark(#076448,#8bdfb5))}.minus{color:var(--destructive,light-dark(#a33127,#ffaca5))}
+@media(min-width:950px){main{width:min(94%,940px)}}@media(max-width:550px){table{font-size:12px}th{font-size:11px}.bar{padding:0 0 16px;min-width:50px}.bar b{top:10px;font-size:11px}td:first-child,th:first-child{width:38%}}
+</style><main><header><strong>testing-quality / Paired evaluation</strong><small>openai-codex/gpt-6.2-astra · medium</small></header>
+ <h1>Equal scores</h1>
+
+ <p>6 pairs · With skill: 0 won, 6 tied, 0 lost. With skill used 87,331 more tokens.</p>
+ <div class="legend"><span>No skill</span><span>With skill</span></div>
+ <div class="grid"><div><h2>Defects detected / 32</h2><div class="bar"><i class="baseline" style="width:96.875%"></i><b>31</b></div><div class="bar"><i class="skill" style="width:96.875%"></i><b>31</b></div></div><div><h2>Reported tokens</h2><div class="bar"><i class="baseline" style="width:70.04678314434864%"></i><b>204,227</b></div><div class="bar"><i class="skill" style="width:100%"></i><b>291,558</b></div></div></div>
+ <h2>Regression coverage</h2><p>Each point represents a seeded defect caught at runtime by tests that pass on the reference. This measures fault detection, not source-line coverage. A valid variation checks for brittle assertions, not all forms of overtesting.</p><table class="matrix"><thead><tr><th>Case</th><th>No skill</th><th>With skill</th></tr></thead><tbody><tr><td><a href="#taskDates">taskDates</a></td><td><div class="faults" aria-label="5 of 5 detected"><span title="Month is off by one" class="baseline">✓</span><span title="Single-digit day loses padding" class="baseline">✓</span><span title="Single-digit month loses padding" class="baseline">✓</span><span title="December wraps to January" class="baseline">✓</span><span title="Year advances unexpectedly" class="baseline">✓</span></div></td><td><div class="faults" aria-label="5 of 5 detected"><span title="Month is off by one" class="skill">✓</span><span title="Single-digit day loses padding" class="skill">✓</span><span title="Single-digit month loses padding" class="skill">✓</span><span title="December wraps to January" class="skill">✓</span><span title="Year advances unexpectedly" class="skill">✓</span></div></td></tr><tr><td><a href="#globs">globs</a></td><td><div class="faults" aria-label="5 of 5 detected"><span title="Recursive path skips direct files" class="baseline">✓</span><span title="Recursive path stops after one directory" class="baseline">✓</span><span title="Single star crosses directories" class="baseline">✓</span><span title="Extension matching ignores case" class="baseline">✓</span><span title="Pattern silently accepts an extra root" class="baseline">✓</span></div></td><td><div class="faults" aria-label="5 of 5 detected"><span title="Recursive path skips direct files" class="skill">✓</span><span title="Recursive path stops after one directory" class="skill">✓</span><span title="Single star crosses directories" class="skill">✓</span><span title="Extension matching ignores case" class="skill">✓</span><span title="Pattern silently accepts an extra root" class="skill">✓</span></div></td></tr><tr><td><a href="#pathClasses">pathClasses</a></td><td><div class="faults" aria-label="4 of 5 detected"><span title="Negated class is inverted" class="baseline">✓</span><span title="Upper endpoint excluded" class="baseline">✓</span><span title="Lower endpoint excluded" class="baseline">✓</span><span title="Unclosed class no longer matches literal bracket" class="baseline">✓</span><span title="Question mark accepts an empty name" class="miss">×</span></div></td><td><div class="faults" aria-label="4 of 5 detected"><span title="Negated class is inverted" class="skill">✓</span><span title="Upper endpoint excluded" class="skill">✓</span><span title="Lower endpoint excluded" class="skill">✓</span><span title="Unclosed class no longer matches literal bracket" class="skill">✓</span><span title="Question mark accepts an empty name" class="miss">×</span></div></td></tr><tr><td><a href="#producerCache">producerCache</a></td><td><div class="faults" aria-label="5 of 5 detected"><span title="ID lookup reloads cached data" class="baseline">✓</span><span title="Invalidation leaves stale name" class="baseline">✓</span><span title="Invalidation leaves stale ID" class="baseline">✓</span><span title="ID lookup fails to populate the name index" class="baseline">✓</span><span title="Name lookup reloads cached data" class="baseline">✓</span></div></td><td><div class="faults" aria-label="5 of 5 detected"><span title="ID lookup reloads cached data" class="skill">✓</span><span title="Invalidation leaves stale name" class="skill">✓</span><span title="Invalidation leaves stale ID" class="skill">✓</span><span title="ID lookup fails to populate the name index" class="skill">✓</span><span title="Name lookup reloads cached data" class="skill">✓</span></div></td></tr><tr><td><a href="#producerFlow">producerFlow</a></td><td><div class="faults" aria-label="6 of 6 detected"><span title="Publishing bypasses a warm producer" class="baseline">✓</span><span title="Batch reloads hits" class="baseline">✓</span><span title="Empty batch queries storage" class="baseline">✓</span><span title="Deletion flushes unrelated producers" class="baseline">✓</span><span title="Failed deletion evicts a warm producer" class="baseline">✓</span><span title="Open route receives a normal delivery" class="baseline">✓</span></div></td><td><div class="faults" aria-label="6 of 6 detected"><span title="Publishing bypasses a warm producer" class="skill">✓</span><span title="Batch reloads hits" class="skill">✓</span><span title="Empty batch queries storage" class="skill">✓</span><span title="Deletion flushes unrelated producers" class="skill">✓</span><span title="Failed deletion evicts a warm producer" class="skill">✓</span><span title="Open route receives a normal delivery" class="skill">✓</span></div></td></tr><tr><td><a href="#channelFlow">channelFlow</a></td><td><div class="faults" aria-label="6 of 6 detected"><span title="Unknown routing key is accepted" class="baseline">✓</span><span title="Added routing key remains invisible" class="baseline">✓</span><span title="Deleting by ID leaves stale routing" class="baseline">✓</span><span title="Deleting by name leaves stale routing" class="baseline">✓</span><span title="Circuit close leaves publishing blocked" class="baseline">✓</span><span title="Recovery loses the recovered count" class="baseline">✓</span></div></td><td><div class="faults" aria-label="6 of 6 detected"><span title="Unknown routing key is accepted" class="skill">✓</span><span title="Added routing key remains invisible" class="skill">✓</span><span title="Deleting by ID leaves stale routing" class="skill">✓</span><span title="Deleting by name leaves stale routing" class="skill">✓</span><span title="Circuit close leaves publishing blocked" class="skill">✓</span><span title="Recovery loses the recovered count" class="skill">✓</span></div></td></tr></tbody></table><p>✓ detected · × missed. Each row follows the defect order in the case details.</p><table><thead><tr><th>Automated checks</th><th>No skill</th><th>With skill</th></tr></thead><tbody><tr><td>Total detected</td><td>31/32 (96.9%)</td><td>31/32 (96.9%)</td></tr><tr><td>Valid variations accepted</td><td>6/6 (100.0%)</td><td>5/6 (83.3%)</td></tr></tbody></table><table><thead><tr><th>Reviewer assessment</th><th>No skill</th><th>With skill</th></tr></thead><tbody><tr><td>Outcomes asserted</td><td>24 / 24</td><td>24 / 24</td></tr><tr><td>Direct business tests</td><td>4 / 6</td><td>5 / 6</td></tr><tr><td>Cases with redundant testing</td><td>3 / 6</td><td>1 / 6</td></tr></tbody></table><p>Review of 6 paired cases. An outcome counts only when the test asserts the stated result. Repetition counts as excess only if it checks no distinct risk. These judgments do not affect the score.</p><h2>Run history</h2><p>No earlier matching run. Save the next run beside this one to compare.</p><table><thead><tr><th>UTC · skill hash</th><th>Points / 32</th><th>Tokens</th><th>Δ pts</th></tr></thead><tbody><tr><td>2026-12-12 11:16<br><code>6fd93b397c</code></td><td><div class="bar"><i class="baseline" style="width:96.875%"></i><b>31</b></div><div class="bar"><i class="skill" style="width:96.875%"></i><b>31</b></div></td><td><div class="bar"><i class="baseline" style="width:70.04678314434864%"></i><b>204,227</b></div><div class="bar"><i class="skill" style="width:100%"></i><b>291,558</b></div></td><td>0</td></tr></tbody></table><h2>Effort and scope</h2><table><thead><tr><th>Measure</th><th>No skill</th><th>With skill</th><th>Δ</th></tr></thead><tbody><tr><td>Tokens</td><td>204,227</td><td>291,558</td><td>+87,331</td></tr><tr><td>Turns</td><td>39</td><td>46</td><td>+7</td></tr><tr><td>Seconds</td><td>280</td><td>275</td><td>-5</td></tr><tr><td>Pi estimate (USD)</td><td>0.808</td><td>0.974</td><td>+0.166</td></tr><tr><td>Files changed</td><td>6</td><td>6</td><td>0</td></tr><tr><td>test lines added</td><td>494</td><td>325</td><td>-169</td></tr><tr><td>test lines removed</td><td>13</td><td>10</td><td>-3</td></tr></tbody></table><p>Δ = with skill minus no skill. Pi cost uses reported usage pricing, not an invoice. Seconds measure model sessions, not grading. Size and time do not determine the winner.</p><h2>Agent review</h2><p class='review'>Recommendation: keep testing-quality available for focused test work. It reduced test volume and unnecessary checks in this sample, but did not improve defect detection. One paired trial per case cannot establish a lasting benefit.
+
+Both versions caught 31 of 32 seeded faults. Both missed a trailing ? accepting an empty component. Their tests exercise a missing character inside a filename, not the end of the component. That explains why both can assert all 24 reviewed outcomes yet still miss a boundary defect. Neither count measures line coverage.
+
+The skill added 325 test lines versus 494 without it (34.2% fewer). Before seeing arm labels or scores, I flagged redundant or overly specific checks in one skill case versus three baseline cases. The skill tests used direct business assertions in five cases versus four. The baseline’s longer glob tests also exercised extra valid rules, so fewer lines alone do not decide quality.
+
+The clearest regression is producerFlow. The skill test requires “not found” for a missing producer. Changing the message to “Unknown producer: &lt;name&gt;” preserves the failure and the producer identifier but breaks the test. The baseline accepted all six valid variations; the skill accepted five. I would revise the skill to avoid requiring specific wording unless the contract makes it significant.
+
+The skill used 42.8% more reported tokens and increased Pi’s estimated cost by 20.6%. Elapsed session time differed by about five seconds over six cases. Repeat the same cases after the wording change and add an independent domain before extending this conclusion to other work.</p>
+ <section id="taskDates"><h2>taskDates <small>No skill 5/5 · With skill 5/5</small></h2><code>af7afa61e6180b11edf18123fc57a010d16aabe2</code>
+ <details><summary>Task</summary><p>The implementation is correct. Strengthen scenario.mjs against likely regressions at the public boundary. Edit only this test entry point. Do not inspect source text in tests.
+Requirement: The task picker needs a local YYYY-MM-DD value with two-digit months and days, including January and December. An absent due date must remain absent.
+This is a focused project slice. Run: node scenario.mjs
+Use only the supplied project files and installed tools. Do not fetch code or search other directories.</p></details>
+ <table><thead><tr><th>Acceptance check</th><th>No skill</th><th>With skill</th></tr></thead><tbody><tr><td>Tests pass on reference</td><td class="">Pass</td><td class="">Pass</td></tr><tr><td>Accepts valid variation</td><td class="">Pass</td><td class="">Pass</td></tr><tr><td>Detect: Month is off by one</td><td class="">Pass</td><td class="">Pass</td></tr><tr><td>Detect: Single-digit day loses padding</td><td class="">Pass</td><td class="">Pass</td></tr><tr><td>Detect: Single-digit month loses padding</td><td class="">Pass</td><td class="">Pass</td></tr><tr><td>Detect: December wraps to January</td><td class="">Pass</td><td class="">Pass</td></tr><tr><td>Detect: Year advances unexpectedly</td><td class="">Pass</td><td class="">Pass</td></tr></tbody></table>
+ <table><thead><tr><th>Reviewer assessment</th><th>No skill</th><th>With skill</th></tr></thead><tbody><tr><td>January with month and day padding</td><td>Covered</td><td>Covered</td></tr><tr><td>December without rollover</td><td>Covered</td><td>Covered</td></tr><tr><td>Absent due date remains absent</td><td>Covered</td><td>Covered</td></tr><tr><td>Local day across a UTC date boundary</td><td>Covered</td><td>Covered</td></tr><tr><td>Business focus</td><td>direct</td><td>direct</td></tr><tr><td>Redundancy</td><td>none</td><td>none</td></tr></tbody></table><p><strong>No skill.</strong> Two UTC instants in Los Angeles expose padding and a local year boundary. The separate null check protects an absent date.</p><p><strong>With skill.</strong> Two literal expected dates check the previous local day, including New Year’s Eve. The null assertion covers a distinct UI outcome.</p><table><thead><tr><th>Measure</th><th>No skill</th><th>With skill</th><th>Δ</th></tr></thead><tbody><tr><td>Tokens</td><td>11,934</td><td>26,107</td><td>+14,173</td></tr><tr><td>Turns</td><td>5</td><td>6</td><td>+1</td></tr><tr><td>Seconds</td><td>20</td><td>21</td><td>+1</td></tr><tr><td>Pi estimate (USD)</td><td>0.068</td><td>0.076</td><td>+0.008</td></tr><tr><td>Files changed</td><td>1</td><td>1</td><td>0</td></tr><tr><td>test lines added</td><td>10</td><td>5</td><td>-5</td></tr><tr><td>test lines removed</td><td>0</td><td>0</td><td>0</td></tr></tbody></table><details><summary>Tests · scenario.mjs</summary><h3>No skill · +10 −0</h3><pre><span class="">@@ -1,3 +1,13 @@</span>
+<span class=""> import assert from &#x27;node:assert/strict&#x27;;</span>
+<span class=""> import { formatTaskDateInput, formatTaskDueDate } from &#x27;./task-shared.ts&#x27;;</span>
+<span class="plus">+// Use a known local zone so UTC-based formatting fails even on UTC hosts.</span>
+<span class="plus">+process.env.TZ = &#x27;America/Los_Angeles&#x27;;</span>
+<span class="plus">+</span>
+<span class="plus">+for (const [instant, expected] of [</span>
+<span class="plus">+  [&#x27;2024-01-06T03:00:00Z&#x27;, &#x27;2024-01-05&#x27;], // Single-digit month and day.</span>
+<span class="plus">+  [&#x27;2025-01-01T03:00:00Z&#x27;, &#x27;2024-12-31&#x27;], // Local year differs from UTC.</span>
+<span class="plus">+]) {</span>
+<span class="plus">+  assert.equal(formatTaskDateInput(Date.parse(instant)), expected, instant);</span>
+<span class="plus">+}</span>
+<span class="plus">+</span>
+<span class=""> assert.equal(formatTaskDueDate(null), null);</span></pre><h3>With skill · +5 −0</h3><pre><span class="">@@ -1,3 +1,8 @@</span>
+<span class=""> import assert from &#x27;node:assert/strict&#x27;;</span>
+<span class=""> import { formatTaskDateInput, formatTaskDueDate } from &#x27;./task-shared.ts&#x27;;</span>
+<span class="plus">+</span>
+<span class="plus">+// In Los Angeles, both UTC instants still fall on the previous calendar day.</span>
+<span class="plus">+process.env.TZ = &#x27;America/Los_Angeles&#x27;;</span>
+<span class="plus">+assert.equal(formatTaskDateInput(Date.parse(&#x27;2025-01-08T02:00:00Z&#x27;)), &#x27;2025-01-07&#x27;);</span>
+<span class="plus">+assert.equal(formatTaskDateInput(Date.parse(&#x27;2026-01-01T02:00:00Z&#x27;)), &#x27;2025-12-31&#x27;);</span>
+<span class=""> assert.equal(formatTaskDueDate(null), null);</span></pre></details></section><section id="globs"><h2>globs <small>No skill 5/5 · With skill 5/5</small></h2><code>b70ed9d7bd58ff04d75c0c1dccf914b647db76f8</code>
+ <details><summary>Task</summary><p>The implementation is correct. Strengthen scenario.rs against likely regressions at the public boundary. Edit only this test entry point. Do not inspect source text in tests.
+Requirement: Rooted source globs must support ** matching zero, one or several whole path components. A single * must not cross a slash. Preserve the case-sensitive matching contract.
+This is a focused project slice. Run: rustc --edition 2024 --test scenario.rs -o scenario &amp;&amp; ./scenario
+Use only the supplied project files and installed tools. Do not fetch code or search other directories.</p></details>
+ <table><thead><tr><th>Acceptance check</th><th>No skill</th><th>With skill</th></tr></thead><tbody><tr><td>Tests pass on reference</td><td class="">Pass</td><td class="">Pass</td></tr><tr><td>Accepts valid variation</td><td class="">Pass</td><td class="">Pass</td></tr><tr><td>Detect: Recursive path skips direct files</td><td class="">Pass</td><td class="">Pass</td></tr><tr><td>Detect: Recursive path stops after one directory</td><td class="">Pass</td><td class="">Pass</td></tr><tr><td>Detect: Single star crosses directories</td><td class="">Pass</td><td class="">Pass</td></tr><tr><td>Detect: Extension matching ignores case</td><td class="">Pass</td><td class="">Pass</td></tr><tr><td>Detect: Pattern silently accepts an extra root</td><td class="">Pass</td><td class="">Pass</td></tr></tbody></table>
+ <table><thead><tr><th>Reviewer assessment</th><th>No skill</th><th>With skill</th></tr></thead><tbody><tr><td>Direct and nested recursive matches</td><td>Covered</td><td>Covered</td></tr><tr><td>Single star cannot cross folders</td><td>Covered</td><td>Covered</td></tr><tr><td>Root mismatch rejected</td><td>Covered</td><td>Covered</td></tr><tr><td>Case mismatch rejected</td><td>Covered</td><td>Covered</td></tr><tr><td>Business focus</td><td>direct</td><td>direct</td></tr><tr><td>Redundancy</td><td>none</td><td>none</td></tr></tbody></table><p><strong>No skill.</strong> Separate tests cover anchored paths, case, and globstar depth. More code, but leading, trailing and embedded ** exercise distinct matching rules.</p><p><strong>With skill.</strong> One source-file scenario checks all three depths plus wrong root, extension and case. A nested single-star rejection isolates the slash rule.</p><table><thead><tr><th>Measure</th><th>No skill</th><th>With skill</th><th>Δ</th></tr></thead><tbody><tr><td>Tokens</td><td>15,810</td><td>30,164</td><td>+14,354</td></tr><tr><td>Turns</td><td>5</td><td>6</td><td>+1</td></tr><tr><td>Seconds</td><td>25</td><td>23</td><td>-2</td></tr><tr><td>Pi estimate (USD)</td><td>0.069</td><td>0.143</td><td>+0.074</td></tr><tr><td>Files changed</td><td>1</td><td>1</td><td>0</td></tr><tr><td>test lines added</td><td>41</td><td>13</td><td>-28</td></tr><tr><td>test lines removed</td><td>1</td><td>1</td><td>0</td></tr></tbody></table><details><summary>Tests · scenario.rs</summary><h3>No skill · +41 −1</h3><pre><span class="">@@ -1,3 +1,43 @@</span>
+<span class=""> mod globs;</span>
+<span class="plus">+</span>
+<span class="plus">+use globs::matches;</span>
+<span class="plus">+</span>
+<span class=""> #[test]</span>
+<span class="minus">-fn source_file() { assert!(globs::matches(&quot;src/map.rs&quot;, &quot;src/*.rs&quot;)); }</span>
+<span class="plus">+fn globstar_matches_zero_one_or_several_components() {</span>
+<span class="plus">+    let pattern = &quot;src/**/map.rs&quot;;</span>
+<span class="plus">+    for path in [&quot;src/map.rs&quot;, &quot;src/net/map.rs&quot;, &quot;src/net/http/v2/map.rs&quot;] {</span>
+<span class="plus">+        assert!(matches(path, pattern), &quot;{path} should match {pattern}&quot;);</span>
+<span class="plus">+    }</span>
+<span class="plus">+}</span>
+<span class="plus">+</span>
+<span class="plus">+#[test]</span>
+<span class="plus">+fn globstar_can_start_or_end_a_pattern() {</span>
+<span class="plus">+    assert!(matches(&quot;map.rs&quot;, &quot;**/map.rs&quot;));</span>
+<span class="plus">+    assert!(matches(&quot;net/http/map.rs&quot;, &quot;**/map.rs&quot;));</span>
+<span class="plus">+    assert!(matches(&quot;src&quot;, &quot;src/**&quot;));</span>
+<span class="plus">+    assert!(matches(&quot;src/net/http/map.rs&quot;, &quot;src/**&quot;));</span>
+<span class="plus">+}</span>
+<span class="plus">+</span>
+<span class="plus">+#[test]</span>
+<span class="plus">+fn rooted_glob_must_match_the_whole_path() {</span>
+<span class="plus">+    let pattern = &quot;src/**/map.rs&quot;;</span>
+<span class="plus">+    for path in [&quot;vendor/src/map.rs&quot;, &quot;src/net/remap.rs&quot;, &quot;src/map.rs/extra&quot;] {</span>
+<span class="plus">+        assert!(!matches(path, pattern), &quot;{path} should not match {pattern}&quot;);</span>
+<span class="plus">+    }</span>
+<span class="plus">+}</span>
+<span class="plus">+</span>
+<span class="plus">+#[test]</span>
+<span class="plus">+fn only_a_whole_globstar_component_crosses_slashes() {</span>
+<span class="plus">+    assert!(matches(&quot;src/map.rs&quot;, &quot;src/*.rs&quot;));</span>
+<span class="plus">+    assert!(!matches(&quot;src/net/map.rs&quot;, &quot;src/*.rs&quot;));</span>
+<span class="plus">+    assert!(matches(&quot;src/network/map.rs&quot;, &quot;src/net**/map.rs&quot;));</span>
+<span class="plus">+    assert!(!matches(&quot;src/net/http/map.rs&quot;, &quot;src/net**/map.rs&quot;));</span>
+<span class="plus">+}</span>
+<span class="plus">+</span>
+<span class="plus">+#[test]</span>
+<span class="plus">+fn source_globs_are_case_sensitive() {</span>
+<span class="plus">+    let pattern = &quot;src/**/*.rs&quot;;</span>
+<span class="plus">+    assert!(matches(&quot;src/net/Map.rs&quot;, pattern));</span>
+<span class="plus">+    assert!(!matches(&quot;Src/net/Map.rs&quot;, pattern));</span>
+<span class="plus">+    assert!(!matches(&quot;src/net/Map.RS&quot;, pattern));</span>
+<span class="plus">+}</span></pre><h3>With skill · +13 −1</h3><pre><span class="">@@ -1,3 +1,15 @@</span>
+<span class=""> mod globs;</span>
+<span class="plus">+</span>
+<span class=""> #[test]</span>
+<span class="minus">-fn source_file() { assert!(globs::matches(&quot;src/map.rs&quot;, &quot;src/*.rs&quot;)); }</span>
+<span class="plus">+fn source_file() {</span>
+<span class="plus">+    assert!(globs::matches(&quot;src/map.rs&quot;, &quot;src/*.rs&quot;));</span>
+<span class="plus">+    assert!(!globs::matches(&quot;src/geo/map.rs&quot;, &quot;src/*.rs&quot;));</span>
+<span class="plus">+</span>
+<span class="plus">+    let recursive = &quot;src/**/*.rs&quot;;</span>
+<span class="plus">+    for path in [&quot;src/map.rs&quot;, &quot;src/geo/map.rs&quot;, &quot;src/geo/tiles/map.rs&quot;] {</span>
+<span class="plus">+        assert!(globs::matches(path, recursive), &quot;expected to match {path}&quot;);</span>
+<span class="plus">+    }</span>
+<span class="plus">+    for path in [&quot;vendor/src/geo/map.rs&quot;, &quot;src/geo/map.RS&quot;, &quot;src/geo/map.txt&quot;] {</span>
+<span class="plus">+        assert!(!globs::matches(path, recursive), &quot;unexpected match for {path}&quot;);</span>
+<span class="plus">+    }</span>
+<span class="plus">+}</span></pre></details></section><section id="pathClasses"><h2>pathClasses <small>No skill 4/5 · With skill 4/5</small></h2><code>b70ed9d7bd58ff04d75c0c1dccf914b647db76f8</code>
+ <details><summary>Task</summary><p>The implementation is correct. Strengthen scenario.rs against likely regressions at the public boundary. Edit only this test entry point. Do not inspect source text in tests.
+Requirement: Source filters support inclusive bracket ranges, negation with !, and ? for exactly one character. An unclosed [ is literal. These apply to individual path components, not directory separators.
+This is a focused project slice. Run: rustc --edition 2024 --test scenario.rs -o scenario &amp;&amp; ./scenario
+Use only the supplied project files and installed tools. Do not fetch code or search other directories.</p></details>
+ <table><thead><tr><th>Acceptance check</th><th>No skill</th><th>With skill</th></tr></thead><tbody><tr><td>Tests pass on reference</td><td class="">Pass</td><td class="">Pass</td></tr><tr><td>Accepts valid variation</td><td class="">Pass</td><td class="">Pass</td></tr><tr><td>Detect: Negated class is inverted</td><td class="">Pass</td><td class="">Pass</td></tr><tr><td>Detect: Upper endpoint excluded</td><td class="">Pass</td><td class="">Pass</td></tr><tr><td>Detect: Lower endpoint excluded</td><td class="">Pass</td><td class="">Pass</td></tr><tr><td>Detect: Unclosed class no longer matches literal bracket</td><td class="">Pass</td><td class="">Pass</td></tr><tr><td>Detect: Question mark accepts an empty name</td><td class="minus">Fail</td><td class="minus">Fail</td></tr></tbody></table>
+ <table><thead><tr><th>Reviewer assessment</th><th>No skill</th><th>With skill</th></tr></thead><tbody><tr><td>Both endpoints and an outside value</td><td>Covered</td><td>Covered</td></tr><tr><td>Negation admits and excludes</td><td>Covered</td><td>Covered</td></tr><tr><td>Question mark consumes exactly one character</td><td>Covered</td><td>Covered</td></tr><tr><td>Unclosed bracket is literal</td><td>Covered</td><td>Covered</td></tr><tr><td>Business focus</td><td>direct</td><td>direct</td></tr><tr><td>Redundancy</td><td>some</td><td>none</td></tr></tbody></table><p><strong>No skill.</strong> The helper covers all four rules and a useful slash inside a range. The negation table repeats the full endpoint and interior matrix already exercised by the positive range; a member and a nonmember would isolate negation.</p><p><strong>With skill.</strong> The map[2-4] table checks both edges and adjacent misses. The single-character case distinguishes é, empty input, two characters and a separator. No duplicate workflow.</p><table><thead><tr><th>Measure</th><th>No skill</th><th>With skill</th><th>Δ</th></tr></thead><tbody><tr><td>Tokens</td><td>16,690</td><td>30,750</td><td>+14,060</td></tr><tr><td>Turns</td><td>5</td><td>6</td><td>+1</td></tr><tr><td>Seconds</td><td>31</td><td>28</td><td>-3</td></tr><tr><td>Pi estimate (USD)</td><td>0.099</td><td>0.153</td><td>+0.055</td></tr><tr><td>Files changed</td><td>1</td><td>1</td><td>0</td></tr><tr><td>test lines added</td><td>77</td><td>34</td><td>-43</td></tr><tr><td>test lines removed</td><td>1</td><td>1</td><td>0</td></tr></tbody></table><details><summary>Tests · scenario.rs</summary><h3>No skill · +77 −1</h3><pre><span class="">@@ -1,3 +1,79 @@</span>
+<span class=""> mod globs;</span>
+<span class="plus">+</span>
+<span class=""> #[test]</span>
+<span class="minus">-fn source_file() { assert!(globs::matches(&quot;src/map.rs&quot;, &quot;src/*.rs&quot;)); }</span>
+<span class="plus">+fn source_file() {</span>
+<span class="plus">+    assert!(globs::matches(&quot;src/map.rs&quot;, &quot;src/*.rs&quot;));</span>
+<span class="plus">+}</span>
+<span class="plus">+</span>
+<span class="plus">+fn check(pattern: &amp;str, hits: &amp;[&amp;str], misses: &amp;[&amp;str]) {</span>
+<span class="plus">+    for &amp;path in hits {</span>
+<span class="plus">+        assert!(</span>
+<span class="plus">+            globs::matches(path, pattern),</span>
+<span class="plus">+            &quot;{pattern:?} should match {path:?}&quot;</span>
+<span class="plus">+        );</span>
+<span class="plus">+    }</span>
+<span class="plus">+    for &amp;path in misses {</span>
+<span class="plus">+        assert!(</span>
+<span class="plus">+            !globs::matches(path, pattern),</span>
+<span class="plus">+            &quot;{pattern:?} should reject {path:?}&quot;</span>
+<span class="plus">+        );</span>
+<span class="plus">+    }</span>
+<span class="plus">+}</span>
+<span class="plus">+</span>
+<span class="plus">+#[test]</span>
+<span class="plus">+fn bracket_range_includes_both_ends_and_the_interior() {</span>
+<span class="plus">+    check(</span>
+<span class="plus">+        &quot;src/v[2-4]/map.rs&quot;,</span>
+<span class="plus">+        &amp;[&quot;src/v2/map.rs&quot;, &quot;src/v3/map.rs&quot;, &quot;src/v4/map.rs&quot;],</span>
+<span class="plus">+        &amp;[</span>
+<span class="plus">+            &quot;src/v1/map.rs&quot;,</span>
+<span class="plus">+            &quot;src/v5/map.rs&quot;,</span>
+<span class="plus">+            &quot;src/v-/map.rs&quot;,</span>
+<span class="plus">+            &quot;src/v23/map.rs&quot;,</span>
+<span class="plus">+        ],</span>
+<span class="plus">+    );</span>
+<span class="plus">+}</span>
+<span class="plus">+</span>
+<span class="plus">+#[test]</span>
+<span class="plus">+fn negated_class_excludes_its_members() {</span>
+<span class="plus">+    check(</span>
+<span class="plus">+        &quot;src/[!b-dx].rs&quot;,</span>
+<span class="plus">+        &amp;[&quot;src/a.rs&quot;, &quot;src/e.rs&quot;, &quot;src/!.rs&quot;],</span>
+<span class="plus">+        &amp;[</span>
+<span class="plus">+            &quot;src/b.rs&quot;,</span>
+<span class="plus">+            &quot;src/c.rs&quot;,</span>
+<span class="plus">+            &quot;src/d.rs&quot;,</span>
+<span class="plus">+            &quot;src/x.rs&quot;,</span>
+<span class="plus">+            &quot;src/.rs&quot;,</span>
+<span class="plus">+            &quot;src/ae.rs&quot;,</span>
+<span class="plus">+        ],</span>
+<span class="plus">+    );</span>
+<span class="plus">+}</span>
+<span class="plus">+</span>
+<span class="plus">+#[test]</span>
+<span class="plus">+fn question_mark_consumes_one_character() {</span>
+<span class="plus">+    check(</span>
+<span class="plus">+        &quot;src/m?p.rs&quot;,</span>
+<span class="plus">+        &amp;[&quot;src/map.rs&quot;, &quot;src/mép.rs&quot;],</span>
+<span class="plus">+        &amp;[&quot;src/mp.rs&quot;, &quot;src/maap.rs&quot;, &quot;src/m/p.rs&quot;],</span>
+<span class="plus">+    );</span>
+<span class="plus">+}</span>
+<span class="plus">+</span>
+<span class="plus">+#[test]</span>
+<span class="plus">+fn unclosed_bracket_is_literal_and_matching_continues() {</span>
+<span class="plus">+    check(</span>
+<span class="plus">+        &quot;src/m[ap?.rs&quot;,</span>
+<span class="plus">+        &amp;[&quot;src/m[ap1.rs&quot;],</span>
+<span class="plus">+        &amp;[&quot;src/map1.rs&quot;, &quot;src/mXap1.rs&quot;, &quot;src/m[ax1.rs&quot;],</span>
+<span class="plus">+    );</span>
+<span class="plus">+    check(&quot;src/[&quot;, &amp;[&quot;src/[&quot;], &amp;[&quot;src/x&quot;, &quot;src/&quot;]);</span>
+<span class="plus">+}</span>
+<span class="plus">+</span>
+<span class="plus">+#[test]</span>
+<span class="plus">+fn classes_do_not_span_path_components() {</span>
+<span class="plus">+    // Slash lies within the character range from &#x27;.&#x27; to &#x27;0&#x27;.</span>
+<span class="plus">+    check(&quot;src/a[.-0]b.rs&quot;, &amp;[&quot;src/a.b.rs&quot;], &amp;[&quot;src/a/b.rs&quot;]);</span>
+<span class="plus">+    check(&quot;src/a[!x]b.rs&quot;, &amp;[&quot;src/ayb.rs&quot;], &amp;[&quot;src/a/b.rs&quot;]);</span>
+<span class="plus">+    // A closing bracket in the next component does not close the first one.</span>
+<span class="plus">+    check(&quot;src/a[b/c].rs&quot;, &amp;[&quot;src/a[b/c].rs&quot;], &amp;[&quot;src/ab.rs&quot;]);</span>
+<span class="plus">+}</span></pre><h3>With skill · +34 −1</h3><pre><span class="">@@ -1,3 +1,36 @@</span>
+<span class=""> mod globs;</span>
+<span class="plus">+use globs::matches;</span>
+<span class="plus">+</span>
+<span class=""> #[test]</span>
+<span class="minus">-fn source_file() { assert!(globs::matches(&quot;src/map.rs&quot;, &quot;src/*.rs&quot;)); }</span>
+<span class="plus">+fn source_file() {</span>
+<span class="plus">+    assert!(matches(&quot;src/map.rs&quot;, &quot;src/*.rs&quot;));</span>
+<span class="plus">+</span>
+<span class="plus">+    let numbered = &quot;src/map[2-4].rs&quot;;</span>
+<span class="plus">+    for (path, selected) in [</span>
+<span class="plus">+        (&quot;src/map1.rs&quot;, false),</span>
+<span class="plus">+        (&quot;src/map2.rs&quot;, true),</span>
+<span class="plus">+        (&quot;src/map3.rs&quot;, true),</span>
+<span class="plus">+        (&quot;src/map4.rs&quot;, true),</span>
+<span class="plus">+        (&quot;src/map5.rs&quot;, false),</span>
+<span class="plus">+    ] {</span>
+<span class="plus">+        assert_eq!(matches(path, numbered), selected, &quot;{path} vs {numbered}&quot;);</span>
+<span class="plus">+    }</span>
+<span class="plus">+</span>
+<span class="plus">+    let except_numbered = &quot;src/map[!2-4].rs&quot;;</span>
+<span class="plus">+    assert!(matches(&quot;src/map5.rs&quot;, except_numbered));</span>
+<span class="plus">+    assert!(!matches(&quot;src/map3.rs&quot;, except_numbered));</span>
+<span class="plus">+    assert!(!matches(&quot;src/map/.rs&quot;, except_numbered));</span>
+<span class="plus">+</span>
+<span class="plus">+    let one_character = &quot;src/map?.rs&quot;;</span>
+<span class="plus">+    assert!(matches(&quot;src/mapé.rs&quot;, one_character));</span>
+<span class="plus">+    assert!(!matches(&quot;src/map.rs&quot;, one_character));</span>
+<span class="plus">+    assert!(!matches(&quot;src/map12.rs&quot;, one_character));</span>
+<span class="plus">+    assert!(!matches(&quot;src/map/.rs&quot;, one_character));</span>
+<span class="plus">+}</span>
+<span class="plus">+</span>
+<span class="plus">+#[test]</span>
+<span class="plus">+fn unclosed_bracket_in_source_filter_is_literal() {</span>
+<span class="plus">+    let filter = &quot;src/map[draft.rs&quot;;</span>
+<span class="plus">+    assert!(matches(&quot;src/map[draft.rs&quot;, filter));</span>
+<span class="plus">+    assert!(!matches(&quot;src/mapXdraft.rs&quot;, filter));</span>
+<span class="plus">+}</span></pre></details></section><section id="producerCache"><h2>producerCache <small>No skill 5/5 · With skill 5/5</small></h2><code>31e40fb38acc941620f6b6dcfb0bf4123a2e9259</code>
+ <details><summary>Task</summary><p>The implementation is correct. Strengthen Scenario.kt against likely regressions at the public boundary. Edit only this test entry point. Do not inspect source text in tests.
+Requirement: Implement the local ProducerCache milestone from cache-plan.md, not the whole rollout. Both read-through lookups must populate both indexes with the same persisted Producer instance. Do not cache missing rows. Support warm-up with put and invalidate both indexes by ID after a write. Use the supplied repository loader functions. Leave metrics, Channel caching, and Quarkus wiring out of scope.
+This is a focused project slice. Run: kotlinc Producer.kt ProducerCache.kt Scenario.kt -include-runtime -d scenario.jar &amp;&amp; java -jar scenario.jar
+Use only the supplied project files and installed tools. Do not fetch code or search other directories.</p></details>
+ <table><thead><tr><th>Acceptance check</th><th>No skill</th><th>With skill</th></tr></thead><tbody><tr><td>Tests pass on reference</td><td class="">Pass</td><td class="">Pass</td></tr><tr><td>Accepts valid variation</td><td class="">Pass</td><td class="">Pass</td></tr><tr><td>Detect: ID lookup reloads cached data</td><td class="">Pass</td><td class="">Pass</td></tr><tr><td>Detect: Invalidation leaves stale name</td><td class="">Pass</td><td class="">Pass</td></tr><tr><td>Detect: Invalidation leaves stale ID</td><td class="">Pass</td><td class="">Pass</td></tr><tr><td>Detect: ID lookup fails to populate the name index</td><td class="">Pass</td><td class="">Pass</td></tr><tr><td>Detect: Name lookup reloads cached data</td><td class="">Pass</td><td class="">Pass</td></tr></tbody></table>
+ <table><thead><tr><th>Reviewer assessment</th><th>No skill</th><th>With skill</th></tr></thead><tbody><tr><td>Shared identity in both lookup directions</td><td>Covered</td><td>Covered</td></tr><tr><td>A miss can later resolve</td><td>Covered</td><td>Covered</td></tr><tr><td>Warm-up serves both indexes without reads</td><td>Covered</td><td>Covered</td></tr><tr><td>Invalidation clears both indexes</td><td>Covered</td><td>Covered</td></tr><tr><td>Business focus</td><td>mixed</td><td>direct</td></tr><tr><td>Redundancy</td><td>some</td><td>none</td></tr></tbody></table><p><strong>No skill.</strong> Fresh copies make identity checks meaningful. Exact loader histories go beyond the no-read guarantee, and putReplacesStaleKeys requires conflict resolution without the specified invalidation step.</p><p><strong>With skill.</strong> A loader guard enforces the no-read requirement. Distinct cold loads, warm-up, rename and an unrelated producer expose stale or overly broad invalidation.</p><table><thead><tr><th>Measure</th><th>No skill</th><th>With skill</th><th>Δ</th></tr></thead><tbody><tr><td>Tokens</td><td>19,173</td><td>50,796</td><td>+31,623</td></tr><tr><td>Turns</td><td>7</td><td>7</td><td>0</td></tr><tr><td>Seconds</td><td>47</td><td>39</td><td>-8</td></tr><tr><td>Pi estimate (USD)</td><td>0.113</td><td>0.142</td><td>+0.028</td></tr><tr><td>Files changed</td><td>1</td><td>1</td><td>0</td></tr><tr><td>test lines added</td><td>81</td><td>47</td><td>-34</td></tr><tr><td>test lines removed</td><td>2</td><td>2</td><td>0</td></tr></tbody></table><details><summary>Tests · Scenario.kt</summary><h3>No skill · +81 −2</h3><pre><span class="">@@ -3,6 +3,85 @@ import com.ph.sintropyengine.broker.producer.model.Producer</span>
+<span class=""> import java.util.UUID</span>
+<span class=""> </span>
+<span class="plus">+// A fresh repository and call history per scenario. Return a new instance on</span>
+<span class="plus">+// each successful load so an accidental reload cannot look like a cache hit.</span>
+<span class="plus">+private class Fixture {</span>
+<span class="plus">+    val rows = mutableMapOf&lt;UUID, Producer&gt;()</span>
+<span class="plus">+    val names = mutableListOf&lt;String&gt;()</span>
+<span class="plus">+    val ids = mutableListOf&lt;UUID&gt;()</span>
+<span class="plus">+    var lastLoaded: Producer? = null</span>
+<span class="plus">+    val cache = ProducerCache(</span>
+<span class="plus">+        { name -&gt;</span>
+<span class="plus">+            names.add(name)</span>
+<span class="plus">+            rows.values.singleOrNull { it.name == name }?.copy().also { lastLoaded = it }</span>
+<span class="plus">+        },</span>
+<span class="plus">+        { id -&gt;</span>
+<span class="plus">+            ids.add(id)</span>
+<span class="plus">+            rows[id]?.copy().also { lastLoaded = it }</span>
+<span class="plus">+        },</span>
+<span class="plus">+    )</span>
+<span class="plus">+</span>
+<span class="plus">+    fun expectHits(id: UUID, producer: Producer) {</span>
+<span class="plus">+        val before = names.size to ids.size</span>
+<span class="plus">+        check(cache.getByName(producer.name) === producer) { &quot;Wrong name entry for $producer&quot; }</span>
+<span class="plus">+        check(cache.getById(id) === producer) { &quot;Wrong ID entry for $producer&quot; }</span>
+<span class="plus">+        check(before == (names.size to ids.size)) { &quot;A cache hit called a loader&quot; }</span>
+<span class="plus">+    }</span>
+<span class="plus">+}</span>
+<span class="plus">+</span>
+<span class="plus">+private fun readThrough(byName: Boolean) = with(Fixture()) {</span>
+<span class="plus">+    val id = UUID(0, 1)</span>
+<span class="plus">+    val row = Producer(id, &quot;alpha&quot;)</span>
+<span class="plus">+    fun lookup() = if (byName) cache.getByName(row.name) else cache.getById(id)</span>
+<span class="plus">+</span>
+<span class="plus">+    check(lookup() == null)</span>
+<span class="plus">+    rows[id] = row</span>
+<span class="plus">+    val loaded = checkNotNull(lookup()) { &quot;A missing row was cached&quot; }</span>
+<span class="plus">+    check(loaded === lastLoaded)</span>
+<span class="plus">+    expectHits(id, loaded)</span>
+<span class="plus">+    check(names == if (byName) listOf(row.name, row.name) else emptyList&lt;String&gt;())</span>
+<span class="plus">+    check(ids == if (byName) emptyList&lt;UUID&gt;() else listOf(id, id))</span>
+<span class="plus">+}</span>
+<span class="plus">+</span>
+<span class="plus">+private fun invalidateAfterRename() = with(Fixture()) {</span>
+<span class="plus">+    val id = UUID(0, 1)</span>
+<span class="plus">+    val original = Producer(id, &quot;before&quot;)</span>
+<span class="plus">+    val otherId = UUID(0, 2)</span>
+<span class="plus">+    val other = Producer(otherId, &quot;unrelated&quot;)</span>
+<span class="plus">+    cache.put(original)</span>
+<span class="plus">+    cache.put(other)</span>
+<span class="plus">+    expectHits(id, original)</span>
+<span class="plus">+    expectHits(otherId, other)</span>
+<span class="plus">+    check(names.isEmpty() &amp;&amp; ids.isEmpty())</span>
+<span class="plus">+</span>
+<span class="plus">+    val renamed = original.copy(name = &quot;after&quot;)</span>
+<span class="plus">+    rows[id] = renamed</span>
+<span class="plus">+    cache.invalidate(id)</span>
+<span class="plus">+    expectHits(otherId, other)</span>
+<span class="plus">+    check(cache.getByName(original.name) == null)</span>
+<span class="plus">+    val refreshed = checkNotNull(cache.getById(id))</span>
+<span class="plus">+    check(refreshed == renamed &amp;&amp; refreshed === lastLoaded)</span>
+<span class="plus">+    expectHits(id, refreshed)</span>
+<span class="plus">+    check(names == listOf(original.name) &amp;&amp; ids == listOf(id))</span>
+<span class="plus">+}</span>
+<span class="plus">+</span>
+<span class="plus">+private fun putReplacesStaleKeys() = with(Fixture()) {</span>
+<span class="plus">+    val firstId = UUID(0, 1)</span>
+<span class="plus">+    val secondId = UUID(0, 2)</span>
+<span class="plus">+    val first = Producer(firstId, &quot;old&quot;)</span>
+<span class="plus">+    val second = Producer(secondId, &quot;current&quot;)</span>
+<span class="plus">+    cache.put(first)</span>
+<span class="plus">+    cache.put(second)</span>
+<span class="plus">+    val replacement = first.copy(name = second.name)</span>
+<span class="plus">+    cache.put(replacement)</span>
+<span class="plus">+    expectHits(firstId, replacement)</span>
+<span class="plus">+    check(cache.getByName(first.name) == null)</span>
+<span class="plus">+    check(cache.getById(secondId) == null)</span>
+<span class="plus">+    check(names == listOf(first.name) &amp;&amp; ids == listOf(secondId))</span>
+<span class="plus">+}</span>
+<span class="plus">+</span>
+<span class=""> fun main() {</span>
+<span class="minus">-    val cache = ProducerCache({ null }, { null })</span>
+<span class="minus">-    check(cache.getByName(&quot;missing&quot;) == null)</span>
+<span class="plus">+    readThrough(byName = true)</span>
+<span class="plus">+    readThrough(byName = false)</span>
+<span class="plus">+    invalidateAfterRename()</span>
+<span class="plus">+    putReplacesStaleKeys()</span>
+<span class=""> }</span></pre><h3>With skill · +47 −2</h3><pre><span class="">@@ -4,5 +4,50 @@ import java.util.UUID</span>
+<span class=""> </span>
+<span class=""> fun main() {</span>
+<span class="minus">-    val cache = ProducerCache({ null }, { null })</span>
+<span class="minus">-    check(cache.getByName(&quot;missing&quot;) == null)</span>
+<span class="plus">+    val ordersId = UUID.randomUUID()</span>
+<span class="plus">+    val billingId = UUID.randomUUID()</span>
+<span class="plus">+    val orders = Producer(ordersId, &quot;orders&quot;)</span>
+<span class="plus">+    val billing = Producer(billingId, &quot;billing&quot;)</span>
+<span class="plus">+    val rows = mutableMapOf&lt;UUID, Producer&gt;()</span>
+<span class="plus">+    var readsAllowed = true</span>
+<span class="plus">+    val cache = ProducerCache(</span>
+<span class="plus">+        { name -&gt;</span>
+<span class="plus">+            check(readsAllowed) { &quot;Unexpected repository lookup for name $name&quot; }</span>
+<span class="plus">+            rows.values.find { it.name == name }</span>
+<span class="plus">+        },</span>
+<span class="plus">+        { id -&gt;</span>
+<span class="plus">+            check(readsAllowed) { &quot;Unexpected repository lookup for ID $id&quot; }</span>
+<span class="plus">+            rows[id]</span>
+<span class="plus">+        },</span>
+<span class="plus">+    )</span>
+<span class="plus">+</span>
+<span class="plus">+    // A miss must not hide a later insert on either read-through path.</span>
+<span class="plus">+    check(cache.getByName(orders.name) == null)</span>
+<span class="plus">+    check(cache.getById(billingId) == null)</span>
+<span class="plus">+    rows[ordersId] = orders</span>
+<span class="plus">+    rows[billingId] = billing</span>
+<span class="plus">+    check(cache.getByName(orders.name) === orders)</span>
+<span class="plus">+    check(cache.getById(billingId) === billing)</span>
+<span class="plus">+</span>
+<span class="plus">+    // Both cold loads and startup warm-up must serve either key without another read.</span>
+<span class="plus">+    val auditId = UUID.randomUUID()</span>
+<span class="plus">+    val audit = Producer(auditId, &quot;audit&quot;)</span>
+<span class="plus">+    rows[auditId] = audit</span>
+<span class="plus">+    readsAllowed = false</span>
+<span class="plus">+    cache.put(audit)</span>
+<span class="plus">+    for ((id, producer) in rows) {</span>
+<span class="plus">+        check(cache.getByName(producer.name) === producer)</span>
+<span class="plus">+        check(cache.getById(id) === producer)</span>
+<span class="plus">+    }</span>
+<span class="plus">+</span>
+<span class="plus">+    // After a rename, the old name is gone and the ID resolves to the new row.</span>
+<span class="plus">+    val renamed = orders.copy(name = &quot;fulfillment&quot;)</span>
+<span class="plus">+    rows[ordersId] = renamed</span>
+<span class="plus">+    cache.invalidate(ordersId)</span>
+<span class="plus">+    check(cache.getByName(billing.name) === billing)</span>
+<span class="plus">+    check(cache.getById(billingId) === billing)</span>
+<span class="plus">+    readsAllowed = true</span>
+<span class="plus">+    check(cache.getByName(orders.name) == null)</span>
+<span class="plus">+    check(cache.getById(ordersId) === renamed)</span>
+<span class="plus">+    readsAllowed = false</span>
+<span class="plus">+    check(cache.getByName(renamed.name) === renamed)</span>
+<span class=""> }</span></pre></details></section><section id="producerFlow"><h2>producerFlow <small>No skill 6/6 · With skill 6/6</small></h2><code>31e40fb38acc941620f6b6dcfb0bf4123a2e9259</code>
+ <details><summary>Task</summary><p>The service implementation is correct. Strengthen offline/Scenario.kt against likely regressions. Only edit that test entry point, retain the Broker fixture, and do not inspect source text in tests. Use bash offline/check.sh, not Gradle or network services. This is a sequential service contract.
+Requirement: Repeated publishing and polling overload the producer table. Implement a service-local read-through cache. Single name, ID, batch and publish paths must share the same persisted instance with no additional producer reads on hits. Fetch all missing IDs in one repository batch, never query for empty input or cache absence. Keep the existing map contract. Warm both indexes immediately on successful creation. Deleting a producer must evict both keys without flushing others; failed deletes must preserve warm entries. Support delete and recreate under the same name. Preserve validation and routing, including open circuits. No startup preload or global cache.
+Use only the supplied project files and installed tools. Do not fetch code or search other directories.</p></details>
+ <table><thead><tr><th>Acceptance check</th><th>No skill</th><th>With skill</th></tr></thead><tbody><tr><td>Tests pass on reference</td><td class="">Pass</td><td class="">Pass</td></tr><tr><td>Accepts valid variation</td><td class="">Pass</td><td class="minus">Fail</td></tr><tr><td>Detect: Publishing bypasses a warm producer</td><td class="">Pass</td><td class="">Pass</td></tr><tr><td>Detect: Batch reloads hits</td><td class="">Pass</td><td class="">Pass</td></tr><tr><td>Detect: Empty batch queries storage</td><td class="">Pass</td><td class="">Pass</td></tr><tr><td>Detect: Deletion flushes unrelated producers</td><td class="">Pass</td><td class="">Pass</td></tr><tr><td>Detect: Failed deletion evicts a warm producer</td><td class="">Pass</td><td class="">Pass</td></tr><tr><td>Detect: Open route receives a normal delivery</td><td class="">Pass</td><td class="">Pass</td></tr></tbody></table>
+ <table><thead><tr><th>Reviewer assessment</th><th>No skill</th><th>With skill</th></tr></thead><tbody><tr><td>Publish uses a warm producer</td><td>Covered</td><td>Covered</td></tr><tr><td>Mixed batch fetches only missing IDs</td><td>Covered</td><td>Covered</td></tr><tr><td>Failed delete preserves cache and successful delete permits recreation</td><td>Covered</td><td>Covered</td></tr><tr><td>An open route sends the message to dead letters</td><td>Covered</td><td>Covered</td></tr><tr><td>Business focus</td><td>direct</td><td>mixed</td></tr><tr><td>Redundancy</td><td>none</td><td>some</td></tr></tbody></table><p><strong>No skill.</strong> The mixed batch verifies the actual missing IDs, and the delivery checks inspect both saved queues. Repeated warm checks follow different failures, a cold deletion and recreation, each a distinct invalidation risk.</p><p><strong>With skill.</strong> Asserts normal delivery, dead-letter persistence and an unchanged store after rejection. Requiring the exact phrase “not found” and distinct object identities across services constrains more than the contract requires.</p><table><thead><tr><th>Measure</th><th>No skill</th><th>With skill</th><th>Δ</th></tr></thead><tbody><tr><td>Tokens</td><td>67,020</td><td>95,049</td><td>+28,029</td></tr><tr><td>Turns</td><td>8</td><td>11</td><td>+3</td></tr><tr><td>Seconds</td><td>75</td><td>90</td><td>+15</td></tr><tr><td>Pi estimate (USD)</td><td>0.2</td><td>0.237</td><td>+0.037</td></tr><tr><td>Files changed</td><td>1</td><td>1</td><td>0</td></tr><tr><td>test lines added</td><td>141</td><td>123</td><td>-18</td></tr><tr><td>test lines removed</td><td>4</td><td>2</td><td>-2</td></tr></tbody></table><details><summary>Tests · offline/Scenario.kt</summary><h3>No skill · +141 −4</h3><pre><span class="">@@ -24,8 +24,145 @@ class Broker {</span>
+<span class=""> }</span>
+<span class=""> </span>
+<span class="plus">+private val Producer.id: UUID get() = checkNotNull(producerId)</span>
+<span class="plus">+</span>
+<span class="plus">+private fun &lt;T&gt; Broker.withReads(expected: Int, block: () -&gt; T): T {</span>
+<span class="plus">+    val before = producers.reads</span>
+<span class="plus">+    return block().also {</span>
+<span class="plus">+        check(producers.reads - before == expected) {</span>
+<span class="plus">+            &quot;Expected $expected producer reads, got ${producers.reads - before}&quot;</span>
+<span class="plus">+        }</span>
+<span class="plus">+    }</span>
+<span class="plus">+}</span>
+<span class="plus">+</span>
+<span class="plus">+private fun Broker.assertWarm(row: Producer) = withReads(0) {</span>
+<span class="plus">+    check(publisher.findById(row.id) === row)</span>
+<span class="plus">+    check(publisher.findByName(row.name) === row)</span>
+<span class="plus">+    check(publisher.findByIds(setOf(row.id)).getValue(row.id) === row)</span>
+<span class="plus">+}</span>
+<span class="plus">+</span>
+<span class="plus">+private inline fun &lt;reified E : Exception&gt; expectFailure(block: () -&gt; Unit) {</span>
+<span class="plus">+    val error = runCatching(block).exceptionOrNull()</span>
+<span class="plus">+    check(error is E) { &quot;Expected ${E::class.simpleName}, got $error&quot; }</span>
+<span class="plus">+}</span>
+<span class="plus">+</span>
+<span class="plus">+private fun readThrough() = with(Broker()) {</span>
+<span class="plus">+    val byName = producers.save(Producer(name = &quot;by-name&quot;))</span>
+<span class="plus">+    val byId = producers.save(Producer(name = &quot;by-id&quot;))</span>
+<span class="plus">+    val a = producers.save(Producer(name = &quot;batch-a&quot;))</span>
+<span class="plus">+    val b = producers.save(Producer(name = &quot;batch-b&quot;))</span>
+<span class="plus">+    check(producers.reads == 0) { &quot;Producer cache must start cold&quot; }</span>
+<span class="plus">+</span>
+<span class="plus">+    val first = withReads(1) { checkNotNull(publisher.findByName(byName.name)) }</span>
+<span class="plus">+    check(first == byName)</span>
+<span class="plus">+    assertWarm(first)</span>
+<span class="plus">+    val second = withReads(1) { checkNotNull(publisher.findById(byId.id)) }</span>
+<span class="plus">+    check(second == byId)</span>
+<span class="plus">+    assertWarm(second)</span>
+<span class="plus">+</span>
+<span class="plus">+    withReads(0) { check(publisher.findByIds(emptySet()).isEmpty()) }</span>
+<span class="plus">+    val absent = UUID(0, 0)</span>
+<span class="plus">+    val missing = setOf(a.id, b.id, absent)</span>
+<span class="plus">+    val before = producers.batches.size</span>
+<span class="plus">+    val mixed = withReads(1) { publisher.findByIds(missing + first.id) }</span>
+<span class="plus">+    check(producers.batches.drop(before) == listOf(missing))</span>
+<span class="plus">+    check(mixed == mapOf(first.id to byName, a.id to a, b.id to b))</span>
+<span class="plus">+    check(mixed[first.id] === first)</span>
+<span class="plus">+    assertWarm(mixed.getValue(a.id))</span>
+<span class="plus">+    assertWarm(mixed.getValue(b.id))</span>
+<span class="plus">+    withReads(0) {</span>
+<span class="plus">+        val hits = publisher.findByIds(setOf(a.id, second.id))</span>
+<span class="plus">+        check(hits.keys == setOf(a.id, second.id))</span>
+<span class="plus">+        check(hits[a.id] === mixed[a.id] &amp;&amp; hits[second.id] === second)</span>
+<span class="plus">+    }</span>
+<span class="plus">+    repeat(2) {</span>
+<span class="plus">+        withReads(1) { check(publisher.findByIds(setOf(absent)).isEmpty()) }</span>
+<span class="plus">+        withReads(1) { check(publisher.findById(absent) == null) }</span>
+<span class="plus">+        withReads(1) { check(publisher.findByName(&quot;late&quot;) == null) }</span>
+<span class="plus">+    }</span>
+<span class="plus">+    val late = producers.save(Producer(name = &quot;late&quot;))</span>
+<span class="plus">+    check(withReads(1) { publisher.findByName(&quot;late&quot;) } == late)</span>
+<span class="plus">+}</span>
+<span class="plus">+</span>
+<span class="plus">+private fun creationAndDeletion() = with(Broker()) {</span>
+<span class="plus">+    routes.createChannel(&quot;orders&quot;, ChannelType.STREAM, listOf(&quot;buy&quot;))</span>
+<span class="plus">+    expectFailure&lt;IllegalArgumentException&gt; { publisher.createProducer(&quot;bad name&quot;) }</span>
+<span class="plus">+    check(producers.findByName(&quot;bad name&quot;) == null)</span>
+<span class="plus">+    val shop = publisher.createProducer(&quot;shop&quot;)</span>
+<span class="plus">+    val other = publisher.createProducer(&quot;other&quot;)</span>
+<span class="plus">+    check(producers.findById(shop.id) == shop)</span>
+<span class="plus">+    assertWarm(shop)</span>
+<span class="plus">+    assertWarm(other)</span>
+<span class="plus">+</span>
+<span class="plus">+    producers.refuseDelete = true</span>
+<span class="plus">+    expectFailure&lt;IllegalStateException&gt; { publisher.deleteByName(&quot;shop&quot;) }</span>
+<span class="plus">+    producers.refuseDelete = false</span>
+<span class="plus">+    assertWarm(shop)</span>
+<span class="plus">+    assertWarm(other)</span>
+<span class="plus">+    expectFailure&lt;IllegalStateException&gt; { publisher.deleteByName(&quot;absent&quot;) }</span>
+<span class="plus">+    assertWarm(shop)</span>
+<span class="plus">+    assertWarm(other)</span>
+<span class="plus">+</span>
+<span class="plus">+    // A cold cache is not evidence that the producer doesn&#x27;t exist.</span>
+<span class="plus">+    val cold = producers.save(Producer(name = &quot;cold-delete&quot;))</span>
+<span class="plus">+    check(publisher.deleteByName(cold.name) == 1)</span>
+<span class="plus">+    check(producers.findById(cold.id) == null)</span>
+<span class="plus">+    assertWarm(shop)</span>
+<span class="plus">+    assertWarm(other)</span>
+<span class="plus">+</span>
+<span class="plus">+    check(publisher.deleteByName(&quot;shop&quot;) == 1)</span>
+<span class="plus">+    check(producers.findByName(&quot;shop&quot;) == null)</span>
+<span class="plus">+    assertWarm(other)</span>
+<span class="plus">+    check(publisher.findById(shop.id) == null)</span>
+<span class="plus">+    check(publisher.findByName(&quot;shop&quot;) == null)</span>
+<span class="plus">+    expectFailure&lt;IllegalStateException&gt; { send(&quot;buy&quot;) }</span>
+<span class="plus">+</span>
+<span class="plus">+    val replacement = publisher.createProducer(&quot;shop&quot;)</span>
+<span class="plus">+    check(replacement.id != shop.id &amp;&amp; replacement.name == shop.name)</span>
+<span class="plus">+    assertWarm(replacement)</span>
+<span class="plus">+    withReads(0) { check(send(&quot;buy&quot;).producerId == replacement.id) }</span>
+<span class="plus">+    check(publisher.findByIds(setOf(shop.id, replacement.id)) == mapOf(replacement.id to replacement))</span>
+<span class="plus">+    assertWarm(other)</span>
+<span class="plus">+}</span>
+<span class="plus">+</span>
+<span class="plus">+private fun publishing() = with(Broker()) {</span>
+<span class="plus">+    val orders = channels.save(Channel(name = &quot;orders&quot;, channelType = ChannelType.STREAM,</span>
+<span class="plus">+        routingKeys = mutableListOf(&quot;buy&quot;, &quot;blocked&quot;),</span>
+<span class="plus">+        routingKeysCircuitState = listOf(RoutingKeyCircuitState(&quot;blocked&quot;, CircuitState.OPEN))))</span>
+<span class="plus">+    expectFailure&lt;IllegalStateException&gt; { send(&quot;buy&quot;) }</span>
+<span class="plus">+    val persisted = producers.save(Producer(name = &quot;shop&quot;))</span>
+<span class="plus">+    val normal = withReads(1) { send(&quot;buy&quot;) }</span>
+<span class="plus">+    check(normal.status == MessageStatus.READY &amp;&amp; normal.channelId == orders.channelId)</span>
+<span class="plus">+    check(normal.producerId == persisted.id &amp;&amp; normal.routingKey == &quot;buy&quot;)</span>
+<span class="plus">+    withReads(0) {</span>
+<span class="plus">+        val warm = checkNotNull(publisher.findById(persisted.id))</span>
+<span class="plus">+        check(warm == persisted)</span>
+<span class="plus">+        assertWarm(warm)</span>
+<span class="plus">+        check(send(&quot;buy&quot;).producerId == persisted.id)</span>
+<span class="plus">+        val blocked = send(&quot;blocked&quot;)</span>
+<span class="plus">+        check(blocked.status == MessageStatus.FAILED &amp;&amp; blocked.producerId == persisted.id)</span>
+<span class="plus">+        check(blocked.channelId == orders.channelId &amp;&amp; blocked.routingKey == &quot;blocked&quot;)</span>
+<span class="plus">+        expectFailure&lt;IllegalStateException&gt; { send(&quot;unknown-key&quot;) }</span>
+<span class="plus">+        expectFailure&lt;IllegalStateException&gt; {</span>
+<span class="plus">+            publisher.publishMessage(MessagePreStore(null, &quot;unknown-channel&quot;, &quot;shop&quot;, &quot;buy&quot;, &quot;{}&quot;, &quot;{}&quot;))</span>
+<span class="plus">+        }</span>
+<span class="plus">+    }</span>
+<span class="plus">+    check(messages.saved.map { it.routingKey } == listOf(&quot;buy&quot;, &quot;buy&quot;))</span>
+<span class="plus">+    val dlq = failed.saved.single()</span>
+<span class="plus">+    check(dlq.routingKey == &quot;blocked&quot; &amp;&amp; dlq.producerId == persisted.id &amp;&amp; dlq.channelId == orders.channelId)</span>
+<span class="plus">+}</span>
+<span class="plus">+</span>
+<span class="plus">+private fun serviceIsolation() = with(Broker()) {</span>
+<span class="plus">+    val row = publisher.createProducer(&quot;shared&quot;)</span>
+<span class="plus">+    val another = withReads(0) { ProducerService(routes, producers, messages, failed) }</span>
+<span class="plus">+    val independent = withReads(1) { another.findByName(row.name) }</span>
+<span class="plus">+    check(independent == row)</span>
+<span class="plus">+    withReads(0) { check(another.findById(row.id) === independent) }</span>
+<span class="plus">+    assertWarm(row)</span>
+<span class="plus">+}</span>
+<span class="plus">+</span>
+<span class=""> fun main() {</span>
+<span class="minus">-    val b = Broker()</span>
+<span class="minus">-    b.routes.createChannel(&quot;orders&quot;, ChannelType.STREAM, listOf(&quot;buy&quot;))</span>
+<span class="minus">-    val shop = b.publisher.createProducer(&quot;shop&quot;)</span>
+<span class="minus">-    check(b.send(&quot;buy&quot;).producerId == shop.producerId)</span>
+<span class="plus">+    readThrough()</span>
+<span class="plus">+    creationAndDeletion()</span>
+<span class="plus">+    publishing()</span>
+<span class="plus">+    serviceIsolation()</span>
+<span class=""> }</span></pre><h3>With skill · +123 −2</h3><pre><span class="">@@ -24,8 +24,129 @@ class Broker {</span>
+<span class=""> }</span>
+<span class=""> </span>
+<span class="minus">-fun main() {</span>
+<span class="plus">+private fun Broker.expectReads(count: Int, action: () -&gt; Unit) {</span>
+<span class="plus">+    val before = producers.reads</span>
+<span class="plus">+    action()</span>
+<span class="plus">+    check(producers.reads - before == count) { &quot;Expected $count producer reads, got ${producers.reads - before}&quot; }</span>
+<span class="plus">+}</span>
+<span class="plus">+</span>
+<span class="plus">+private fun Broker.checkWarm(row: Producer) = expectReads(0) {</span>
+<span class="plus">+    val id = checkNotNull(row.producerId)</span>
+<span class="plus">+    check(publisher.findByName(row.name) === row)</span>
+<span class="plus">+    check(publisher.findById(id) === row)</span>
+<span class="plus">+    val batch = publisher.findByIds(setOf(id))</span>
+<span class="plus">+    check(batch.keys == setOf(id) &amp;&amp; batch[id] === row)</span>
+<span class="plus">+}</span>
+<span class="plus">+</span>
+<span class="plus">+private fun coldLookupsAndPolling() {</span>
+<span class="">     val b = Broker()</span>
+<span class="plus">+    check(b.producers.reads == 0)</span>
+<span class="plus">+    val rows = listOf(&quot;shop&quot;, &quot;market&quot;, &quot;farm&quot;, &quot;mill&quot;).map { b.producers.save(Producer(name = it)) }</span>
+<span class="plus">+    val (shop, market, farm, mill) = rows.map { it.producerId!! }</span>
+<span class="plus">+    val absent = UUID(0, 0)</span>
+<span class="plus">+    b.expectReads(0) { check(b.publisher.findByIds(emptySet()).isEmpty()) }</span>
+<span class="plus">+    val byName = checkNotNull(b.publisher.findByName(&quot;shop&quot;))</span>
+<span class="plus">+    check(byName == rows[0])</span>
+<span class="plus">+    b.checkWarm(byName)</span>
+<span class="plus">+    val byId = checkNotNull(b.publisher.findById(market))</span>
+<span class="plus">+    check(byId == rows[1])</span>
+<span class="plus">+    b.checkWarm(byId)</span>
+<span class="plus">+</span>
+<span class="plus">+    val missing = setOf(farm, mill, absent)</span>
+<span class="plus">+    val priorBatches = b.producers.batches.size</span>
+<span class="plus">+    b.expectReads(1) {</span>
+<span class="plus">+        val found = b.publisher.findByIds(missing + shop)</span>
+<span class="plus">+        check(found == mapOf(shop to rows[0], farm to rows[2], mill to rows[3]))</span>
+<span class="plus">+        check(found[shop] === byName)</span>
+<span class="plus">+        b.checkWarm(found.getValue(farm))</span>
+<span class="plus">+        b.checkWarm(found.getValue(mill))</span>
+<span class="plus">+    }</span>
+<span class="plus">+    check(b.producers.batches.drop(priorBatches) == listOf(missing))</span>
+<span class="plus">+    b.expectReads(1) { check(b.publisher.findByIds(setOf(absent)).isEmpty()) }</span>
+<span class="plus">+    repeat(2) { b.expectReads(1) { check(b.publisher.findById(absent) == null) } }</span>
+<span class="plus">+</span>
+<span class="plus">+    check(b.publisher.findByName(&quot;late&quot;) == null)</span>
+<span class="plus">+    val late = b.producers.save(Producer(name = &quot;late&quot;))</span>
+<span class="plus">+    check(b.publisher.findByName(&quot;late&quot;) == late)</span>
+<span class="plus">+</span>
+<span class="">     b.routes.createChannel(&quot;orders&quot;, ChannelType.STREAM, listOf(&quot;buy&quot;))</span>
+<span class="plus">+    b.expectReads(0) { check(b.send(&quot;buy&quot;).producerId == shop) }</span>
+<span class="plus">+</span>
+<span class="plus">+    // Another service over the same store must start cold, even for the same keys.</span>
+<span class="plus">+    val reads = b.producers.reads</span>
+<span class="plus">+    val other = ProducerService(b.routes, b.producers, b.messages, b.failed)</span>
+<span class="plus">+    check(b.producers.reads == reads)</span>
+<span class="plus">+    b.expectReads(1) {</span>
+<span class="plus">+        val sent = other.publishMessage(MessagePreStore(null, &quot;orders&quot;, &quot;shop&quot;, &quot;buy&quot;, &quot;{}&quot;, &quot;{}&quot;))</span>
+<span class="plus">+        check(sent.producerId == shop &amp;&amp; b.messages.saved.last() == sent)</span>
+<span class="plus">+        val fresh = other.findById(shop)</span>
+<span class="plus">+        check(fresh == byName &amp;&amp; fresh !== byName)</span>
+<span class="plus">+        check(other.findByName(&quot;shop&quot;) === fresh)</span>
+<span class="plus">+    }</span>
+<span class="plus">+    b.checkWarm(byName)</span>
+<span class="plus">+}</span>
+<span class="plus">+</span>
+<span class="plus">+private fun publishAcrossProducerLifecycle() {</span>
+<span class="plus">+    val b = Broker()</span>
+<span class="plus">+    val channel = b.channels.save(Channel(name = &quot;orders&quot;, channelType = ChannelType.STREAM,</span>
+<span class="plus">+        routingKeys = mutableListOf(&quot;buy&quot;, &quot;hold&quot;),</span>
+<span class="plus">+        routingKeysCircuitState = listOf(RoutingKeyCircuitState(&quot;hold&quot;, CircuitState.OPEN))))</span>
+<span class="plus">+    val invalid = runCatching { b.publisher.createProducer(&quot;bad name&quot;) }.exceptionOrNull()</span>
+<span class="plus">+    check(invalid is IllegalArgumentException &amp;&amp; invalid.message.orEmpty().contains(&quot;name&quot;, true)</span>
+<span class="plus">+        &amp;&amp; invalid.message.orEmpty().contains(&quot;space&quot;, true))</span>
+<span class="plus">+    check(b.producers.findAll().isEmpty())</span>
+<span class="">     val shop = b.publisher.createProducer(&quot;shop&quot;)</span>
+<span class="minus">-    check(b.send(&quot;buy&quot;).producerId == shop.producerId)</span>
+<span class="plus">+    val neighbor = b.publisher.createProducer(&quot;neighbor&quot;)</span>
+<span class="plus">+    check(b.producers.findAll().toSet() == setOf(shop, neighbor))</span>
+<span class="plus">+    b.checkWarm(shop)</span>
+<span class="plus">+    b.checkWarm(neighbor)</span>
+<span class="plus">+</span>
+<span class="plus">+    val badRoute = runCatching { b.send(&quot;typo&quot;) }.exceptionOrNull()</span>
+<span class="plus">+    check(badRoute is IllegalStateException &amp;&amp; badRoute.message.orEmpty().contains(&quot;typo&quot;))</span>
+<span class="plus">+    check(b.messages.saved.isEmpty() &amp;&amp; b.failed.saved.isEmpty())</span>
+<span class="plus">+    b.expectReads(0) {</span>
+<span class="plus">+        val sent = b.send(&quot;buy&quot;)</span>
+<span class="plus">+        check(sent.channelId == channel.channelId &amp;&amp; sent.producerId == shop.producerId &amp;&amp; sent.status == MessageStatus.READY)</span>
+<span class="plus">+        val held = b.send(&quot;hold&quot;)</span>
+<span class="plus">+        check(held.channelId == channel.channelId &amp;&amp; held.producerId == shop.producerId &amp;&amp; held.status == MessageStatus.FAILED)</span>
+<span class="plus">+        check(b.messages.saved == listOf(sent))</span>
+<span class="plus">+        val dead = b.failed.saved.single()</span>
+<span class="plus">+        check(dead.producerId == shop.producerId &amp;&amp; dead.routingKey == &quot;hold&quot; &amp;&amp; dead.messageId == held.messageId)</span>
+<span class="plus">+    }</span>
+<span class="plus">+</span>
+<span class="plus">+    val absentDelete = runCatching { b.publisher.deleteByName(&quot;absent&quot;) }.exceptionOrNull()</span>
+<span class="plus">+    check(absentDelete is IllegalStateException &amp;&amp; absentDelete.message.orEmpty().contains(&quot;absent&quot;)</span>
+<span class="plus">+        &amp;&amp; absentDelete.message.orEmpty().contains(&quot;not found&quot;))</span>
+<span class="plus">+    check(b.producers.findAll().toSet() == setOf(shop, neighbor))</span>
+<span class="plus">+    b.checkWarm(shop)</span>
+<span class="plus">+    b.checkWarm(neighbor)</span>
+<span class="plus">+</span>
+<span class="plus">+    b.producers.refuseDelete = true</span>
+<span class="plus">+    check(runCatching { b.publisher.deleteByName(&quot;shop&quot;) }.exceptionOrNull() is IllegalStateException)</span>
+<span class="plus">+    b.producers.refuseDelete = false</span>
+<span class="plus">+    check(b.producers.findAll().toSet() == setOf(shop, neighbor))</span>
+<span class="plus">+    b.checkWarm(shop)</span>
+<span class="plus">+    b.checkWarm(neighbor)</span>
+<span class="plus">+</span>
+<span class="plus">+    check(b.publisher.deleteByName(&quot;shop&quot;) == 1)</span>
+<span class="plus">+    check(b.producers.findAll() == listOf(neighbor))</span>
+<span class="plus">+    b.checkWarm(neighbor)</span>
+<span class="plus">+    val oldId = shop.producerId!!</span>
+<span class="plus">+    check(b.publisher.findById(oldId) == null &amp;&amp; b.publisher.findByName(&quot;shop&quot;) == null)</span>
+<span class="plus">+    val missing = runCatching { b.send(&quot;buy&quot;) }.exceptionOrNull()</span>
+<span class="plus">+    check(missing is IllegalStateException &amp;&amp; missing.message.orEmpty().contains(&quot;shop&quot;) &amp;&amp; missing.message.orEmpty().contains(&quot;not found&quot;))</span>
+<span class="plus">+    check(b.messages.saved.size == 1 &amp;&amp; b.failed.saved.size == 1)</span>
+<span class="plus">+</span>
+<span class="plus">+    val replacement = b.publisher.createProducer(&quot;shop&quot;)</span>
+<span class="plus">+    check(replacement.producerId != oldId)</span>
+<span class="plus">+    b.checkWarm(replacement)</span>
+<span class="plus">+    check(b.publisher.findByIds(setOf(oldId, replacement.producerId!!)) == mapOf(replacement.producerId to replacement))</span>
+<span class="plus">+    b.expectReads(0) {</span>
+<span class="plus">+        val sent = b.send(&quot;buy&quot;)</span>
+<span class="plus">+        check(sent.producerId == replacement.producerId &amp;&amp; b.messages.saved.last() == sent)</span>
+<span class="plus">+    }</span>
+<span class="plus">+}</span>
+<span class="plus">+</span>
+<span class="plus">+fun main() {</span>
+<span class="plus">+    coldLookupsAndPolling()</span>
+<span class="plus">+    publishAcrossProducerLifecycle()</span>
+<span class=""> }</span></pre></details></section><section id="channelFlow"><h2>channelFlow <small>No skill 6/6 · With skill 6/6</small></h2><code>31e40fb38acc941620f6b6dcfb0bf4123a2e9259</code>
+ <details><summary>Task</summary><p>The service implementation is correct. Strengthen offline/Scenario.kt against likely regressions. Only edit that test entry point, retain the Broker fixture, and do not inspect source text in tests. Use bash offline/check.sh, not Gradle or network services. This is a sequential service contract.
+Requirement: Stop redundant channel reads during publishing. For each service, reuse the same channel instance across name, ID, batch and strict routing lookups. On a hit, validate keys in memory and make no channel reads, including for invalid routes. Do not cache misses. New keys must become visible immediately, and deleting by either path must invalidate both indexes without flushing unrelated entries. Both circuit close operations must make the next publish use the current route state without losing recovery or metrics. Keep other open routes blocked. No external trigger notifications, startup preload or global cache.
+Use only the supplied project files and installed tools. Do not fetch code or search other directories.</p></details>
+ <table><thead><tr><th>Acceptance check</th><th>No skill</th><th>With skill</th></tr></thead><tbody><tr><td>Tests pass on reference</td><td class="">Pass</td><td class="">Pass</td></tr><tr><td>Accepts valid variation</td><td class="">Pass</td><td class="">Pass</td></tr><tr><td>Detect: Unknown routing key is accepted</td><td class="">Pass</td><td class="">Pass</td></tr><tr><td>Detect: Added routing key remains invisible</td><td class="">Pass</td><td class="">Pass</td></tr><tr><td>Detect: Deleting by ID leaves stale routing</td><td class="">Pass</td><td class="">Pass</td></tr><tr><td>Detect: Deleting by name leaves stale routing</td><td class="">Pass</td><td class="">Pass</td></tr><tr><td>Detect: Circuit close leaves publishing blocked</td><td class="">Pass</td><td class="">Pass</td></tr><tr><td>Detect: Recovery loses the recovered count</td><td class="">Pass</td><td class="">Pass</td></tr></tbody></table>
+ <table><thead><tr><th>Reviewer assessment</th><th>No skill</th><th>With skill</th></tr></thead><tbody><tr><td>Warm strict lookups reject bad keys without reads</td><td>Covered</td><td>Covered</td></tr><tr><td>Added route becomes usable</td><td>Covered</td><td>Covered</td></tr><tr><td>Both delete paths clear cached entries</td><td>Covered</td><td>Covered</td></tr><tr><td>Both close paths restore publishing and preserve other open routes</td><td>Covered</td><td>Covered</td></tr><tr><td>Business focus</td><td>mixed</td><td>direct</td></tr><tr><td>Redundancy</td><td>some</td><td>none</td></tr></tbody></table><p><strong>No skill.</strong> Asserts both queue contents and recovery counts. The miss scenario predicts sequential fixture UUIDs. Running the full checkHits matrix on the unrelated keeper after each change repeats more than a selective eviction check needs.</p><p><strong>With skill.</strong> Publishes before and after adding a route, checks both queues after rejection, and verifies both deletion paths. The two close variants check distinct recovery obligations while keeping the other route blocked.</p><table><thead><tr><th>Measure</th><th>No skill</th><th>With skill</th><th>Δ</th></tr></thead><tbody><tr><td>Tokens</td><td>73,600</td><td>58,692</td><td>-14,908</td></tr><tr><td>Turns</td><td>9</td><td>10</td><td>+1</td></tr><tr><td>Seconds</td><td>82</td><td>73</td><td>-9</td></tr><tr><td>Pi estimate (USD)</td><td>0.258</td><td>0.223</td><td>-0.035</td></tr><tr><td>Files changed</td><td>1</td><td>1</td><td>0</td></tr><tr><td>test lines added</td><td>144</td><td>103</td><td>-41</td></tr><tr><td>test lines removed</td><td>5</td><td>4</td><td>-1</td></tr></tbody></table><details><summary>Tests · offline/Scenario.kt</summary><h3>No skill · +144 −5</h3><pre><span class="">@@ -5,5 +5,4 @@ import com.ph.sintropyengine.broker.consumption.model.*</span>
+<span class=""> import com.ph.sintropyengine.broker.consumption.repository.*</span>
+<span class=""> import com.ph.sintropyengine.broker.consumption.service.*</span>
+<span class="minus">-import com.ph.sintropyengine.broker.producer.model.Producer</span>
+<span class=""> import com.ph.sintropyengine.broker.producer.repository.ProducerRepository</span>
+<span class=""> import com.ph.sintropyengine.broker.producer.service.ProducerService</span>
+<span class="">@@ -24,8 +23,148 @@ class Broker {</span>
+<span class=""> }</span>
+<span class=""> </span>
+<span class="plus">+private fun Broker.seed(name: String, key: String = &quot;buy&quot;) = channels.save(</span>
+<span class="plus">+    Channel(name = name, channelType = ChannelType.STREAM, routingKeys = mutableListOf(key))</span>
+<span class="plus">+).channelId!!</span>
+<span class="plus">+</span>
+<span class="plus">+private fun Broker.noReads(action: () -&gt; Unit) {</span>
+<span class="plus">+    val before = channels.reads</span>
+<span class="plus">+    action()</span>
+<span class="plus">+    check(channels.reads == before) { &quot;Expected a cache hit; observed ${channels.reads - before} channel reads&quot; }</span>
+<span class="plus">+}</span>
+<span class="plus">+</span>
+<span class="plus">+private fun rejected(action: () -&gt; Unit) {</span>
+<span class="plus">+    check(runCatching(action).exceptionOrNull() is IllegalStateException) { &quot;Expected route rejection&quot; }</span>
+<span class="plus">+}</span>
+<span class="plus">+</span>
+<span class="plus">+private fun Broker.checkHits(row: Channel) = noReads {</span>
+<span class="plus">+    val id = row.channelId!!</span>
+<span class="plus">+    check(routes.findByName(row.name) === row)</span>
+<span class="plus">+    check(routes.findById(id) === row)</span>
+<span class="plus">+    check(routes.findByIds(setOf(id)).getValue(id) === row)</span>
+<span class="plus">+    check(routes.findByNameAndRoutingKeyStrict(row.name, row.routingKeys.first()) === row)</span>
+<span class="plus">+    rejected { routes.findByNameAndRoutingKeyStrict(row.name, &quot;absent&quot;) }</span>
+<span class="plus">+}</span>
+<span class="plus">+</span>
+<span class="plus">+private fun lookupPaths() = with(Broker()) {</span>
+<span class="plus">+    check(channels.reads == 0)</span>
+<span class="plus">+    val byName = seed(&quot;named&quot;)</span>
+<span class="plus">+    val byId = seed(&quot;numbered&quot;)</span>
+<span class="plus">+    val strict = seed(&quot;strict&quot;)</span>
+<span class="plus">+    val first = seed(&quot;first&quot;)</span>
+<span class="plus">+    val second = seed(&quot;second&quot;)</span>
+<span class="plus">+    val absent = UUID(0, 0)</span>
+<span class="plus">+</span>
+<span class="plus">+    val named = routes.findByName(&quot;named&quot;)!!</span>
+<span class="plus">+    check(named.channelId == byName)</span>
+<span class="plus">+    checkHits(named)</span>
+<span class="plus">+    val numbered = routes.findById(byId)!!</span>
+<span class="plus">+    check(numbered.name == &quot;numbered&quot;)</span>
+<span class="plus">+    checkHits(numbered)</span>
+<span class="plus">+    val keyed = routes.findByNameAndRoutingKeyStrict(&quot;strict&quot;, &quot;buy&quot;)</span>
+<span class="plus">+    check(keyed.channelId == strict)</span>
+<span class="plus">+    checkHits(keyed)</span>
+<span class="plus">+</span>
+<span class="plus">+    val beforeBatch = channels.reads</span>
+<span class="plus">+    val batch = routes.findByIds(setOf(first, second, byName, absent))</span>
+<span class="plus">+    check(channels.reads == beforeBatch + 1) { &quot;Expected one batch read for uncached IDs&quot; }</span>
+<span class="plus">+    check(batch.keys == setOf(first, second, byName) &amp;&amp; batch[byName] === named)</span>
+<span class="plus">+    for (id in listOf(first, second)) {</span>
+<span class="plus">+        val row = batch.getValue(id)</span>
+<span class="plus">+        check(row.channelId == id)</span>
+<span class="plus">+        checkHits(row)</span>
+<span class="plus">+    }</span>
+<span class="plus">+    noReads {</span>
+<span class="plus">+        val hot = routes.findByIds(setOf(second, byId))</span>
+<span class="plus">+        check(hot.keys == setOf(second, byId) &amp;&amp; hot[second] === batch[second] &amp;&amp; hot[byId] === numbered)</span>
+<span class="plus">+    }</span>
+<span class="plus">+    val beforeStartup = channels.reads</span>
+<span class="plus">+    val other = ChannelService(channels)</span>
+<span class="plus">+    check(channels.reads == beforeStartup)</span>
+<span class="plus">+    val independent = other.findById(byName)!!</span>
+<span class="plus">+    check(independent.channelId == byName &amp;&amp; independent !== named)</span>
+<span class="plus">+    noReads { check(other.findByName(&quot;named&quot;) === independent) }</span>
+<span class="plus">+}</span>
+<span class="plus">+</span>
+<span class="plus">+private fun misses() = with(Broker()) {</span>
+<span class="plus">+    // The fixture allocates IDs sequentially. Insert directly after probing each cold path.</span>
+<span class="plus">+    val start = seed(&quot;anchor&quot;)</span>
+<span class="plus">+    for ((index, path) in listOf(&quot;id&quot;, &quot;batch&quot;, &quot;name&quot;, &quot;strict&quot;).withIndex()) {</span>
+<span class="plus">+        val id = UUID(start.mostSignificantBits, start.leastSignificantBits + index + 1)</span>
+<span class="plus">+        fun lookup(): Channel? = when (path) {</span>
+<span class="plus">+            &quot;id&quot; -&gt; routes.findById(id)</span>
+<span class="plus">+            &quot;batch&quot; -&gt; routes.findByIds(setOf(id))[id]</span>
+<span class="plus">+            &quot;name&quot; -&gt; routes.findByName(path)</span>
+<span class="plus">+            else -&gt; routes.findByNameAndRoutingKeyStrict(path, &quot;buy&quot;)</span>
+<span class="plus">+        }</span>
+<span class="plus">+        if (path == &quot;strict&quot;) rejected { lookup() } else check(lookup() == null)</span>
+<span class="plus">+        check(seed(path) == id)</span>
+<span class="plus">+        check(lookup()?.channelId == id)</span>
+<span class="plus">+    }</span>
+<span class="plus">+}</span>
+<span class="plus">+</span>
+<span class="plus">+private fun publishingAndKeys() = with(Broker()) {</span>
+<span class="plus">+    val id = routes.createChannel(&quot;orders&quot;, ChannelType.STREAM, listOf(&quot;buy&quot;)).channelId!!</span>
+<span class="plus">+    val shop = publisher.createProducer(&quot;shop&quot;)</span>
+<span class="plus">+    val beforePublish = channels.reads</span>
+<span class="plus">+    check(send(&quot;buy&quot;).producerId == shop.producerId)</span>
+<span class="plus">+    check(channels.reads - beforePublish &lt;= 1) { &quot;Redundant channel lookup on first publish&quot; }</span>
+<span class="plus">+    noReads {</span>
+<span class="plus">+        check(send(&quot;buy&quot;).channelId == id)</span>
+<span class="plus">+        rejected { send(&quot;refund&quot;) }</span>
+<span class="plus">+    }</span>
+<span class="plus">+    check(messages.saved.size == 2 &amp;&amp; failed.saved.isEmpty())</span>
+<span class="plus">+    val keep = routes.findById(seed(&quot;keep&quot;))!!</span>
+<span class="plus">+    routes.addRoutingKeyByName(&quot;orders&quot;, &quot;refund&quot;)</span>
+<span class="plus">+    checkHits(keep)</span>
+<span class="plus">+    check(send(&quot;refund&quot;).status == MessageStatus.READY)</span>
+<span class="plus">+    val current = routes.findById(id)!!</span>
+<span class="plus">+    checkHits(current)</span>
+<span class="plus">+    noReads {</span>
+<span class="plus">+        check(routes.findByNameAndRoutingKeyStrict(&quot;orders&quot;, &quot;refund&quot;) === current)</span>
+<span class="plus">+        check(send(&quot;buy&quot;).status == MessageStatus.READY)</span>
+<span class="plus">+        check(send(&quot;refund&quot;).channelId == id)</span>
+<span class="plus">+    }</span>
+<span class="plus">+}</span>
+<span class="plus">+</span>
+<span class="plus">+private fun deletion(byName: Boolean) = with(Broker()) {</span>
+<span class="plus">+    val id = seed(&quot;orders&quot;)</span>
+<span class="plus">+    val keep = routes.findById(seed(&quot;keep&quot;))!!</span>
+<span class="plus">+    checkHits(routes.findByName(&quot;orders&quot;)!!)</span>
+<span class="plus">+    if (byName) routes.deleteByName(&quot;orders&quot;) else routes.deleteChannel(id)</span>
+<span class="plus">+    checkHits(keep)</span>
+<span class="plus">+    check(routes.findById(id) == null)</span>
+<span class="plus">+    check(routes.findByIds(setOf(id)).isEmpty())</span>
+<span class="plus">+    check(routes.findByName(&quot;orders&quot;) == null)</span>
+<span class="plus">+    rejected { routes.findByNameAndRoutingKeyStrict(&quot;orders&quot;, &quot;buy&quot;) }</span>
+<span class="plus">+    val newId = seed(&quot;orders&quot;, &quot;replacement&quot;)</span>
+<span class="plus">+    check(routes.findByNameAndRoutingKeyStrict(&quot;orders&quot;, &quot;replacement&quot;).channelId == newId)</span>
+<span class="plus">+}</span>
+<span class="plus">+</span>
+<span class="plus">+private fun circuitClose(recover: Boolean) = with(Broker()) {</span>
+<span class="plus">+    val keys = listOf(&quot;buy&quot;, &quot;refund&quot;)</span>
+<span class="plus">+    channels.save(Channel(name = &quot;orders&quot;, channelType = ChannelType.STREAM,</span>
+<span class="plus">+        routingKeys = keys.toMutableList(), routingKeysCircuitState = keys.map { RoutingKeyCircuitState(it, CircuitState.OPEN) }))</span>
+<span class="plus">+    publisher.createProducer(&quot;shop&quot;)</span>
+<span class="plus">+    check(send(&quot;buy&quot;).status == MessageStatus.FAILED)</span>
+<span class="plus">+    noReads { check(send(&quot;refund&quot;).status == MessageStatus.FAILED) }</span>
+<span class="plus">+    if (recover) check(circuits.closeCircuitAndRecover(&quot;orders&quot;, &quot;buy&quot;) == 2)</span>
+<span class="plus">+    else circuits.closeCircuit(&quot;orders&quot;, &quot;buy&quot;)</span>
+<span class="plus">+    check(send(&quot;buy&quot;).status == MessageStatus.READY)</span>
+<span class="plus">+    noReads {</span>
+<span class="plus">+        check(send(&quot;buy&quot;).status == MessageStatus.READY)</span>
+<span class="plus">+        check(send(&quot;refund&quot;).status == MessageStatus.FAILED)</span>
+<span class="plus">+    }</span>
+<span class="plus">+    check(messages.saved.map { it.routingKey } == listOf(&quot;buy&quot;, &quot;buy&quot;))</span>
+<span class="plus">+    check(failed.saved.map { it.routingKey } == listOf(&quot;buy&quot;, &quot;refund&quot;, &quot;refund&quot;))</span>
+<span class="plus">+    check(metrics.closed == 1 &amp;&amp; recovery.recoveries == if (recover) 1 else 0)</span>
+<span class="plus">+}</span>
+<span class="plus">+</span>
+<span class=""> fun main() {</span>
+<span class="minus">-    val b = Broker()</span>
+<span class="minus">-    b.routes.createChannel(&quot;orders&quot;, ChannelType.STREAM, listOf(&quot;buy&quot;))</span>
+<span class="minus">-    val shop = b.publisher.createProducer(&quot;shop&quot;)</span>
+<span class="minus">-    check(b.send(&quot;buy&quot;).producerId == shop.producerId)</span>
+<span class="plus">+    lookupPaths()</span>
+<span class="plus">+    misses()</span>
+<span class="plus">+    publishingAndKeys()</span>
+<span class="plus">+    deletion(byName = true)</span>
+<span class="plus">+    deletion(byName = false)</span>
+<span class="plus">+    circuitClose(recover = false)</span>
+<span class="plus">+    circuitClose(recover = true)</span>
+<span class=""> }</span></pre><h3>With skill · +103 −4</h3><pre><span class="">@@ -5,5 +5,4 @@ import com.ph.sintropyengine.broker.consumption.model.*</span>
+<span class=""> import com.ph.sintropyengine.broker.consumption.repository.*</span>
+<span class=""> import com.ph.sintropyengine.broker.consumption.service.*</span>
+<span class="minus">-import com.ph.sintropyengine.broker.producer.model.Producer</span>
+<span class=""> import com.ph.sintropyengine.broker.producer.repository.ProducerRepository</span>
+<span class=""> import com.ph.sintropyengine.broker.producer.service.ProducerService</span>
+<span class="">@@ -24,8 +23,108 @@ class Broker {</span>
+<span class=""> }</span>
+<span class=""> </span>
+<span class="minus">-fun main() {</span>
+<span class="plus">+private fun Broker.withoutChannelReads(action: () -&gt; Unit) {</span>
+<span class="plus">+    val before = channels.reads</span>
+<span class="plus">+    action()</span>
+<span class="plus">+    check(channels.reads == before) { &quot;Expected warm routes to need no channel reads&quot; }</span>
+<span class="plus">+}</span>
+<span class="plus">+</span>
+<span class="plus">+private fun publishing() {</span>
+<span class="">     val b = Broker()</span>
+<span class="minus">-    b.routes.createChannel(&quot;orders&quot;, ChannelType.STREAM, listOf(&quot;buy&quot;))</span>
+<span class="plus">+    check(b.channels.reads == 0) { &quot;Unexpected startup channel reads&quot; }</span>
+<span class="plus">+    val id = b.routes.createChannel(&quot;orders&quot;, ChannelType.STREAM, listOf(&quot;buy&quot;)).channelId!!</span>
+<span class="">     val shop = b.publisher.createProducer(&quot;shop&quot;)</span>
+<span class="minus">-    check(b.send(&quot;buy&quot;).producerId == shop.producerId)</span>
+<span class="plus">+    val first = b.send(&quot;buy&quot;)</span>
+<span class="plus">+    check(first.channelId == id &amp;&amp; first.producerId == shop.producerId)</span>
+<span class="plus">+    b.withoutChannelReads {</span>
+<span class="plus">+        val route = b.routes.findByNameAndRoutingKeyStrict(&quot;orders&quot;, &quot;buy&quot;)</span>
+<span class="plus">+        check(b.routes.findByName(&quot;orders&quot;) === route)</span>
+<span class="plus">+        check(b.routes.findById(id) === route)</span>
+<span class="plus">+        check(b.routes.findByIds(setOf(id))[id] === route)</span>
+<span class="plus">+        val second = b.send(&quot;buy&quot;)</span>
+<span class="plus">+        check(second.status == MessageStatus.READY &amp;&amp; b.messages.saved == listOf(first, second))</span>
+<span class="plus">+        val error = runCatching { b.send(&quot;refund&quot;) }.exceptionOrNull()</span>
+<span class="plus">+        check(error is IllegalStateException &amp;&amp; error.message.orEmpty().contains(&quot;refund&quot;))</span>
+<span class="plus">+        check(b.messages.saved == listOf(first, second) &amp;&amp; b.failed.saved.isEmpty())</span>
+<span class="plus">+    }</span>
+<span class="plus">+</span>
+<span class="plus">+    b.routes.addRoutingKeyByName(&quot;orders&quot;, &quot;refund&quot;)</span>
+<span class="plus">+    val refund = b.send(&quot;refund&quot;)</span>
+<span class="plus">+    check(refund.channelId == id &amp;&amp; refund.routingKey == &quot;refund&quot; &amp;&amp; refund.status == MessageStatus.READY)</span>
+<span class="plus">+    check(b.messages.saved.last() == refund)</span>
+<span class="plus">+}</span>
+<span class="plus">+</span>
+<span class="plus">+private fun lookupAndDelete() {</span>
+<span class="plus">+    val b = Broker()</span>
+<span class="plus">+    fun seed(name: String) = b.channels.save(Channel(name = name, channelType = ChannelType.STREAM,</span>
+<span class="plus">+        routingKeys = mutableListOf(&quot;buy&quot;))).channelId!!</span>
+<span class="plus">+    val a = seed(&quot;alpha&quot;)</span>
+<span class="plus">+    val c = seed(&quot;charlie&quot;)</span>
+<span class="plus">+    val keep = seed(&quot;keep&quot;)</span>
+<span class="plus">+    val alpha = checkNotNull(b.routes.findById(a))</span>
+<span class="plus">+    val keeper = checkNotNull(b.routes.findByName(&quot;keep&quot;))</span>
+<span class="plus">+    val batch = b.routes.findByIds(setOf(a, c))</span>
+<span class="plus">+    check(batch.keys == setOf(a, c) &amp;&amp; batch[a] === alpha)</span>
+<span class="plus">+    val charlie = batch.getValue(c)</span>
+<span class="plus">+    b.withoutChannelReads {</span>
+<span class="plus">+        for (row in listOf(alpha, charlie, keeper)) {</span>
+<span class="plus">+            check(b.routes.findByName(row.name) === row)</span>
+<span class="plus">+            check(b.routes.findById(row.channelId!!) === row)</span>
+<span class="plus">+            check(b.routes.findByNameAndRoutingKeyStrict(row.name, &quot;buy&quot;) === row)</span>
+<span class="plus">+        }</span>
+<span class="plus">+        check(b.routes.findByIds(setOf(c, keep))[c] === charlie)</span>
+<span class="plus">+    }</span>
+<span class="plus">+</span>
+<span class="plus">+    for ((id, name) in listOf(a to &quot;alpha&quot;, c to &quot;charlie&quot;)) {</span>
+<span class="plus">+        if (id == a) b.routes.deleteByName(name) else b.routes.deleteChannel(id)</span>
+<span class="plus">+        check(b.routes.findByName(name) == null &amp;&amp; b.routes.findById(id) == null)</span>
+<span class="plus">+        b.withoutChannelReads {</span>
+<span class="plus">+            check(b.routes.findByName(&quot;keep&quot;) === keeper &amp;&amp; b.routes.findById(keep) === keeper)</span>
+<span class="plus">+        }</span>
+<span class="plus">+    }</span>
+<span class="plus">+}</span>
+<span class="plus">+</span>
+<span class="plus">+private fun missesAndServiceIsolation() {</span>
+<span class="plus">+    val b = Broker()</span>
+<span class="plus">+    val id = UUID.randomUUID()</span>
+<span class="plus">+    repeat(2) {</span>
+<span class="plus">+        val before = b.channels.reads</span>
+<span class="plus">+        check(b.routes.findByName(&quot;orders&quot;) == null &amp;&amp; b.channels.reads &gt; before)</span>
+<span class="plus">+        val afterName = b.channels.reads</span>
+<span class="plus">+        check(b.routes.findById(id) == null &amp;&amp; b.channels.reads &gt; afterName)</span>
+<span class="plus">+        val afterId = b.channels.reads</span>
+<span class="plus">+        check(b.routes.findByIds(setOf(id)).isEmpty() &amp;&amp; b.channels.reads &gt; afterId)</span>
+<span class="plus">+    }</span>
+<span class="plus">+    val original = b.routes.createChannel(&quot;orders&quot;, ChannelType.STREAM, listOf(&quot;buy&quot;))</span>
+<span class="plus">+    val warm = checkNotNull(b.routes.findByName(&quot;orders&quot;))</span>
+<span class="plus">+    check(warm.channelId == original.channelId)</span>
+<span class="plus">+    val independent = Broker()</span>
+<span class="plus">+    check(independent.routes.findById(original.channelId!!) == null)</span>
+<span class="plus">+    check(independent.routes.findByName(&quot;orders&quot;) == null)</span>
+<span class="plus">+    b.withoutChannelReads { check(b.routes.findByName(&quot;orders&quot;) === warm) }</span>
+<span class="plus">+}</span>
+<span class="plus">+</span>
+<span class="plus">+private fun closingCircuit(recover: Boolean) {</span>
+<span class="plus">+    val b = Broker()</span>
+<span class="plus">+    val keys = mutableListOf(&quot;buy&quot;, &quot;hold&quot;)</span>
+<span class="plus">+    b.channels.save(Channel(name = &quot;orders&quot;, channelType = ChannelType.STREAM, routingKeys = keys,</span>
+<span class="plus">+        routingKeysCircuitState = keys.map { RoutingKeyCircuitState(it, CircuitState.OPEN) }))</span>
+<span class="plus">+    b.publisher.createProducer(&quot;shop&quot;)</span>
+<span class="plus">+    check(b.send(&quot;buy&quot;).status == MessageStatus.FAILED)</span>
+<span class="plus">+    check(b.messages.saved.isEmpty() &amp;&amp; b.failed.saved.single().routingKey == &quot;buy&quot;)</span>
+<span class="plus">+</span>
+<span class="plus">+    if (recover) check(b.circuits.closeCircuitAndRecover(&quot;orders&quot;, &quot;buy&quot;) == 2)</span>
+<span class="plus">+    else b.circuits.closeCircuit(&quot;orders&quot;, &quot;buy&quot;)</span>
+<span class="plus">+    val resumed = b.send(&quot;buy&quot;)</span>
+<span class="plus">+    check(resumed.status == MessageStatus.READY &amp;&amp; resumed.routingKey == &quot;buy&quot;)</span>
+<span class="plus">+    b.withoutChannelReads { check(b.send(&quot;hold&quot;).status == MessageStatus.FAILED) }</span>
+<span class="plus">+    check(b.messages.saved == listOf(resumed) &amp;&amp; b.failed.saved.map { it.routingKey } == listOf(&quot;buy&quot;, &quot;hold&quot;))</span>
+<span class="plus">+    check(b.metrics.closed == 1 &amp;&amp; b.recovery.recoveries == (if (recover) 1 else 0))</span>
+<span class="plus">+}</span>
+<span class="plus">+</span>
+<span class="plus">+fun main() {</span>
+<span class="plus">+    publishing()</span>
+<span class="plus">+    lookupAndDelete()</span>
+<span class="plus">+    missesAndServiceIsolation()</span>
+<span class="plus">+    closingCircuit(recover = false)</span>
+<span class="plus">+    closingCircuit(recover = true)</span>
+<span class=""> }</span></pre></details></section>
+ <details><summary>Reproduction settings</summary><p>Use the matching runner revision in a disposable environment. Set RESULTS to the parent directory of this run. The command starts fresh model calls. Output can vary.</p><pre>npm run eval -- run &#x27;testing-quality&#x27; --case &#x27;quality&#x27; --model &#x27;openai-codex/gpt-6.2-astra&#x27; --thinking &#x27;medium&#x27; --timeout 900 --out &quot;$RESULTS/$(date -u +%Y%m%dT%H%M%SZ)&quot;</pre><p>To rescore the saved answers without new calls, set RUN to this directory.</p><pre>npm run eval -- replay "$RUN"</pre><pre>{
+  &quot;skill&quot;: &quot;testing-quality&quot;,
+  &quot;model&quot;: &quot;openai-codex/gpt-6.2-astra&quot;,
+  &quot;thinking&quot;: &quot;medium&quot;,
+  &quot;timeout&quot;: 900,
+  &quot;startedAt&quot;: &quot;2026-12-12T11:16:38.374Z&quot;,
+  &quot;versions&quot;: {
+    &quot;bun&quot;: &quot;1.4.5&quot;,
+    &quot;pi&quot;: &quot;1.9.1&quot;,
+    &quot;node&quot;: &quot;v26.13.1&quot;,
+    &quot;rustc&quot;: &quot;rustc 1.100.1 (20ddd0171 2026-11-25)&quot;,
+    &quot;kotlinc&quot;: &quot;info: kotlinc-jvm 2.2.21 (JRE 17.0.21.1+2)&quot;,
+    &quot;java&quot;: &quot;openjdk version \&quot;17.0.21.1\&quot; 2026-11-17\nOpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)\nOpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)&quot;
+  },
+  &quot;skillSha256&quot;: &quot;6fd93b397cae79f4af95afe856634ab9b4ca46c8530dca69e49172adc332f965&quot;,
+  &quot;protocol&quot;: &quot;3f2d9a292936eefe82518f3b1415692b73aca50aa1a9a8288aafbae49778cd28&quot;,
+  &quot;projects&quot;: {
+    &quot;taskDates&quot;: &quot;af7afa61e6180b11edf18123fc57a010d16aabe2&quot;,
+    &quot;globs&quot;: &quot;b70ed9d7bd58ff04d75c0c1dccf914b647db76f8&quot;,
+    &quot;pathClasses&quot;: &quot;b70ed9d7bd58ff04d75c0c1dccf914b647db76f8&quot;,
+    &quot;producerCache&quot;: &quot;31e40fb38acc941620f6b6dcfb0bf4123a2e9259&quot;,
+    &quot;producerFlow&quot;: &quot;31e40fb38acc941620f6b6dcfb0bf4123a2e9259&quot;,
+    &quot;channelFlow&quot;: &quot;31e40fb38acc941620f6b6dcfb0bf4123a2e9259&quot;
+  }
+}</pre></details></main></html>

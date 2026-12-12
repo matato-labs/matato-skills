@@ -23,6 +23,8 @@
   },
   "scripts": {
     "check": "tsc --noEmit",
+    "eval": "bun eval/run.ts",
+    "eval:report": "bun eval/reports/report.ts",
     "test": "bun test",
     "lint": "eslint ."
   },

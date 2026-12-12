@@ -10,6 +10,7 @@
     "types": ["node", "bun"]
   },
   "include": [
+    "eval/**/*.ts",
     "extensions/**/*.ts",
     "src/**/*.ts",
     "skills/**/*.ts"
