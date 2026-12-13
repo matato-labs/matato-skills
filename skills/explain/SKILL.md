@@ -6,25 +6,17 @@ disable-model-invocation: true
 
 # Explain
 
-Help the reader predict what the code does and know where to look next. Do not review or change the code.
+Use this skill as companion with `deep-dive` and `why` to find the answer to the user's query and use the result to proivde the information as follow.
+Choose one relationship the reader needs to understand: who owns what, how data changes, how a rule makes a decision, or how events affect state over time.
+Show feedback, queues, delays, and external dependencies only when they explain something at this scope. 
+Pin the trigger and outcome before drawing. Trace back from the requested result as well as forward from the trigger.
+This can reveal a second route or a consumer that gets its data elsewhere. For a structural question, check what still works without an optional component; do not invent a runtime order.
+For a logic question, trace one concrete input and one relevant contrast. Follow the actual conditions and updates to see if the result is reachable, not just named in code.
+If another route bypasses the key rule, distinguish the two paths.
 
-## Find the right view
-
-Use the user's question and terms. Find the boundary they named. If they give only a target, answer what it does, how its main parts work together, and what to read first. State a reasonable scope if you can proceed; ask one question only if you cannot resolve the target or if the choice would change the answer substantially.
-
-| If the reader asks about… | Show… |
-| --- | --- |
-| A project or package | Who uses it, which parts own the main jobs, and how they connect. Put external systems outside the boundary. |
-| A file or class | What calls it, what it owns or decides, and what it returns or changes. Show only neighbors needed to understand that contract. |
-| A specific behavior | One example from trigger to outcome. Show the decision, state change, or handoff that can change the outcome. |
-
-## Build the mental model
-
-Investigate directly. Read the entry point, the code that owns the decision, and the observable outcome. Check callers when timing or input matters. Use tests or configuration to settle questions. Check history only when the user asks why a choice was made. Code can show an effect without proving intent.
-
-Choose one relationship the reader needs to understand: who owns what, how data changes, how a rule makes a decision, or how events affect state over time. Show feedback, queues, delays, and external dependencies only when they explain something at this scope. Pin the trigger and outcome before drawing. Trace back from the requested result as well as forward from the trigger. This can reveal a second route or a consumer that gets its data elsewhere. For a structural question, check what still works without an optional component; do not invent a runtime order. For a logic question, trace one concrete input and one relevant contrast. Follow the actual conditions and updates to see if the result is reachable, not just named in code. If another route bypasses the key rule, distinguish the two paths.
-
-For a flow, trace what crosses each boundary, what gets stored, and when the user sees the result. Follow asynchronous work to completion or mark where the evidence ends. Check rejection, failure, retry, and recovery paths. Show only those that change the answer. Distinguish a scheduled retry from a completed state change. If one operation can succeed while the next fails, show the partial result.
+For a flow, trace what crosses each boundary, what gets stored, and when the user sees the result. Follow asynchronous work to completion or mark where the evidence ends.
+Check rejection, failure, retry, and recovery paths. Show only those that change the answer. Distinguish a scheduled retry from a completed state change.
+If one operation can succeed while the next fails, show the partial result.
 
 ## Answer diagram-first
 
