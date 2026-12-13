@@ -54,14 +54,14 @@ export function rank(trials: Array<Trial>) {
     const sum = (get: (row: Trial) => number) =>
       rows.reduce((n, r) => n + get(r), 0);
     const average = (get: (row: Trial) => number) => sum(get) / rows.length;
-    const tokens = sum((r) => r.usage.totalTokens),
-      cost = sum((r) => r.usage.cost.total);
-    if (!(tokens > 0 && cost > 0))
+    if (
+      !rows.every(({ usage }) => usage.totalTokens > 0 && usage.cost.total > 0)
+    )
       throw new Error("Missing token or price data");
     return {
       skill,
-      tokens,
-      cost,
+      tokens: sum((r) => r.usage.totalTokens),
+      cost: sum((r) => r.usage.cost.total),
       output: sum((r) => r.usage.output),
       cached: sum((r) => r.usage.cacheRead + r.usage.cacheWrite),
       input: sum((r) => r.usage.input),
