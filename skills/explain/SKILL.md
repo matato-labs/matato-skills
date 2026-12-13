@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Explain
 
-Use this skill as companion with `deep-dive` and `why` to find the answer to the user's query and use the result to proivde the information as follow.
+Use this skill as a companion to `deep-dive` and `why` to find the answer to the user's query and use the result to provide the information as follows.
 Choose one relationship the reader needs to understand: who owns what, how data changes, how a rule makes a decision, or how events affect state over time.
 Show feedback, queues, delays, and external dependencies only when they explain something at this scope. 
 Pin the trigger and outcome before drawing. Trace back from the requested result as well as forward from the trigger.

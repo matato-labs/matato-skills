@@ -1,23 +1,23 @@
 ---
 name: architecture
-description: Use this skill to analyse the architecture of a codebase for a review, proposed or implemention.
+description: Use this skill to analyse the architecture of a codebase for a review, proposal, or implementation.
 ---
 
 # Architecture fit
 
-Give some change in the local repository, a PR or just an idea, this skill a playbook to align everything to the project's architecture. . But some times that's not clear or the architecture is driven by an opinionated framework.
+Given a change in the local repository, a PR, or just an idea, this skill is a playbook for aligning everything with the project's architecture. But sometimes that's not clear or the architecture is driven by an opinionated framework.
 
 ## Architecture finding
 
-**Straight forward architecture**: Some projects will have a clear architecture, being layer architecture, onion architecture, clean architecture, hexagonal architecture. Identify the one the project follows.
+**Straightforward architecture**: Some projects will have a clear architecture, be it layered architecture, onion architecture, clean architecture, or hexagonal architecture. Identify the one the project follows.
 
-**Opinionated framework**: Frameworks like phoenix, django, ruby on rail, are opinionated on how things are supposed to be be architect, in such cases where the underlying technology dictates the architecture, follows the standards you find in code or you know according the running version.
+**Opinionated framework**: Frameworks like Phoenix, Django, and Ruby on Rails are opinionated about how things are supposed to be architected. In such cases, where the underlying technology dictates the architecture, follow the standards you find in the code or know to apply to the running version.
 
-**Unclear architecture**: There will be cases where the architecture is not clear, for this case, default to a layer architecture oriented by features and following the classic `entry-point->Service->Repository`
+**Unclear architecture**: There will be cases where the architecture is not clear. In these cases, default to a layered architecture oriented by features and following the classic `entry-point->Service->Repository` pattern.
 
-## No goes
+## No-gos
 
-Independently of the architecture, there are things are not acceptable:
+Independently of the architecture, there are things that are not acceptable:
 
 * Direct data access from entry points.
 * Unclear ownership.

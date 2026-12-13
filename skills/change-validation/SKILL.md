@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 When invoked, use the supplied pull-request and repository data. The user will run this skill in the target repository or provide a PR. Use the $WORKSPACE environment variable to locate the repository. Confirm that the repository exists.
 
-If you are not running in a worktree already create one to avoid conflicts with another coders.
+If you are not running in a worktree already, create one to avoid conflicts with other coders.
 
 Run the following specialists in order. Start each specialist as a subagent with a fresh context. Give each subagent only the stable inputs and its own task. Do not give it conversations or conclusions from earlier subagents. Each subagent has its own skill with instructions. Each subagent must fix all findings. It must return concise evidence, its changes, and a summary.
 

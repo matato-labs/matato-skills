@@ -18,4 +18,4 @@ Report findings honestly. Never invent information or make assumptions. If a fin
 Launch subagents in parallel to investigate the different tools and collect the required information from each tool. Use only one tool per subagent. Create a clear linear history of the codebase changes. Include links, commits, PRs and other relevant references so each subagent can extract the required information.
 
 ## Output
-When all investigations are complete and you understand the findings, draft the answer to the user. Draft the answer to the user, be short and to the point. Support the answer with meaningful evidence from the tools that the subagents used.
+When all investigations are complete and you understand the findings, draft the answer to the user. Be short and to the point. Support the answer with meaningful evidence from the tools that the subagents used.

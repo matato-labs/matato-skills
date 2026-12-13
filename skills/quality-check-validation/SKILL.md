@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Quality Checks Review
 
-Review the code for the following quality categories and fix all findings, do not stop until all categories are in a good state.
+Review the code for the following quality categories and fix all findings. Do not stop until all categories are in a good state.
 
 ## Circular dependencies
 
@@ -18,7 +18,7 @@ Find functions with high cyclomatic complexity—many conditional or branching p
 
 ## Fan IN/OUT
 
-God files are a bad pattern, a file can't have multiple resposabilities and dependencies and a file can't be dependency for many other. This is only possitive for utilit classes, fixtures and domain models.
+God files are a bad pattern. A file can't have multiple responsibilities and dependencies, and a file can't be a dependency for many others. This is only positive for utility classes, fixtures and domain models.
 
 ## Output
 

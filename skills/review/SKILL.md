@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Review
 
-Review the complete work, it can be stached/unstached changes, commits or PRs based on the user input. Use read-only inspection and report findings. Assess security defects by tracing code and existing evidence, not by developing exploits, reproducing vulnerabilities, or running offensive tests.
+Review the complete work. Depending on the user's input, it can consist of staged or unstaged changes, commits, or PRs. Use read-only inspection and report findings. Assess security defects by tracing code and existing evidence, not by developing exploits, reproducing vulnerabilities, or running offensive tests.
 
 ## Check the contract, not just the diff
 
