@@ -16,10 +16,6 @@ Review for the usage of strong types, try to avoid weak types like `unknown`, `a
 
 Always prefer safe guards at the start of a function that discard the edge cases and do early return instead of complex if-else statements or nested logic.
 
-## YAGNI
-
-Follow YAGNI principle and prefer one-line solutions when they are readable.
-
 ## Logging and monitoring
 
 Analyse the code does log the right log levels depending the situation, if the project support monitoring via metrics, traces or anything other tool, make sure the code follows the standards in the repository.
