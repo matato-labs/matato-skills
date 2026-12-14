@@ -8,7 +8,7 @@ Install Git and Pi first. Configure a provider and select a model that can acces
 pi install git:github.com/matato-labs/matato-skills
 ```
 
-To edit the package instead, follow the [local setup](development.md). Use one installation, not both. Restart Pi or run `/reload` in an open session.
+To edit the package instead, follow the [local setup](../README.md#development). Use one installation, not both. Restart Pi or run `/reload` in an open session.
 
 ## Try a read-only review
 

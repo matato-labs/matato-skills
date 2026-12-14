@@ -9,7 +9,6 @@ Matato Skills gives Pi reusable instructions and a subagent tool for investigati
 - [Delegate independent tasks and collect results](subagents.md)
 - [Run a browser check or search the web](helpers.md)
 - [Compare a skill with a baseline or regenerate a report](evaluation.md)
-- [Develop and test a change](development.md)
 - [Diagnose missing skills, failed commands, or missing results](troubleshooting.md)
 
 ## Key terms
