@@ -26,12 +26,14 @@ Run skills that delegate from the parent session. See [subagent limits](subagent
 
 ## Validate a change
 
+Get approval for edits before you start. Each specialist must fix all findings.
+
 Give [change-validation](../skills/change-validation/SKILL.md) the repository or PR, base revision, and acceptance criteria. Set `WORKSPACE` to the directory containing the checkout. Use an isolated worktree. The controller coordinates these specialists in order and reports their evidence without editing the code itself:
 
 1. [acceptance-criteria-validation](../skills/acceptance-criteria-validation/SKILL.md) checks the stated requirements.
 2. [general-change-review](../skills/general-change-validation/SKILL.md) checks the change independently. The controller refers to the directory `general-change-validation`. Use the declared name for explicit invocation.
 3. [mutation-testing-validation](../skills/mutation-testing-validation/SKILL.md) changes one behavior at a time to see whether tests detect it. Verify that each temporary edit is gone before continuing.
 
-Specialists can fix findings. Inspect their final diff. Run [quality-checks-validation](../skills/quality-check-validation/SKILL.md) separately for dependency and complexity checks. It is not in the controller's ordered list.
+Inspect the specialists' final diff. Run [quality-checks-validation](../skills/quality-check-validation/SKILL.md) separately for dependency and complexity checks. It is not in the controller's ordered list.
 
 For focused browser and search tasks, see [helpers](helpers.md). For paired comparisons, see [eval](evaluation.md).

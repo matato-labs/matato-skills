@@ -25,6 +25,13 @@ Read the snapshot before adding actions. Use exact accessible labels, not CSS se
 
 The [runner](../skills/browser-testing/scripts/runBrowser.ts) prints an `artifacts` path. Check `result.png`, `report.json`, console errors, and HTTP evidence even after `PASS`. Assertions do not cover WebSocket messages. Response bodies, screenshots, and logs can contain private data. Do not post them without review.
 
+After you review and report the evidence, set `ARTIFACTS` to the completed run's printed `artifacts` path. Delete the artifacts and the temporary scenario file you created:
+
+```sh
+bun skills/browser-testing/scripts/runBrowser.ts --cleanup "$ARTIFACTS"
+rm -- "$SCENARIO"
+```
+
 ## Look up a public fact
 
 Provide `BRAVE_API_TOKEN` through the environment, not the prompt. The [search skill](../skills/web-search/SKILL.md) uses the Brave Search API, not the browser installation.
