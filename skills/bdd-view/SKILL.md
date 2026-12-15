@@ -1,42 +1,39 @@
 ---
 name: bdd-view
-description: Graph Cucumber coverage and missing scenarios for a repository, path, feature, change, or PR as standalone HTML.
+description: Review Cucumber coverage of system states, state combinations and transitions for a repository, path, change or PR. Render an offline HTML matrix.
 ---
 
 # BDD View
 
-1. Default to the current checkout. For PRs, inspect the diff and matching head revision. Compare removed assertions with replacements. Do not switch branches or run untrusted code.
-2. Trace each entry point to observable outcomes and side effects. Include boundaries, permissions and failures. Group distinct branches by workflow. Cite production `path:line` even when no tests exist.
-3. Search the whole Cucumber suite. Check tags, backgrounds, outline examples, fixtures and step assertions. Exclude snapshots. Classify each branch:
-   - `covered`: Cite the scenario or example row and the assertion.
-   - `gap`: Identify the missing assertion and propose a Given/When/Then scenario. Distinguish lost coverage from pre-existing gaps.
-   - `uncertain`: Explain what to verify for skipped tests, unresolved steps or incomplete evidence.
+1. Pin the checkout or PR head. Inspect source, schema, constraints and fixtures without switching branches or executing target code. For a change, compare old and new states and assertions.
+2. Identify state owners, initial and terminal values, persisted flags, dependencies and invariants. Partition unbounded values at behavior boundaries. Include stale, partial and failed states.
+3. Build a matrix per operation or invariant. Cross two dimensions or use current state × event. Fix other dimensions explicitly. Model higher-order interactions with additional slices. List omissions in `scope`. Never claim exhaustive system coverage from pairwise checks.
+4. For every cell, trace reachability and the expected post-state, including unchanged data and forbidden side effects. Search the entire Cucumber suite, including backgrounds, tags, examples, fixtures and step code. Separate scenarios for each dimension do not prove their combination.
 
-Write temporary JSON without secrets. State the revision, exclusions and test execution in `scope`.
+- `covered`: Cite a scenario or example and assertion proving the combined state and outcome.
+- `gap`: Cite the closest test or search scope. Propose a Given/When/Then test in `note`.
+- `uncertain`: Identify missing evidence, skipped steps or unresolved reachability.
+- `unreachable`: Cite the enforcing constraint. A rejected request is reachable if it can be submitted.
+
+Write temporary JSON without secrets. Each row needs one cell per column, in order. Cite production `path:line` in `source`.
 
 ```json
 {
-  "title": "Orders · PR #12",
-  "scope": "abc1234 · Checkout only · Tests not run",
-  "flows": [{
-    "name": "Checkout",
-    "entry": "Submit order",
-    "branches": [{
-      "when": "Out of stock",
-      "then": "Reject order",
+  "title": "Orders",
+  "scope": "abc1234 · Paid orders only · Tests not run",
+  "models": [{
+    "name": "Cancel order",
+    "axis": "Shipment",
+    "columns": ["Refund service down"],
+    "rows": [{"state": "Not shipped", "cells": [{
       "status": "gap",
-      "source": "src/orders.ts:17",
-      "evidence": "tests/orders.feature:5 assumes available stock.",
-      "note": "Given zero stock, when I order one item, then reject it without charging me."
-    }]
+      "outcome": "Refund pending",
+      "source": "src/cancel.ts:30",
+      "evidence": "tests/orders.feature:8 assumes successful refunds.",
+      "note": "Given a paid, unshipped order and a refund outage, when cancelled, then retain one pending refund."
+    }]}]
   }]
 }
 ```
 
-Resolve `scripts/render.ts` relative to this file. Use a new output path outside the target.
-
-```sh
-bun /absolute/path/to/skills/bdd-view/scripts/render.ts /tmp/review.json /tmp/review.html
-```
-
-Verify filters, citations and branch counts. Show the graph, return its path and prioritize the most important gap. Do not infer suite-wide coverage from reviewed branches.
+Run `bun /absolute/path/to/skills/bdd-view/scripts/render.ts /tmp/states.json /tmp/states.html` with fresh paths. Check the matrix and citations. Show the HTML, share its path and prioritize the highest-risk gap.

@@ -1,64 +1,85 @@
 import { expect, test } from "bun:test";
 import { render } from "./render.ts";
 
-const branch = {
-  when: "At capacity",
-  then: "Reject",
-  source: "orders.ts:5",
-  evidence: "Only happy path in orders.feature:4",
-  note: "Check the limit",
+const cell = {
   status: "gap",
+  outcome: "Pending",
+  source: "orders.ts:4",
+  evidence: "orders.feature:9",
+  note: "Retry once",
 };
-const flow = { name: "Inventory", entry: "Buy", branches: [branch] };
-const report = { title: "Orders", scope: "Local", flows: [flow] };
+const model = {
+  name: "Refund",
+  axis: "Order",
+  columns: ["Timeout"],
+  rows: [{ state: "Paid", cells: [cell] }],
+};
+const report = { title: "Orders", scope: "Local", models: [model] };
 
-test("counts outcomes across workflows, including repeated statuses", () => {
-  const branches = ["covered", "uncertain", "gap"].map((status) => ({
-    ...branch,
-    status,
+test("maps each combination to a unique evidence panel and counts verdicts separately", () => {
+  const statuses = ["gap", "covered", "unreachable", "uncertain"];
+  const rows = statuses.map((status) => ({
+    state: status,
+    cells: [{ ...cell, status }],
   }));
   const html = render(
-    JSON.stringify({ ...report, flows: [flow, { ...flow, branches }] }),
+    JSON.stringify({
+      ...report,
+      models: [model, { ...model, name: "Cancel", rows }],
+    }),
   );
-  expect(html).toContain("All branches <b>4");
+  expect(html).toContain("All cells <b>5");
   expect(html).toContain("Gaps <b>2");
-  expect(html).toContain("Uncertain <b>1");
   expect(html).toContain("Covered <b>1");
-  expect(html.match(/<details /g)).toHaveLength(4);
-  expect(html).toContain(branch.evidence);
-  expect(html).toContain(branch.source);
+  expect(html).toContain("Unreachable <b>1");
+  expect(html).toContain("Uncertain <b>1");
+  const controls = Array.from(
+    html.matchAll(/aria-controls="([^"]+)"/g),
+    (match) => match[1],
+  );
+  expect(new Set(controls).size).toBe(5);
+  for (const id of controls)
+    expect(html).toContain(`<aside id="${id}" hidden>`);
+  expect(html).toContain("Paid × Timeout → Pending");
+  expect(html).toContain(cell.evidence);
 });
 
 test("preserves multiline scenarios and indented evidence", () => {
   const note = "Given no stock\n  When I order\n  Then reject";
   const evidence = "Examples:\n  | stock |\n  | 0     |";
-  const flows = [{ ...flow, branches: [{ ...branch, note, evidence }] }];
-  const html = render(JSON.stringify({ ...report, flows }));
-  expect(html).toContain(`<p>${note}</p>`);
+  const rows = [{ state: "Paid", cells: [{ ...cell, note, evidence }] }];
+  const html = render(
+    JSON.stringify({ ...report, models: [{ ...model, rows }] }),
+  );
+  expect(html).toContain(`${note}</p>`);
   expect(html).toContain(`<div>${evidence}</div>`);
   expect(html).toContain("white-space: pre-wrap");
 });
 
-test("omits filters for absent statuses", () => {
-  const html = render(JSON.stringify(report));
-  expect(html).toContain('value="gap"');
-  expect(html).not.toContain('value="uncertain"');
-  expect(html).not.toContain('value="covered"');
-});
-
-test("keeps repository text inert and does not expand embedded placeholders", () => {
-  const title = "</title><script>alert(1)</script>&{{graphs}}$&";
-  const html = render(JSON.stringify({ ...report, title }));
-  expect(html).not.toContain(title);
-  expect(html).toContain(
-    "&lt;/title&gt;&lt;script&gt;alert(1)&lt;/script&gt;&amp;{{graphs}}$&amp;",
-  );
-});
-
-test("rejects empty reviews, missing evidence and unsupported verdicts", () => {
-  expect(() => render(JSON.stringify({ ...report, flows: [] }))).toThrow();
-  for (const change of [{ evidence: " " }, { status: "passed" }]) {
-    const flows = [{ ...flow, branches: [{ ...branch, ...change }] }];
-    expect(() => render(JSON.stringify({ ...report, flows }))).toThrow();
+test("rejects incomplete or ambiguous matrices instead of guessing coverage", () => {
+  for (const change of [
+    { columns: ["Timeout", "Offline"] },
+    { columns: ["A", "A"], rows: [{ state: "Paid", cells: [cell, cell] }] },
+    { rows: [...model.rows, ...model.rows] },
+    { rows: [] },
+    { rows: [{ state: "Paid", cells: [{ ...cell, source: " " }] }] },
+  ]) {
+    expect(() =>
+      render(JSON.stringify({ ...report, models: [{ ...model, ...change }] })),
+    ).toThrow();
   }
+});
+
+test("renders untrusted evidence as text and omits unused filters", () => {
+  const rows = [
+    {
+      state: "Paid",
+      cells: [{ ...cell, note: "<script>bad()</script> & {{scope}}" }],
+    },
+  ];
+  const html = render(
+    JSON.stringify({ ...report, models: [{ ...model, rows }] }),
+  );
+  expect(html).toContain("&lt;script&gt;bad()&lt;/script&gt; &amp; {{scope}}");
+  expect(html).not.toContain('value="uncertain"');
 });
