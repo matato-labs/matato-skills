@@ -16,7 +16,7 @@ const model = {
 };
 const report = { title: "Orders", scope: "Local", models: [model] };
 
-test("maps each combination to a unique evidence panel and counts verdicts separately", () => {
+test("maps each combination to a unique scenario panel and counts verdicts separately", () => {
   const statuses = ["gap", "covered", "unreachable", "uncertain"];
   const rows = statuses.map((status) => ({
     state: status,
@@ -41,18 +41,18 @@ test("maps each combination to a unique evidence panel and counts verdicts separ
   for (const id of controls)
     expect(html).toContain(`<aside id="${id}" hidden>`);
   expect(html).toContain("Paid × Timeout → Pending");
-  expect(html).toContain(cell.evidence);
+  expect(html).toContain(cell.note);
+  expect(html).not.toContain(cell.source);
+  expect(html).not.toContain(cell.evidence);
 });
 
-test("preserves multiline scenarios and indented evidence", () => {
+test("preserves multiline scenarios", () => {
   const note = "Given no stock\n  When I order\n  Then reject";
-  const evidence = "Examples:\n  | stock |\n  | 0     |";
-  const rows = [{ state: "Paid", cells: [{ ...cell, note, evidence }] }];
+  const rows = [{ state: "Paid", cells: [{ ...cell, note }] }];
   const html = render(
     JSON.stringify({ ...report, models: [{ ...model, rows }] }),
   );
   expect(html).toContain(`${note}</p>`);
-  expect(html).toContain(`<div>${evidence}</div>`);
   expect(html).toContain("white-space: pre-wrap");
 });
 
@@ -70,7 +70,7 @@ test("rejects incomplete or ambiguous matrices instead of guessing coverage", ()
   }
 });
 
-test("renders untrusted evidence as text and omits unused filters", () => {
+test("renders untrusted notes as text and omits unused filters", () => {
   const rows = [
     {
       state: "Paid",

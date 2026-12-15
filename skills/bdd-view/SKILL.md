@@ -15,7 +15,7 @@ description: Review Cucumber coverage of system states, state combinations and t
 - `uncertain`: Identify missing evidence, skipped steps or unresolved reachability.
 - `unreachable`: Cite the enforcing constraint. A rejected request is reachable if it can be submitted.
 
-Write temporary JSON without secrets. Each row needs one cell per column, in order. Cite production `path:line` in `source`.
+Write temporary JSON without secrets. Each row needs one cell per column, in order. Keep production `path:line` in `source` and test citations in `evidence`. Keep `note` free of file references.
 
 ```json
 {

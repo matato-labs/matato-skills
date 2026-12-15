@@ -48,11 +48,11 @@ const captions = {
 };
 
 function renderCell(item: Static<typeof cell>, key: string, context: string) {
-  const { status, outcome, source, evidence, note } = item;
+  const { status, outcome, note } = item;
   return {
     button: `<td><button data-status="${status}" aria-expanded="false" aria-controls="${key}"><b>${status}</b>${escape(outcome)}</button></td>`,
     detail: `<aside id="${key}" hidden><strong>${escape(context)} → ${escape(outcome)}</strong>
-      <p><b>${captions[status]}:</b> ${escape(note)}</p><code>${escape(source)}</code><div>${escape(evidence)}</div></aside>`,
+      <p><b>${captions[status]}:</b> ${escape(note)}</p></aside>`,
   };
 }
 
