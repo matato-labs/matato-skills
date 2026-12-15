@@ -97,8 +97,7 @@ export function render(input: string) {
 }
 
 export function saveReport(
-  root: string,
-  scope: string,
+  { root, scope }: { root: string; scope: string },
   input: string,
   baseline?: string,
 ) {
@@ -145,5 +144,7 @@ if (import.meta.main) {
     throw new Error(
       "Usage: bun render.ts states.json repoRoot scope [baselineSha256]",
     );
-  console.log(saveReport(root, scope, readFileSync(input, "utf8"), baseline));
+  console.log(
+    saveReport({ root, scope }, readFileSync(input, "utf8"), baseline),
+  );
 }

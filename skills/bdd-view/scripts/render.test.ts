@@ -130,29 +130,30 @@ test("escapes tree labels and includes offline theme selection", () => {
 test("creates once and replaces only the reviewed HTML, including legacy reports", () => {
   const root = mkdtempSync(join(tmpdir(), "bddView"));
   const directory = join(root, ".bdd-report");
+  const target = { root, scope: "pr158" };
   const output = join(directory, "pr158.html");
   const read = () => readFileSync(output, "utf8");
   const digest = () => createHash("sha256").update(read()).digest("hex");
   const input = JSON.stringify(report);
   try {
-    expect(saveReport(root, "pr158", input)).toBe(output);
+    expect(saveReport(target, input)).toBe(output);
     const first = digest();
-    expect(() => saveReport(root, "pr158", input)).toThrow();
-    expect(() => saveReport(root, "pr158", "{}", first)).toThrow();
+    expect(() => saveReport(target, input)).toThrow();
+    expect(() => saveReport(target, "{}", first)).toThrow();
     expect(digest()).toBe(first);
 
     const legacy =
       read().split('<script type="application/json"')[0] + "</body></html>";
     writeFileSync(output, legacy);
-    expect(() => saveReport(root, "pr158", input, first)).toThrow("changed");
+    expect(() => saveReport(target, input, first)).toThrow("changed");
     expect(read()).toBe(legacy);
-    expect(saveReport(root, "pr158", input, digest())).toBe(output);
+    expect(saveReport(target, input, digest())).toBe(output);
     const next = treeReport([["Rechecked"]], ["covered"]);
-    expect(saveReport(root, "pr158", next, digest())).toBe(output);
+    expect(saveReport(target, next, digest())).toBe(output);
     expect(read()).toContain("Rechecked → Pending");
     expect(read()).not.toContain("Paid → Timeout");
     expect(readdirSync(directory)).toEqual(["pr158.html"]);
-    expect(() => saveReport(root, "../escape", input)).toThrow();
+    expect(() => saveReport({ root, scope: "../escape" }, input)).toThrow();
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
