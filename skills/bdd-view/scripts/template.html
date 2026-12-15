@@ -150,7 +150,86 @@
       table:has(th:nth-child(6)) td {
         min-width: 115px;
       }
+      #views {
+        margin: 18px 0 12px;
+        padding: 0;
+        gap: 20px;
+      }
+      #views button {
+        border: 0;
+        border-radius: 0;
+        padding: 6px 0 9px;
+        color: var(--dim);
+        background: transparent;
+        font-weight: 600;
+      }
+      #views [aria-pressed="true"] {
+        color: var(--blue);
+        box-shadow: inset 0 -2px var(--blue);
+      }
+      #language nav {
+        border: none;
+      }
+      #language ul {
+        padding: 0;
+        margin: 0;
+        list-style: none;
+      }
+      #language li:not([hidden]),
+      .headings {
+        display: grid;
+        grid-template-columns: 23% 25% 1fr;
+        gap: 14px;
+        align-items: baseline;
+        font-size: 13px;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .headings {
+        color: var(--dim);
+        padding: 4px 0 8px;
+      }
+      #language h2 {
+        margin-top: 16px;
+      }
+      #language code {
+        font:
+          12px ui-monospace,
+          monospace;
+        color: var(--blue);
+      }
+      #language li b {
+        color: var(--dim);
+        margin-right: 5px;
+        font-size: 12px;
+      }
+      #language [data-group="gap"] b {
+        color: light-dark(oklch(0.48 0.18 25), oklch(0.77 0.13 25));
+      }
+      #language [data-group="aligned"] b {
+        color: light-dark(oklch(0.43 0.09 155), oklch(0.77 0.1 155));
+      }
+      #language [data-group="alias"] b {
+        color: var(--blue);
+      }
+      #language small {
+        display: none;
+      }
       @media (max-width: 600px) {
+        .headings {
+          display: none;
+        }
+        #language li:not([hidden]) {
+          grid-template-columns: 1fr 1fr;
+          gap: 6px 12px;
+        }
+        #language li div:last-child {
+          grid-column: 1/-1;
+        }
+        #language small {
+          display: block;
+          color: var(--dim);
+        }
         table {
           table-layout: auto;
         }
@@ -176,11 +255,37 @@
         <h1>{{title}}</h1>
         <p>{{scope}}</p>
       </header>
-      <nav aria-label="Highlight states">{{filters}}</nav>
-      {{models}}
+      {{language}}
+      <div id="states">
+        <nav aria-label="Highlight states">{{filters}}</nav>
+        {{models}}
+      </div>
     </main>
     <script>
-      const filters = document.querySelectorAll("nav button");
+      const views = document.querySelectorAll("#views button");
+      for (const view of views) {
+        view.onclick = () => {
+          for (const button of views) {
+            button.setAttribute("aria-pressed", String(button === view));
+            document.getElementById(
+              button.getAttribute("aria-controls"),
+            ).hidden = button !== view;
+          }
+        };
+      }
+      const terms = document.querySelectorAll("#language nav button");
+      for (const filter of terms) {
+        filter.onclick = () => {
+          for (const other of terms)
+            other.setAttribute("aria-pressed", String(other === filter));
+          for (const item of document.querySelectorAll("#language li"))
+            item.hidden =
+              filter.value !== "all" && item.dataset.group !== filter.value;
+          for (const section of document.querySelectorAll("#language section"))
+            section.hidden = !section.querySelector("li:not([hidden])");
+        };
+      }
+      const filters = document.querySelectorAll("#states nav button");
       const cells = document.querySelectorAll("td button");
       function expand(cell, open) {
         cell.setAttribute("aria-expanded", String(open));

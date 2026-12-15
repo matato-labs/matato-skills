@@ -2,7 +2,9 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { Type, type Static } from "typebox";
 import { Value } from "typebox/value";
 
-const label = Type.String({ pattern: "\\S" });
+import { renderLanguage, term } from "./language.ts";
+import { escape, label, renderFilters, review } from "./report.ts";
+
 const status = Type.Union([
   Type.Literal("covered"),
   Type.Literal("gap"),
@@ -12,9 +14,7 @@ const status = Type.Union([
 const cell = Type.Object({
   status,
   outcome: label,
-  source: label,
-  evidence: label,
-  note: label,
+  ...review,
 });
 const row = Type.Object({
   state: label,
@@ -23,6 +23,7 @@ const row = Type.Object({
 const model = Type.Object({
   name: label,
   axis: label,
+  terms: Type.Optional(Type.Array(term)),
   columns: Type.Array(label, { minItems: 1, uniqueItems: true }),
   rows: Type.Array(row, { minItems: 1 }),
 });
@@ -35,11 +36,6 @@ const template = readFileSync(
   new URL("template.html", import.meta.url),
   "utf8",
 );
-const escape = (value: string) =>
-  value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;");
 const captions = {
   covered: "Assertion",
   gap: "Suggested scenario",
@@ -96,17 +92,15 @@ export function render(input: string) {
     uncertain: "Uncertain",
     unreachable: "Unreachable",
   };
-  const filters = Object.entries(labels).map(([key, title]) => {
-    const count = cells.filter(
-      (item) => key === "all" || item.status === key,
-    ).length;
-    if (!count) return "";
-    return `<button value="${key}" aria-pressed="${key === "all"}">${title} <b>${count}</b></button>`;
-  });
+  const filters = renderFilters(
+    labels,
+    cells.map((item) => item.status),
+  );
   const values = new Map([
     ["title", escape(data.title)],
     ["scope", escape(data.scope)],
-    ["filters", filters.join("")],
+    ["language", renderLanguage(data.models)],
+    ["filters", filters],
     ["models", data.models.map(renderModel).join("")],
   ]);
   return template.replace(

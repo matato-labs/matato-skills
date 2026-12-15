@@ -46,6 +46,72 @@ test("maps each combination to a unique scenario panel and counts verdicts separ
   expect(html).not.toContain(cell.evidence);
 });
 
+const term = {
+  production: "refundPending",
+  bdd: "awaiting refund",
+  status: "alias",
+  note: "The refund has not settled.",
+  source: cell.source,
+  evidence: cell.evidence,
+};
+
+test("separates language gaps from state gaps and preserves aliases by context", () => {
+  const terms = [
+    term,
+    { ...term, status: "aligned", bdd: "refund pending" },
+    { ...term, status: "conflict" },
+    { ...term, status: "ambiguous" },
+    { ...term, status: "codeOnly", bdd: null },
+    { ...term, status: "bddOnly", production: null },
+    { ...term, status: "uncertain" },
+  ];
+  const models = [
+    { ...model, terms },
+    { ...model, name: "Dispute", terms: [term] },
+  ];
+  const html = render(JSON.stringify({ ...report, models }));
+  for (const count of [
+    "All terms <b>8",
+    "Aligned <b>1",
+    "Aliases <b>2",
+    "Gaps <b>4",
+    "Uncertain <b>1",
+    "All cells <b>2",
+    "Gaps <b>2",
+  ]) {
+    expect(html).toContain(count);
+  }
+  expect(html).toContain(term.production);
+  expect(html).toContain(term.bdd);
+  expect(html).toContain(term.note);
+  expect(html).not.toContain(term.source);
+  expect(html).not.toContain(term.evidence);
+});
+
+test("escapes domain terms and keeps older state reports usable", () => {
+  const terms = [
+    { ...term, production: "<script>", bdd: "<b>", note: "A & B" },
+  ];
+  const html = render(
+    JSON.stringify({ ...report, models: [{ ...model, terms }] }),
+  );
+  expect(html).toContain("&lt;script&gt;");
+  expect(html).toContain("&lt;b&gt;");
+  expect(html).toContain("A &amp; B");
+  expect(render(JSON.stringify(report))).not.toContain("Ubiquitous language");
+});
+
+test("requires a missing counterpart for one-sided terms", () => {
+  for (const change of [
+    { status: "bddOnly" },
+    { status: "codeOnly" },
+    { bdd: null },
+  ]) {
+    const models = [{ ...model, terms: [{ ...term, ...change }] }];
+    expect(() => render(JSON.stringify({ ...report, models }))).toThrow();
+  }
+});
+
 test("preserves multiline scenarios", () => {
   const note = "Given no stock\n  When I order\n  Then reject";
   const rows = [{ state: "Paid", cells: [{ ...cell, note }] }];

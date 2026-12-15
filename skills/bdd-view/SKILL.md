@@ -1,6 +1,6 @@
 ---
 name: bdd-view
-description: Review Cucumber coverage of system states, state combinations and transitions for a repository, path, change or PR. Render an offline HTML matrix.
+description: Review Cucumber state coverage and ubiquitous language across production code and BDD scenarios. Render an offline HTML matrix and glossary for a repository, path, change or PR.
 ---
 
 # BDD View
@@ -15,6 +15,22 @@ description: Review Cucumber coverage of system states, state combinations and t
 - `uncertain`: Identify missing evidence, skipped steps or unresolved reachability.
 - `unreachable`: Cite the enforcing constraint. A rejected request is reachable if it can be submitted.
 
+## Ubiquitous language
+
+For each model, extract domain entities, events, states, actions and business rules independently from production code and Gherkin. Include vocabulary from both sides. Preserve original terms. Merge repeated uses within the same context. Ignore implementation details and incidental wording.
+
+Trace terms through step definitions, fixtures and assertions. Compare meaning, units and boundaries, not just spelling. A step binding alone does not put a term in the scenario. Classify each pair:
+
+- `aligned`: Same term and meaning, allowing case and inflection.
+- `alias`: Different words, equivalent meaning. Not a gap.
+- `ambiguous` or `conflict`: Wording hides a distinction or contradicts behavior.
+- `codeOnly` or `bddOnly`: No counterpart. Set the absent side to `null`.
+- `uncertain`: Insufficient evidence to compare.
+
+Explain the shared meaning or propose precise wording in `note`. Cite both sides or the unsuccessful search in `source` and `evidence`. Keep terminology gaps separate from missing assertions.
+
+## Render
+
 Write temporary JSON without secrets. Each row needs one cell per column, in order. Keep production `path:line` in `source` and test citations in `evidence`. Keep `note` free of file references.
 
 ```json
@@ -25,6 +41,14 @@ Write temporary JSON without secrets. Each row needs one cell per column, in ord
     "name": "Cancel order",
     "axis": "Shipment",
     "columns": ["Refund service down"],
+    "terms": [{
+      "production": "refundPending",
+      "bdd": "awaiting refund",
+      "status": "alias",
+      "source": "src/cancel.ts:30",
+      "evidence": "tests/orders.feature:12 · tests/orders.steps.ts:41",
+      "note": "The order is cancelled but the refund has not settled."
+    }],
     "rows": [{"state": "Not shipped", "cells": [{
       "status": "gap",
       "outcome": "Refund pending",
@@ -36,4 +60,4 @@ Write temporary JSON without secrets. Each row needs one cell per column, in ord
 }
 ```
 
-Run `bun /absolute/path/to/skills/bdd-view/scripts/render.ts /tmp/states.json /tmp/states.html` with fresh paths. Check the matrix and citations. Show the HTML, share its path and prioritize the highest-risk gap.
+Run `bun /absolute/path/to/skills/bdd-view/scripts/render.ts /tmp/states.json /tmp/states.html` with fresh paths. Verify both views and citations. Show the HTML, share its path and summarize the highest-risk state and language gaps.
