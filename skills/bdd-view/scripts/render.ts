@@ -1,4 +1,16 @@
-import { readFileSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import {
+  closeSync,
+  linkSync,
+  lstatSync,
+  mkdirSync,
+  openSync,
+  readFileSync,
+  renameSync,
+  unlinkSync,
+  writeFileSync,
+} from "node:fs";
+import { resolve } from "node:path";
 import { Type, type Static } from "typebox";
 import { Value } from "typebox/value";
 import { renderLanguage, term } from "./language.ts";
@@ -66,6 +78,7 @@ export function render(input: string) {
     models.flatMap((item) => item.scenarios.map((entry) => entry.status)),
   );
   const values = new Map([
+    ["baseline", JSON.stringify(data, null, 2).replaceAll("<", "\\u003c")],
     ["title", escape(data.title)],
     ["scope", escape(data.scope)],
     ["language", renderLanguage(data.models)],
@@ -83,10 +96,54 @@ export function render(input: string) {
   );
 }
 
+export function saveReport(
+  root: string,
+  scope: string,
+  input: string,
+  baseline?: string,
+) {
+  if (!/^[a-zA-Z0-9]+$/.test(scope)) throw new Error("Invalid scope key");
+  const html = render(input);
+  const directory = resolve(root, ".bdd-report");
+  mkdirSync(directory, { recursive: true });
+  if (!lstatSync(directory).isDirectory())
+    throw new Error("Expected a local .bdd-report directory");
+
+  const output = resolve(directory, `${scope}.html`);
+  // Exclusive staging serializes writers for this scope.
+  const staging = output + ".tmp";
+  const file = openSync(staging, "wx", 0o600);
+  let moved = false;
+  try {
+    writeFileSync(file, html);
+    if (baseline === undefined) {
+      linkSync(staging, output);
+      return output;
+    }
+
+    if (!lstatSync(output).isFile())
+      throw new Error("Expected a regular report");
+    const digest = createHash("sha256")
+      .update(readFileSync(output))
+      .digest("hex");
+    if (digest !== baseline)
+      throw new Error(
+        "Report changed. Read the latest baseline and review again.",
+      );
+    renameSync(staging, output);
+    moved = true;
+    return output;
+  } finally {
+    closeSync(file);
+    if (!moved) unlinkSync(staging);
+  }
+}
+
 if (import.meta.main) {
-  const [input, output] = process.argv.slice(2);
-  if (!input || !output)
-    throw new Error("Usage: bun render.ts states.json states.html");
-  writeFileSync(output, render(readFileSync(input, "utf8")), { flag: "wx" });
-  console.log(output);
+  const [input, root, scope, baseline] = process.argv.slice(2);
+  if (!input || !root || !scope)
+    throw new Error(
+      "Usage: bun render.ts states.json repoRoot scope [baselineSha256]",
+    );
+  console.log(saveReport(root, scope, readFileSync(input, "utf8"), baseline));
 }

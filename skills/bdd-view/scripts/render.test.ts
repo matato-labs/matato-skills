@@ -1,5 +1,15 @@
 import { expect, test } from "bun:test";
-import { render } from "./render.ts";
+import { createHash } from "node:crypto";
+import {
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { render, saveReport } from "./render.ts";
 
 const cell = {
   status: "gap",
@@ -42,8 +52,9 @@ test("maps each combination to a unique scenario panel and counts verdicts separ
     expect(html).toContain(`<aside id="${id}" data-status=`);
   expect(html).toContain("Paid → Timeout → Pending");
   expect(html).toContain(cell.note);
-  expect(html).not.toContain(cell.source);
-  expect(html).not.toContain(cell.evidence);
+  const visible = html.split("</main>")[0];
+  expect(visible).not.toContain(cell.source);
+  expect(visible).not.toContain(cell.evidence);
 });
 
 function treeReport(paths: Array<Array<string>>, statuses: Array<string> = []) {
@@ -116,6 +127,37 @@ test("escapes tree labels and includes offline theme selection", () => {
   expect(html).toContain('value="light"');
 });
 
+test("creates once and replaces only the reviewed HTML, including legacy reports", () => {
+  const root = mkdtempSync(join(tmpdir(), "bddView"));
+  const directory = join(root, ".bdd-report");
+  const output = join(directory, "pr158.html");
+  const read = () => readFileSync(output, "utf8");
+  const digest = () => createHash("sha256").update(read()).digest("hex");
+  const input = JSON.stringify(report);
+  try {
+    expect(saveReport(root, "pr158", input)).toBe(output);
+    const first = digest();
+    expect(() => saveReport(root, "pr158", input)).toThrow();
+    expect(() => saveReport(root, "pr158", "{}", first)).toThrow();
+    expect(digest()).toBe(first);
+
+    const legacy =
+      read().split('<script type="application/json"')[0] + "</body></html>";
+    writeFileSync(output, legacy);
+    expect(() => saveReport(root, "pr158", input, first)).toThrow("changed");
+    expect(read()).toBe(legacy);
+    expect(saveReport(root, "pr158", input, digest())).toBe(output);
+    const next = treeReport([["Rechecked"]], ["covered"]);
+    expect(saveReport(root, "pr158", next, digest())).toBe(output);
+    expect(read()).toContain("Rechecked → Pending");
+    expect(read()).not.toContain("Paid → Timeout");
+    expect(readdirSync(directory)).toEqual(["pr158.html"]);
+    expect(() => saveReport(root, "../escape", input)).toThrow();
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 const term = {
   production: "refundPending",
   bdd: "awaiting refund",
@@ -154,8 +196,9 @@ test("separates language gaps from state gaps and preserves aliases by context",
   expect(html).toContain(term.production);
   expect(html).toContain(term.bdd);
   expect(html).toContain(term.note);
-  expect(html).not.toContain(term.source);
-  expect(html).not.toContain(term.evidence);
+  const visible = html.split("</main>")[0];
+  expect(visible).not.toContain(term.source);
+  expect(visible).not.toContain(term.evidence);
 });
 
 test("escapes domain terms and keeps older state reports usable", () => {
@@ -168,6 +211,12 @@ test("escapes domain terms and keeps older state reports usable", () => {
   expect(html).toContain("&lt;script&gt;");
   expect(html).toContain("&lt;b&gt;");
   expect(html).toContain("A &amp; B");
+  const baseline = html.split('id="baseline">')[1].split("</script>")[0];
+  expect(baseline).not.toContain("<");
+  expect(JSON.parse(baseline)).toEqual({
+    ...report,
+    models: [{ ...model, terms }],
+  });
   expect(render(JSON.stringify(report))).not.toContain("Ubiquitous language");
 });
 
