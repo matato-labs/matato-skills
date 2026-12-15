@@ -29,6 +29,16 @@ test("counts outcomes across workflows, including repeated statuses", () => {
   expect(html).toContain(branch.source);
 });
 
+test("preserves multiline scenarios and indented evidence", () => {
+  const note = "Given no stock\n  When I order\n  Then reject";
+  const evidence = "Examples:\n  | stock |\n  | 0     |";
+  const flows = [{ ...flow, branches: [{ ...branch, note, evidence }] }];
+  const html = render(JSON.stringify({ ...report, flows }));
+  expect(html).toContain(`<p>${note}</p>`);
+  expect(html).toContain(`<div>${evidence}</div>`);
+  expect(html).toContain("white-space: pre-wrap");
+});
+
 test("omits filters for absent statuses", () => {
   const html = render(JSON.stringify(report));
   expect(html).toContain('value="gap"');
