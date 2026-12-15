@@ -1,14 +1,14 @@
 ---
 name: bdd-view
-description: Review Cucumber state coverage and ubiquitous language across production code and BDD scenarios. Render an offline HTML matrix and glossary for a repository, path, change or PR.
+description: Review Cucumber state coverage and ubiquitous language across production code and BDD scenarios. Render an offline HTML tree and glossary for a repository, path, change or PR.
 ---
 
 # BDD View
 
 1. Pin the checkout or PR head. Inspect source, schema, constraints and fixtures without switching branches or executing target code. For a change, compare old and new states and assertions.
 2. Identify state owners, initial and terminal values, persisted flags, dependencies and invariants. Partition unbounded values at behavior boundaries. Include stale, partial and failed states.
-3. Build a matrix per operation or invariant. Cross two dimensions or use current state × event. Fix other dimensions explicitly. Model higher-order interactions with additional slices. List omissions in `scope`. Never claim exhaustive system coverage from pairwise checks.
-4. For every cell, trace reachability and the expected post-state, including unchanged data and forbidden side effects. Search the entire Cucumber suite, including backgrounds, tags, examples, fixtures and step code. Separate scenarios for each dimension do not prove their combination.
+3. Build one tree per operation or invariant. Follow decisions in execution order. Branch again wherever state, input, timing or dependency behavior changes the outcome. Include rejection, partial success, cancellation and recovery. Stop at observable outcomes. Bound loops and retries explicitly. Record assumptions, limits and omitted states in `scope`.
+4. For each path, check reachability and the expected post-state, including unchanged data and forbidden side effects. Search the entire Cucumber suite, including backgrounds, tags, examples, fixtures and step code. Separate scenarios for each dimension do not prove their combination.
 
 - `covered`: Cite a scenario or example and assertion proving the combined state and outcome.
 - `gap`: Cite the closest test or search scope. Propose a Given/When/Then test in `note`.
@@ -31,7 +31,7 @@ Explain the shared meaning or propose precise wording in `note`. Cite both sides
 
 ## Render
 
-Write temporary JSON without secrets. Each row needs one cell per column, in order. Keep production `path:line` in `source` and test citations in `evidence`. Keep `note` free of file references.
+Write temporary JSON without secrets. Each scenario needs a unique `path` of short labels, from the first decision to the final condition. Reuse identical prefixes to share branches. Never end a path at an internal node. Give each leaf an `outcome` and a verdict. The renderer computes parent coverage from leaves and excludes unreachable outcomes from the denominator. Keep production `path:line` in `source` and test citations in `evidence`. Keep `note` free of file references.
 
 ```json
 {
@@ -39,8 +39,21 @@ Write temporary JSON without secrets. Each row needs one cell per column, in ord
   "scope": "abc1234 · Paid orders only · Tests not run",
   "models": [{
     "name": "Cancel order",
-    "axis": "Shipment",
-    "columns": ["Refund service down"],
+    "scenarios": [{
+      "path": ["Not shipped", "Refund service down", "Retry succeeds"],
+      "outcome": "Refund settled once",
+      "status": "covered",
+      "source": "src/cancel.ts:35",
+      "evidence": "tests/orders.feature:12 · tests/orders.steps.ts:41",
+      "note": "Checks one refund after recovery."
+    }, {
+      "path": ["Not shipped", "Refund service down", "Retry fails"],
+      "outcome": "Refund pending",
+      "status": "gap",
+      "source": "src/cancel.ts:30",
+      "evidence": "tests/orders.feature:12 only retries successfully.",
+      "note": "Given a pending refund, when the retry fails, then retain one pending refund."
+    }],
     "terms": [{
       "production": "refundPending",
       "bdd": "awaiting refund",
@@ -48,14 +61,7 @@ Write temporary JSON without secrets. Each row needs one cell per column, in ord
       "source": "src/cancel.ts:30",
       "evidence": "tests/orders.feature:12 · tests/orders.steps.ts:41",
       "note": "The order is cancelled but the refund has not settled."
-    }],
-    "rows": [{"state": "Not shipped", "cells": [{
-      "status": "gap",
-      "outcome": "Refund pending",
-      "source": "src/cancel.ts:30",
-      "evidence": "tests/orders.feature:8 assumes successful refunds.",
-      "note": "Given a paid, unshipped order and a refund outage, when cancelled, then retain one pending refund."
-    }]}]
+    }]
   }]
 }
 ```

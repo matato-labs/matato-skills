@@ -28,22 +28,92 @@ test("maps each combination to a unique scenario panel and counts verdicts separ
       models: [model, { ...model, name: "Cancel", rows }],
     }),
   );
-  expect(html).toContain("All cells <b>5");
-  expect(html).toContain("Gaps <b>2");
+  expect(html).toContain("All outcomes <b>5");
+  expect(html).toContain("Not covered <b>2");
   expect(html).toContain("Covered <b>1");
   expect(html).toContain("Unreachable <b>1");
   expect(html).toContain("Uncertain <b>1");
   const controls = Array.from(
-    html.matchAll(/aria-controls="([^"]+)"/g),
+    html.matchAll(/class="leaf"[^>]+aria-controls="([^"]+)"/g),
     (match) => match[1],
   );
   expect(new Set(controls).size).toBe(5);
   for (const id of controls)
-    expect(html).toContain(`<aside id="${id}" hidden>`);
-  expect(html).toContain("Paid × Timeout → Pending");
+    expect(html).toContain(`<aside id="${id}" data-status=`);
+  expect(html).toContain("Paid → Timeout → Pending");
   expect(html).toContain(cell.note);
   expect(html).not.toContain(cell.source);
   expect(html).not.toContain(cell.evidence);
+});
+
+function treeReport(paths: Array<Array<string>>, statuses: Array<string> = []) {
+  const scenarios = paths.map((path, i) => ({
+    ...cell,
+    path,
+    status: statuses[i] ?? cell.status,
+  }));
+  return JSON.stringify({ ...report, models: [{ name: "Refund", scenarios }] });
+}
+
+test("shares prefixes, propagates coverage and counts terminal outcomes only", () => {
+  const path = ["Paid", "Accepted", "Queue down", "Retry"];
+  const html = render(
+    treeReport(
+      [
+        [...path, "Same ID"],
+        [...path, "New ID"],
+        ["Paid", "Done"],
+        ["No charge"],
+      ],
+      ["gap", "gap", "covered", "unreachable"],
+    ),
+  );
+  expect(html).toContain("All outcomes <b>4");
+  expect(html).toContain(
+    'data-status="partial" aria-expanded="true" aria-controls="tree0">Refund<small>1/3 covered',
+  );
+  expect(html).toContain(
+    'data-status="gap" aria-expanded="true" aria-controls="tree0n0n0n0n0">Retry<small>0/2 covered',
+  );
+  expect(html.match(/>Accepted<small>/g)).toHaveLength(1);
+  expect(html).toContain(
+    "Paid → Accepted → Queue down → Retry → Same ID → Pending",
+  );
+});
+
+test("distinguishes unresolved, impossible and fully covered branches", () => {
+  const html = render(
+    treeReport(
+      [
+        ["A", "B"],
+        ["C", "D"],
+        ["E", "F"],
+      ],
+      ["uncertain", "unreachable", "covered"],
+    ),
+  );
+  expect(html).toContain("Refund<small>1/2 covered · 1 uncertain");
+  expect(html).toContain("C<small>1 unreachable");
+  expect(html).toContain("E<small>1/1 covered");
+});
+
+test("rejects duplicate paths, empty paths and leaves with children in either order", () => {
+  for (const paths of [
+    [[]],
+    [["a"], ["a"]],
+    [["a"], ["a", "b"]],
+    [["a", "b"], ["a"]],
+  ]) {
+    expect(() => render(treeReport(paths))).toThrow();
+  }
+});
+
+test("escapes tree labels and includes offline theme selection", () => {
+  const html = render(treeReport([["<script>", "<img>"]]));
+  expect(html).toContain("&lt;script&gt; → &lt;img&gt;");
+  expect(html).toContain('id="theme"');
+  expect(html).toContain('value="dark"');
+  expect(html).toContain('value="light"');
 });
 
 const term = {
@@ -76,8 +146,8 @@ test("separates language gaps from state gaps and preserves aliases by context",
     "Aliases <b>2",
     "Gaps <b>4",
     "Uncertain <b>1",
-    "All cells <b>2",
-    "Gaps <b>2",
+    "All outcomes <b>2",
+    "Not covered <b>2",
   ]) {
     expect(html).toContain(count);
   }

@@ -10,14 +10,21 @@
         --ink: light-dark(oklch(0.23 0.008 170), oklch(0.94 0.004 170));
         --dim: light-dark(oklch(0.46 0.008 170), oklch(0.7 0.008 170));
         --blue: light-dark(
-          oklch(0.506028 0.156627 262.58),
-          oklch(0.754128 0.101731 260.57)
+          oklch(0.506028 0.156627 262.579641),
+          oklch(0.754128 0.101731 260.572377)
         );
+        --canvas: light-dark(oklch(0.985 0.003 170), oklch(0.22 0.004 170));
+        --panel: light-dark(oklch(0.97 0.004 170), oklch(0.18 0.004 170));
+        --subtle: light-dark(oklch(0.94 0.004 170), #1e1e1e);
+        --green: light-dark(oklch(0.43 0.09 155), oklch(0.77 0.1 155));
+        --red: light-dark(oklch(0.48 0.18 25), oklch(0.77 0.13 25));
+        --amber: light-dark(oklch(0.47 0.1 75), oklch(0.8 0.12 75));
         --line: color-mix(in oklab, var(--ink) 18%, transparent);
       }
       body {
         font:
-          14px/1.5 "Nunito Sans",
+          14px/1.625 "Nunito Sans",
+          ui-sans-serif,
           system-ui,
           sans-serif;
         color: var(--ink);
@@ -28,13 +35,37 @@
         max-width: 1080px;
         margin: 16px auto;
       }
+      header {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+        justify-content: space-between;
+      }
+      header label {
+        font-size: 13px;
+        font-weight: 500;
+        white-space: nowrap;
+      }
+      select {
+        font: inherit;
+        background: var(--panel);
+        color: var(--ink);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 6px;
+      }
+      ::selection {
+        background: color-mix(in oklab, var(--blue) 20%, transparent);
+      }
       h1 {
-        font-size: 22px;
+        font-weight: 600;
+        font-size: 24px;
         letter-spacing: -0.03em;
         margin: 0;
       }
       h2 {
-        font-size: 16px;
+        font-size: 18px;
+        font-weight: 600;
         margin: 22px 0 4px;
       }
       p {
@@ -42,7 +73,7 @@
         max-width: 76ch;
       }
       header p,
-      thead {
+      .hint {
         color: var(--dim);
         font-size: 13px;
       }
@@ -60,95 +91,209 @@
         background: transparent;
         color: inherit;
         border: 1px solid var(--line);
-        border-radius: 8px;
+        border-radius: 6px;
         padding: 7px 10px;
       }
-      button[aria-pressed="true"] {
+      nav button[aria-pressed="true"] {
         background: var(--blue);
         color: light-dark(oklch(0.99 0.003 170), oklch(0.19 0.018 175));
       }
       button:hover,
-      button:focus-visible,
-      button[aria-expanded="true"] {
+      :focus-visible {
         outline: 2px solid var(--blue);
-        outline-offset: 0;
+        outline-offset: 3px;
+      }
+
+      #states nav {
+        align-items: center;
+      }
+      #states nav button {
+        padding: 6px 8px;
+        font-size: 12px;
+      }
+      #states [value="covered"],
+      [data-status="covered"] {
+        --tone: var(--green);
+      }
+      #states [value="gap"],
+      [data-status="gap"] {
+        --tone: var(--red);
+      }
+      [data-status="partial"],
+      .partial {
+        --tone: var(--amber);
+      }
+      #states [value="all"] {
+        --tone: var(--blue);
+      }
+      #states nav button {
+        color: var(--tone, var(--dim));
+      }
+      #states nav button[aria-pressed="true"] {
+        background: color-mix(
+          in oklab,
+          var(--tone, var(--dim)) 12%,
+          transparent
+        );
+        border-color: currentColor;
+      }
+      .partial {
+        color: var(--amber);
+        font-size: 12px;
+      }
+      .hint {
+        margin-top: 8px;
+      }
+      .tools {
+        margin-left: auto;
+        display: flex;
+        gap: 6px;
+      }
+      .tools button {
+        background: var(--subtle);
       }
       .scroll {
+        background: var(--canvas);
+        border-radius: 6px;
         overflow: auto;
+        padding: 8px 6px 11px;
       }
-      table {
+      .tree {
+        position: relative;
+        isolation: isolate;
+        min-width: calc(var(--levels) * 108px + 150px);
+      }
+      .tree * {
+        box-sizing: border-box;
+      }
+      .tree svg {
+        position: absolute;
+        inset: 0;
         width: 100%;
-        border-spacing: 5px;
-        table-layout: fixed;
+        height: 100%;
+        pointer-events: none;
+        z-index: -1;
+      }
+      .tree path {
+        fill: none;
+        stroke: var(--tone, var(--dim));
+        stroke-width: 1.45;
+        opacity: 0.65;
+      }
+      .tree path[data-status="gap"] {
+        stroke-dasharray: 4 3;
+      }
+      .tree path.hot {
+        stroke-dasharray: none;
+        stroke-width: 2.4;
+        opacity: 1;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+      .children:not([hidden]) {
+        display: grid;
+        min-width: 0;
+        flex: 1;
+        gap: 8px;
+      }
+      .children:has(> .row > .branch) {
+        gap: 17px;
+      }
+      .tree button {
+        color: var(--tone, var(--dim));
+        background: color-mix(in oklab, currentColor 7%, var(--panel));
+        border-color: color-mix(in oklab, currentColor 38%, transparent);
+        font-size: 12px;
+        line-height: 1.35;
+        padding: 9px 5px;
+        min-height: 42px;
+        overflow-wrap: anywhere;
+      }
+      .tree button.hot {
+        border-color: currentColor;
+        background: color-mix(in oklab, currentColor 14%, var(--panel));
+      }
+      .branch {
+        flex: none;
+        width: var(--branchWidth, 110px);
+        font-weight: 650;
+        min-height: 58px;
+      }
+      .branch small {
+        display: block;
+        font-size: 11px;
+        font-weight: 450;
+        margin-top: 4px;
+      }
+      .branch small:before {
+        content: "− ";
         font-size: 13px;
       }
-      th {
+      .branch[aria-expanded="false"] small:before {
+        content: "+ ";
+      }
+      .leaf {
+        flex: 1;
+        display: grid;
+        grid-template-columns: 16px minmax(0, 1fr) minmax(0, 1.3fr);
         text-align: left;
-        font-weight: 600;
-        padding: 4px;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
       }
-      thead th:first-child {
-        color: var(--blue);
+      .leaf span:first-child {
+        width: 15px;
+        height: 15px;
+        background: color-mix(in oklab, currentColor 14%, transparent);
+        border-radius: 50%;
+        font-weight: 750;
+        text-align: center;
       }
-      td {
-        padding: 0;
+      .leaf span:last-child {
+        padding-left: 9px;
+        border-left: 1px solid
+          color-mix(in oklab, currentColor 30%, transparent);
       }
-      tr,
-      td {
-        height: 1px;
+      .leaf[aria-expanded="true"] {
+        box-shadow: 0 0 0 2px color-mix(in oklab, currentColor 23%, transparent);
       }
-      td button {
-        height: 100%;
-        width: 100%;
-        text-align: left;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        line-height: 1.35;
-        gap: 3px;
-        --tone: var(--dim);
-        background: color-mix(in oklab, var(--tone) 9%, transparent);
-        border-color: color-mix(in oklab, var(--tone) 34%, transparent);
+      .row {
+        container-type: inline-size;
       }
-      td b {
-        font-size: 11px;
-        text-transform: capitalize;
-        color: var(--tone);
+      @container (max-width:245px) {
+        .leaf {
+          grid-template-columns: 16px 1fr;
+        }
+        .leaf span:last-child {
+          grid-column: 2;
+          padding: 0;
+          border: 0;
+        }
       }
-      [data-status="covered"] {
-        --tone: light-dark(oklch(0.43 0.09 155), oklch(0.77 0.1 155));
-      }
-      [data-status="gap"] {
-        --tone: light-dark(oklch(0.48 0.18 25), oklch(0.77 0.13 25));
-        border-style: dashed;
-      }
-      [data-status="uncertain"] {
-        --tone: light-dark(oklch(0.47 0.1 75), oklch(0.8 0.12 75));
-      }
-      td button:disabled {
-        opacity: 0.28;
-        cursor: default;
-        outline: none;
+      .tree .dim {
+        opacity: 0.22;
       }
       aside {
-        padding: 16px;
-        background: color-mix(in oklab, var(--blue) 8%, transparent);
+        padding: 14px 16px;
         border-radius: 10px;
-        margin: 4px;
+        background: color-mix(
+          in oklab,
+          var(--tone, var(--dim)) 8%,
+          transparent
+        );
+        margin: 5px 4px;
         font-size: 13px;
+      }
+      aside strong {
+        color: var(--tone, var(--dim));
       }
       aside p {
         margin-bottom: 0;
         white-space: pre-wrap;
-      }
-      aside strong {
-        color: var(--blue);
-      }
-      table:has(th:nth-child(6)) {
-        table-layout: auto;
-      }
-      table:has(th:nth-child(6)) td {
-        min-width: 115px;
+        max-width: 86ch;
       }
       #views {
         margin: 18px 0 12px;
@@ -204,10 +349,10 @@
         font-size: 12px;
       }
       #language [data-group="gap"] b {
-        color: light-dark(oklch(0.48 0.18 25), oklch(0.77 0.13 25));
+        color: var(--red);
       }
       #language [data-group="aligned"] b {
-        color: light-dark(oklch(0.43 0.09 155), oklch(0.77 0.1 155));
+        color: var(--green);
       }
       #language [data-group="alias"] b {
         color: var(--blue);
@@ -230,21 +375,8 @@
           display: block;
           color: var(--dim);
         }
-        table {
-          table-layout: auto;
-        }
-        th:first-child {
-          position: sticky;
-          left: 0;
-          background: light-dark(oklch(0.985 0.003 170), oklch(0.22 0.004 170));
-          z-index: 1;
-        }
-        th,
-        td {
-          min-width: 100px;
-        }
-        td button {
-          padding: 6px;
+        .tools {
+          margin-left: 0;
         }
       }
     </style>
@@ -252,16 +384,42 @@
   <body>
     <main>
       <header>
-        <h1>{{title}}</h1>
-        <p>{{scope}}</p>
+        <div>
+          <h1>{{title}}</h1>
+          <p>{{scope}}</p>
+        </div>
+        <label
+          >Theme
+          <select id="theme">
+            <option value="light dark">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select></label
+        >
       </header>
       {{language}}
       <div id="states">
-        <nav aria-label="Highlight states">{{filters}}</nav>
+        <nav aria-label="Highlight outcomes">
+          {{filters}}<span class="partial">● Partial</span>
+          <div class="tools">
+            <button id="collapse">Collapse</button
+            ><button id="expand">Expand all</button>
+          </div>
+        </nav>
+        <p class="hint">
+          Select a branch to fold it. Select an outcome to inspect its scenario.
+          Branch totals exclude unreachable outcomes.
+        </p>
         {{models}}
       </div>
     </main>
     <script>
+      const theme = document.querySelector("#theme");
+      theme.onchange = () => {
+        document.documentElement.style.colorScheme = theme.value;
+        document.documentElement.style.backgroundColor = "var(--canvas)";
+      };
+      if (location.protocol === "file:") theme.onchange();
       const views = document.querySelectorAll("#views button");
       for (const view of views) {
         view.onclick = () => {
@@ -285,30 +443,114 @@
             section.hidden = !section.querySelector("li:not([hidden])");
         };
       }
-      const filters = document.querySelectorAll("#states nav button");
-      const cells = document.querySelectorAll("td button");
-      function expand(cell, open) {
-        cell.setAttribute("aria-expanded", String(open));
-        document.getElementById(cell.getAttribute("aria-controls")).hidden =
-          !open;
+      const filters = document.querySelectorAll("#states nav button[value]");
+      const trees = document.querySelectorAll(".tree");
+      const target = (button) =>
+        document.getElementById(button.getAttribute("aria-controls"));
+      function expand(button, open) {
+        button.setAttribute("aria-expanded", String(open));
+        target(button).hidden = !open;
       }
-      for (const cell of cells) {
-        cell.onclick = () => {
-          const selected = cell
-            .closest("section")
-            .querySelector("[aria-expanded=true]");
-          if (selected) expand(selected, false);
-          if (selected !== cell) expand(cell, true);
-        };
+      function connect(tree) {
+        const base = tree.getBoundingClientRect();
+        if (!base.width) return;
+        const paths = [];
+        for (const node of tree.querySelectorAll(".children .row > button")) {
+          if (!node.offsetWidth) continue;
+          const parent = node.closest(".children").previousElementSibling;
+          const a = parent.getBoundingClientRect(),
+            b = node.getBoundingClientRect();
+          const x = a.right - base.x,
+            y = a.top + a.height / 2 - base.y,
+            u = b.left - base.x,
+            v = b.top + b.height / 2 - base.y;
+          const mid = (x + u) / 2;
+          const line = document.createElementNS(
+            "http://www.w3.org/2000/svg",
+            "path",
+          );
+          line.setAttribute(
+            "d",
+            `M${x} ${y} C${mid} ${y} ${mid} ${v} ${u} ${v}`,
+          );
+          line.dataset.status = node.dataset.status;
+          line.classList.toggle("hot", node.classList.contains("hot"));
+          line.classList.toggle("dim", node.classList.contains("dim"));
+          paths.push(line);
+        }
+        tree.querySelector("svg").replaceChildren(...paths);
       }
+      function select(tree, leaf) {
+        const current = tree.querySelector(".leaf[aria-expanded=true]");
+        if (current) expand(current, false);
+        for (const node of tree.querySelectorAll(".hot"))
+          node.classList.remove("hot");
+        if (leaf && leaf !== current) {
+          expand(leaf, true);
+          leaf.classList.add("hot");
+          for (
+            let group = leaf.closest(".children");
+            group;
+            group = group.parentElement.closest(".children")
+          ) {
+            group.previousElementSibling.classList.add("hot");
+          }
+        }
+        connect(tree);
+      }
+      function fold(tree, branch, open) {
+        expand(branch, open);
+        if (!open && target(branch).querySelector(".leaf[aria-expanded=true]"))
+          select(tree, null);
+      }
+      for (const tree of trees) {
+        for (const branch of tree.querySelectorAll(".branch")) {
+          branch.onclick = () => {
+            fold(tree, branch, target(branch).hidden);
+            connect(tree);
+          };
+        }
+        for (const leaf of tree.querySelectorAll(".leaf"))
+          leaf.onclick = () => select(tree, leaf);
+        new ResizeObserver(() => {
+          const levels = Number(tree.style.getPropertyValue("--levels"));
+          const width = Math.max(
+            88,
+            Math.min(150, (tree.clientWidth - 150) / levels - 20),
+          );
+          tree.style.setProperty("--branchWidth", width + "px");
+          connect(tree);
+        }).observe(tree);
+      }
+      function toggleAll(open) {
+        for (const tree of trees) {
+          const root = tree.querySelector(".branch");
+          for (const branch of tree.querySelectorAll(".branch"))
+            fold(tree, branch, open || branch === root);
+          connect(tree);
+        }
+      }
+      document.querySelector("#collapse").onclick = () => toggleAll(false);
+      document.querySelector("#expand").onclick = () => toggleAll(true);
       for (const filter of filters) {
         filter.onclick = () => {
           for (const other of filters)
             other.setAttribute("aria-pressed", String(other === filter));
-          for (const cell of cells) {
-            cell.disabled =
-              filter.value !== "all" && cell.dataset.status !== filter.value;
-            if (cell.disabled) expand(cell, false);
+          for (const tree of trees) {
+            for (const leaf of tree.querySelectorAll(".leaf")) {
+              leaf.disabled =
+                filter.value !== "all" && leaf.dataset.status !== filter.value;
+              leaf.classList.toggle("dim", leaf.disabled);
+            }
+            for (const branch of tree.querySelectorAll(".branch")) {
+              branch.classList.toggle(
+                "dim",
+                !target(branch).querySelector(".leaf:enabled"),
+              );
+            }
+            if (tree.querySelector(".leaf:disabled[aria-expanded=true]"))
+              select(tree, null);
+            connect(tree);
           }
         };
       }
