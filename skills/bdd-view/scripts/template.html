@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{title}} · BDD View</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --canvas: light-dark(oklch(0.985 0.003 170), oklch(0.22 0.004 170));
+      --panel: light-dark(oklch(0.97 0.004 170), oklch(0.18 0.004 170));
+      --ink: light-dark(oklch(0.23 0.008 170), oklch(0.94 0.004 170));
+      --dim: light-dark(oklch(0.46 0.008 170), oklch(0.7 0.008 170));
+      --blue: light-dark(
+        oklch(0.506028 0.156627 262.579641),
+        oklch(0.754128 0.101731 260.572377)
+      );
+      --on-blue: light-dark(oklch(0.99 0.003 170), oklch(0.19 0.018 175));
+      --good: light-dark(oklch(0.43 0.09 155), oklch(0.77 0.1 155));
+      --bad: light-dark(oklch(0.48 0.18 25), oklch(0.77 0.13 25));
+      --check: light-dark(oklch(0.47 0.1 75), oklch(0.8 0.12 75));
+      --line: color-mix(in oklab, var(--ink) 16%, var(--canvas));
+      --paper: light-dark(
+        color-mix(in oklab, var(--canvas) 45%, white),
+        var(--panel)
+      );
+      --edge: color-mix(in oklab, var(--blue) 60%, var(--line));
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font:
+        14px/1.5 "Nunito Sans",
+        system-ui,
+        sans-serif;
+      overflow-wrap: anywhere;
+    }
+    main {
+      width: min(1080px, 100%);
+      margin: 16px auto;
+    }
+    h1 {
+      font-size: 22px;
+      margin: 0;
+      letter-spacing: -0.03em;
+    }
+    p {
+      margin: 5px 0 12px;
+      max-width: 75ch;
+    }
+    header p,
+    .proof div,
+    code {
+      color: var(--dim);
+    }
+    nav {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin: 18px 0 9px;
+    }
+    button {
+      font: inherit;
+      font-size: 13px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 6px 10px;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+    }
+    button b {
+      margin-inline-start: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+    :focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 3px;
+    }
+    button[aria-pressed="true"] {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: var(--on-blue);
+    }
+    button:hover,
+    details summary:hover,
+    details[open] summary {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 2px color-mix(in oklab, var(--blue) 15%, transparent);
+    }
+    h2 {
+      font-size: 16px;
+      margin: 24px 0 12px;
+      border-top: 1px solid var(--line);
+      padding-top: 16px;
+    }
+    .tree {
+      display: grid;
+      grid-template-columns: 21% minmax(0, 1fr);
+      align-items: center;
+      gap: 32px;
+    }
+    .tree > strong {
+      background: color-mix(in oklab, var(--blue) 7%, var(--paper));
+      color: var(--blue);
+      padding: 12px;
+      border-radius: 12px;
+      position: relative;
+      text-align: center;
+    }
+    .tree > strong:after,
+    details:before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 16px;
+      border-top: 1px solid var(--edge);
+    }
+    .tree > strong:after {
+      left: 100%;
+    }
+    details {
+      position: relative;
+      padding: 4px 0;
+      --tone: var(--good);
+    }
+    details:before {
+      right: 100%;
+    }
+    details:after {
+      content: "";
+      position: absolute;
+      right: calc(100% + 16px);
+      top: 0;
+      bottom: 0;
+      border-left: 1px solid var(--edge);
+    }
+    details:nth-child(1 of :not([hidden])):after {
+      top: 50%;
+    }
+    details:nth-last-child(1 of :not([hidden])):after {
+      bottom: 50%;
+    }
+    [data-status="gap"] {
+      --tone: var(--bad);
+    }
+    [data-status="uncertain"] {
+      --tone: var(--check);
+    }
+    summary {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr auto;
+      align-items: center;
+      gap: 22px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--paper);
+      box-shadow: 0 3px 8px oklch(0.3 0.02 310 / 0.04);
+      cursor: pointer;
+      padding: 10px;
+      font-size: 13px;
+    }
+    summary::-webkit-details-marker {
+      display: none;
+    }
+    summary span {
+      position: relative;
+    }
+    summary span:first-child:after {
+      content: "→";
+      position: absolute;
+      left: calc(100% + 5px);
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--dim);
+    }
+    summary b {
+      color: var(--tone);
+      font-size: 12px;
+      text-transform: capitalize;
+      min-width: 76px;
+      text-align: right;
+    }
+    summary b:after {
+      content: " ＋";
+    }
+    [open] b:after {
+      content: " −";
+    }
+    [data-status="gap"] summary {
+      border-style: dashed;
+      border-color: var(--tone);
+      background: color-mix(in oklab, var(--tone) 6%, var(--paper));
+    }
+    .proof {
+      padding: 12px 16px;
+      background: var(--panel);
+      font-size: 13px;
+      border-radius: 6px;
+    }
+    .proof strong {
+      color: var(--tone);
+    }
+    code {
+      font:
+        12px ui-monospace,
+        SFMono-Regular,
+        Consolas,
+        monospace;
+    }
+    @media (max-width: 560px) {
+      .tree {
+        display: block;
+      }
+      .tree > strong {
+        display: block;
+        text-align: left;
+        margin-bottom: 6px;
+      }
+      .tree > strong:after,
+      details:before,
+      details:after {
+        display: none;
+      }
+      summary {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px 22px;
+      }
+      summary b {
+        grid-column: 1/-1;
+        text-align: left;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <h1>{{title}}</h1>
+      <p>{{scope}}</p>
+    </header>
+    <nav aria-label="Filter branches">{{filters}}</nav>
+    {{graphs}}
+  </main>
+  <script>
+    const buttons = document.querySelectorAll("nav button");
+    for (const button of buttons) {
+      button.onclick = () => {
+        for (const other of buttons)
+          other.setAttribute("aria-pressed", String(other === button));
+        for (const item of document.querySelectorAll("details")) {
+          item.hidden =
+            button.value !== "all" && item.dataset.status !== button.value;
+        }
+        for (const flow of document.querySelectorAll("section")) {
+          flow.hidden = !flow.querySelector("details:not([hidden])");
+        }
+      };
+    }
+  </script>
+</html>
