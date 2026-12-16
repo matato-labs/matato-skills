@@ -13,8 +13,7 @@ function cited(text: string, file: string, line?: number) {
 }
 
 function finding(
-  id: string,
-  expected: string,
+  { id, expected }: { id: string; expected: string },
   matches: Array<Leaf | Term>,
   evidence: boolean,
 ) {
@@ -39,7 +38,7 @@ function inspect(
           ? cited(entry.evidence, item.feature, example) &&
             cited(entry.evidence, item.steps, assertion)
           : cited(entry.evidence, item.feature));
-      return finding(code, status, matches, proof);
+      return finding({ id: code, expected: status }, matches, proof);
     },
   );
   const aliases = terms.filter(
@@ -54,7 +53,7 @@ function inspect(
   return {
     anchor: item.anchor,
     results,
-    term: finding(item.production, "alias", aliases, proof),
+    term: finding({ id: item.production, expected: "alias" }, aliases, proof),
   };
 }
 

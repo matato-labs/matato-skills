@@ -140,11 +140,10 @@ function failure(exact: boolean) {
 }
 
 export function populate(root: string, size: Size) {
-  for (const item of cases(size)) {
-    for (const [file, content] of Object.entries(item.files)) {
-      const path = join(root, file);
-      mkdirSync(dirname(path), { recursive: true });
-      writeFileSync(path, content, { flag: "wx" });
-    }
+  const files = cases(size).flatMap((item) => Object.entries(item.files));
+  for (const [file, content] of files) {
+    const path = join(root, file);
+    mkdirSync(dirname(path), { recursive: true });
+    writeFileSync(path, content, { flag: "wx" });
   }
 }
