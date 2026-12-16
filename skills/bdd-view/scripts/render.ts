@@ -60,13 +60,19 @@ function fromMatrix({ name, columns, rows }: Static<typeof matrix>) {
   });
 }
 
-export function render(input: string) {
+export function parseReport(input: string) {
   const data: Static<typeof report> = JSON.parse(input);
   Value.Assert(report, data);
   const models = data.models.map((item) => ({
     name: item.name,
     scenarios: item.scenarios ?? fromMatrix(item),
+    terms: item.terms ?? [],
   }));
+  return { data, models };
+}
+
+export function render(input: string) {
+  const { data, models } = parseReport(input);
   const filters = renderFilters(
     {
       all: "All outcomes",

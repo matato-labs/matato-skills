@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>BDD View · Grader calibration</title>
+<style>
+body{font:15px/1.5 var(--font-sans,system-ui);color:var(--foreground,CanvasText);max-width:740px;margin:16px auto;font-variant-numeric:tabular-nums}header,.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}header{font-weight:650}header span{color:var(--success,teal)}h1{font-size:clamp(23px,4vw,32px);line-height:1.16;letter-spacing:-.03em;margin:22px 0 8px}p{margin:6px 0 16px;color:var(--muted-foreground,GrayText)}h2{font-size:16px;margin:24px 0 10px}.bar{height:10px;background:var(--secondary,#ddd);margin:5px 0 12px;border-radius:3px;overflow:hidden}.bar i{display:block;height:10px;background:var(--chart-1,teal)}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px 0;text-align:right;border-bottom:1px solid var(--border,#aaa)}td:first-child,th:first-child{text-align:left}footer{margin-top:20px;font-size:13px;color:var(--muted-foreground,GrayText)}strong{color:var(--foreground,CanvasText)}
+</style></head><body>
+<header>BDD View · Grader calibration<span>6 of 6 tests passed</span></header>
+<h1>The grader flagged 2,530 missing outcomes</h1>
+<p>We deliberately scored a complete small report against the large repository. It contained every shared outcome but only 1.17% of all expected outcomes. <strong>No live skill review has run.</strong></p>
+<h2>Outcome recall in the deliberately incomplete report</h2>
+<div class="row">Six shared operations <b>30 / 30</b></div><div class="bar"><i style="width:100%"></i></div>
+<div class="row">All 512 operations <b>30 / 2,560</b></div><div class="bar"><i style="width:1.171875%"></i></div>
+<p>The grader also flagged 506 missing glossary pairs. Checking only the six shared operations would have missed both omissions.</p>
+<h2>What each complete report must capture</h2>
+<table><thead><tr><th>Benchmark</th><th>Small</th><th>Large</th></tr></thead><tbody><tr><td>Repository files</td><td>18</td><td>1,536</td></tr><tr><td>Operations</td><td>6</td><td>512</td></tr><tr><td>Distinct outcomes</td><td>30</td><td>2,560</td></tr><tr><td>Known coverage gaps</td><td>12</td><td>1,024</td></tr><tr><td>Glossary pairs</td><td>6</td><td>512</td></tr></tbody></table>
+<h2>Grader checks</h2><p>The complete reference reports passed. The grader detected an invented result, a duplicate, a false coverage claim, a wrong glossary verdict and a bad citation. It rejected misleading paths, a negated outcome, committed fixture changes and missing or truncated HTML.</p>
+<footer>Source: eval/bdd/score.test.ts · Synthetic fixtures · Skill performance remains unmeasured.</footer>
+</body></html>

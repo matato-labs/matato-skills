@@ -1,5 +1,7 @@
 # Paired skill evals
 
+For the separate `bdd-view` report completeness benchmark, see [BDD report evaluation](bdd/protocol.md). It compares repository sizes, not skill activation.
+
 Question: on this model and task, does explicitly invoking one skill improve the result over no skill? The unit is a pair, not an individual answer. A full suite has 24 pairs (48 Pi invocations). The `architecture`, `coding`, and `testing-quality` skills live in `incubation/`. Pi does not auto-discover them. The runner can still invoke them explicitly for comparisons.
 
 | Skill | Projects | Observable result |
