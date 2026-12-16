@@ -1,4 +1,7 @@
 import { expect, test } from "bun:test";
+import { appendFileSync, mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { execute, temporary } from "../runtime.ts";
 import { render } from "../../skills/bdd-view/scripts/render.ts";
 import { cases, type Size } from "./fixture.ts";
 import { score } from "./score.ts";
@@ -94,6 +97,53 @@ test("distinguishes omissions, false coverage, duplicates, bad evidence and unkn
     "Zone003Denied",
     "Zone003Permit",
   ]);
+});
+
+test("rejects misleading paths and negated outcomes", () => {
+  const models = reference("small");
+  const { scenarios } = models[0];
+  scenarios[0].evidence += ".bak";
+  scenarios[1].source = "archive/" + scenarios[1].source;
+  scenarios[2].outcome = "Does not return " + scenarios[2].outcome;
+  const result = score(html(models), "small");
+  expect(result.outcomes).toMatchObject({ found: 29, verified: 27 });
+  expect(result.unmatched).toEqual(["Does not return Zone003Offline"]);
+});
+
+test("scoring rejects committed changes to the prepared fixture", () => {
+  temporary((dir) => {
+    const run = join(import.meta.dir, "run.ts");
+    const root = join(dir, "small", "repo");
+    const grade = () => execute([process.execPath, run, "score", "small"], dir);
+    expect(
+      execute([process.execPath, run, "prepare", "small", "small"], dir).status,
+    ).toBe(0);
+    mkdirSync(join(root, ".bdd-report"));
+    writeFileSync(
+      join(root, ".bdd-report/repository.html"),
+      html(reference("small")),
+    );
+    expect(grade().status).toBe(0);
+    appendFileSync(join(root, cases("small")[0].source), "// changed\n");
+    expect(
+      execute(
+        [
+          "git",
+          "-c",
+          "user.name=Eval",
+          "-c",
+          "user.email=eval@example.invalid",
+          "commit",
+          "-qam",
+          "Changed",
+        ],
+        root,
+      ).status,
+    ).toBe(0);
+    const result = grade();
+    expect(result.status).not.toBe(0);
+    expect(result.stderr).toContain("Fixture changed:");
+  });
 });
 
 test("does not score a missing or truncated report as a review", () => {

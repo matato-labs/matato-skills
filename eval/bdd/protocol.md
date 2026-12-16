@@ -38,6 +38,8 @@ npm run --silent eval:bdd -- score "$RUN/large"
 
 ## Interpret `score.json` in each case directory
 
+Leave only the original fixture files and the `.bdd-report` directory in the working tree. The grader compares the files outside `.git` and `.bdd-report` with the generated fixture, independent of Git history. Use only the returned identifier in each `outcome` field.
+
 The grader reads `.bdd-report/repository.html` without executing it. It checks that rendering the embedded model reproduces the HTML. `recall` counts distinct expected results found, regardless of verdict. `correctRecall` requires exactly one match with the right verdict. `verified` also requires the requested source and test citations. For an absent scenario the feature path is sufficient test evidence. `falseCoverage` counts non-covered results reported as covered. `gaps` isolates the missing tests. `exceptions` isolates the rare asserted limit checks. `aliases` measures one known vocabulary pair per operation, not the entire glossary.
 
 Compare `sharedOutcomes` and `sharedAliases` across sizes, then check the full large totals. High shared recall with low overall recall can indicate sampling. Inspect `issues` for each expected ID: empty `actual` means missing, multiple verdicts mean duplicates, and a correct verdict with `verified: false` means a citation mismatch. Check `unmatched` for invented outcomes or naming differences before calling a result an omission.

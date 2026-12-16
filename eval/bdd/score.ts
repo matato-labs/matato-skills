@@ -6,9 +6,10 @@ type Model = ReturnType<typeof parseReport>["models"][number];
 type Leaf = Model["scenarios"][number];
 type Term = Model["terms"][number];
 
-function cited(text: string, file: string, line: number) {
+function cited(text: string, file: string, line?: number) {
   const path = file.replaceAll(".", "\\.");
-  return new RegExp(`(?:^|[\\s/\x60(])${path}:${line}\\b`).test(text);
+  const suffix = line ? `:${line}\\b` : "(?=$|[\\s:;,)`\\]]|\\.(?=\\s|$))";
+  return new RegExp(`(?:^|[\\s\x60(])${path}${suffix}`).test(text);
 }
 
 function finding(
@@ -37,7 +38,7 @@ function inspect(
         (example
           ? cited(entry.evidence, item.feature, example) &&
             cited(entry.evidence, item.steps, assertion)
-          : entry.evidence.includes(item.feature));
+          : cited(entry.evidence, item.feature));
       return finding(code, status, matches, proof);
     },
   );
@@ -91,9 +92,8 @@ export function score(html: string, size: Size) {
     operations.flatMap((item) => item.outcomes.map((row) => row.code)),
   );
   for (const leaf of models.flatMap((model) => model.scenarios)) {
-    const tokens = new Set(leaf.outcome.match(/\bZone\d{3}[A-Za-z]+\b/g));
-    const [code] = tokens;
-    if (tokens.size !== 1 || !codes.has(code)) {
+    const code = leaf.outcome.trim();
+    if (!codes.has(code)) {
       unmatched.push(leaf.outcome);
       continue;
     }
