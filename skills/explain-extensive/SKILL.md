@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Explain Extensive
 
-Scan the full code in scope, whether it is a PR, a change, or existing code, and use the `$deep-dive` and `$why` skills as companions to fully understand it.
+Scan the full code in scope, whether it is a PR, a change, or existing code, and use the `$deep-dive` and `$why` (in Codex, `$matato-skills:deep-dive` and `$matato-skills:why`) skills as companions to fully understand it.
 
 Identify all relevant components, such as files, folders, modules, and tests, including added, updated, or deleted components when explaining a change. Build an incremental understanding that helps the user visualize the behavior, its impact, and how it fits into the codebase. Launch as many subagents as you need to get all the information needed.
 

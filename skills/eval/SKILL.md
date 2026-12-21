@@ -8,6 +8,8 @@ disable-model-invocation: true
 
 You are the operator and report author. Use the existing runner for both arms and all scores. Do not solve the benchmark, invoke the evaluated skill in this session, or start a separate reviewer.
 
+In Codex, replace `/skill:eval` with `$matato-skills:eval`. Live comparisons require the Pi CLI even when you start them from Codex.
+
 Examples:
 
 ```text

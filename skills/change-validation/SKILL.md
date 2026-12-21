@@ -12,6 +12,8 @@ If you are not running in a worktree already, create one to avoid conflicts with
 
 Run the following specialists in order. Start each specialist as a subagent with a fresh context. Give each subagent only the stable inputs and its own task. Do not give it conversations or conclusions from earlier subagents. Each subagent has its own skill with instructions. Each subagent must fix all findings. It must return concise evidence, its changes, and a summary.
 
+In Codex, use the `matato-skills:` prefix for each specialist, for example `$matato-skills:acceptance-criteria-validation`.
+
 1. Invoke `$acceptance-criteria-validation` for the supplied acceptance criteria.
 2. Invoke `$general-change-validation` for an independent validation of the change.
 3. Invoke `$mutation-testing-validation` for mutation-test evaluation.
