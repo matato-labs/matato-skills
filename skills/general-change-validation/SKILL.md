@@ -1,10 +1,10 @@
 ---
-name: general-change-review
+name: general-change-validation
 description: Perform an independent change review as an explicit specialist used by $change-gate.
 disable-model-invocation: true
 ---
 
-# General Change Review
+# General Change Validation
 
 Review the code for the following categories. You MUST change the code for any category that doesn't pass the check. This means fixing tests, fixing linting errors, refactoring, adding missing tests, adding logging, etc. Do not stop until all categories are in a good state.
 
