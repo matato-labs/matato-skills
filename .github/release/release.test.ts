@@ -94,14 +94,14 @@ test("publish a stamped marketplace archive before publishing the draft", () => 
   fixture((cwd) => {
     execFileSync("bash", [".github/release/publish.sh"], options(cwd));
     const calls = readFileSync(join(cwd, "calls"), "utf8");
-    expect(calls).toContain("release create v1.0.0 --draft");
+    expect(calls).toContain("release create v0.1.0 --draft");
     expect(calls).toContain(
-      "release upload v1.0.0 matato-skills-1.0.0.tar.gz --clobber\nrelease edit v1.0.0 --draft=false",
+      "release upload v0.1.0 matato-skills-0.1.0.tar.gz --clobber\nrelease edit v0.1.0 --draft=false",
     );
-    execFileSync("tar", ["-xzf", "matato-skills-1.0.0.tar.gz"], { cwd });
+    execFileSync("tar", ["-xzf", "matato-skills-0.1.0.tar.gz"], { cwd });
     const archive = join(cwd, "matato-skills");
     expect(readFileSync(join(archive, "plugin.json"), "utf8")).toContain(
-      '"version": "1.0.0"',
+      '"version": "0.1.0"',
     );
     for (const path of [
       ".agents/plugins/marketplace.json",

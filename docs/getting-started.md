@@ -12,7 +12,7 @@ codex plugin add matato-skills@matato
 ```
 
 For a specific release, append a tag to the repository name, for example
-`matato-labs/matato-skills@v1.0.0`. Alternatively, extract the plugin archive
+`matato-labs/matato-skills@v0.1.0`. Alternatively, extract the plugin archive
 from [GitHub Releases](https://github.com/matato-labs/matato-skills/releases)
 and use the extracted `./matato-skills` directory instead of the repository
 name. Keep that directory. Use only one marketplace source at a time.

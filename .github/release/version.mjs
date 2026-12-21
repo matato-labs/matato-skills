@@ -17,7 +17,7 @@ function stableTag(...args) {
 
 async function nextTag() {
   const latest = stableTag();
-  if (!latest) return "v1.0.0";
+  if (!latest) return "v0.1.0";
   if (latest !== stableTag("--merged", "HEAD"))
     throw new Error(`${latest} is not on this branch`);
   if (latest === stableTag("--points-at", "HEAD")) return latest;
