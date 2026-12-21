@@ -13,6 +13,68 @@ import { join, resolve } from "node:path";
 
 const root = resolve(import.meta.dirname, "../..");
 
+test("release dependencies do not bundle npm", () => {
+  const lock = readFileSync(
+    join(import.meta.dirname, "package-lock.json"),
+    "utf8",
+  );
+  const packages = Object.keys(JSON.parse(lock).packages);
+  const bundled = packages.filter((path) => path.endsWith("node_modules/npm"));
+  expect(bundled).toEqual([]);
+});
+
+type WorkflowStep = {
+  run?: string;
+  uses?: string;
+  with?: { "node-version"?: number | string };
+};
+
+function supportsReleaseNode(version: string) {
+  const match = /^(\d+)(?:\.(\d+|x)(?:\.(?:\d+|x))?)?$/.exec(version);
+  if (!match) return false;
+  const [, major, minor] = match;
+  // setup-node resolves a floating major to the latest available minor.
+  if (Number(major) !== 26) return Number(major) > 26;
+  return minor === undefined || minor === "x" || Number(minor) >= 13;
+}
+
+test.each([
+  ["25", false],
+  ["26", true],
+  ["26.x", true],
+  ["26.12", false],
+  ["26.12.0", false],
+  ["26.12.99", false],
+  ["26.13", true],
+  ["26.13.0", true],
+  ["26.14.0", true],
+  ["27", true],
+  ["27.0.0", true],
+] as const)("release Node selector %s", (version, supported) => {
+  expect(supportsReleaseNode(version)).toBe(supported);
+});
+
+test.each([
+  ["ci", "pi"],
+  ["release", "release"],
+])("%s selects a supported Node version for release", (workflow, job) => {
+  const file = join(root, ".github/workflows", `${workflow}.yml`);
+  const { jobs } = Bun.YAML.parse(readFileSync(file, "utf8")) as {
+    jobs: Record<string, { steps: Array<WorkflowStep> }>;
+  };
+  const { steps } = jobs[job];
+  const install = steps.findIndex((step) =>
+    step.run?.startsWith("npm ci --prefix .github/release"),
+  );
+  expect(install).toBeGreaterThan(0);
+  const setup = steps
+    .slice(0, install)
+    .filter((step) => step.uses?.startsWith("actions/setup-node@"))
+    .at(-1);
+  const version = String(setup?.with?.["node-version"]);
+  expect(supportsReleaseNode(version)).toBe(true);
+});
+
 function fixture(run: (cwd: string) => void) {
   const cwd = mkdtempSync(join(tmpdir(), "plugin"));
   try {
