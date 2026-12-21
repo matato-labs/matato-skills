@@ -34,7 +34,7 @@ Pi version: `1.6.0`. Ponytail revision: `96608e078b2d5ea607c5c3b8b5a54d1c1fba684
 
 | Case | Project | Pinned revision | Task |
 | --- | --- | --- | --- |
-| `tsCoding` | Matato Pi Mobile | `ae5175ce140b10d5392552a69f1f2d6eed06a581` | Accept HTTPS shorthand in Connect without relaxing stored or WebView URL checks. |
+| `tsCoding` | Matato Mobile | `ae5175ce140b10d5392552a69f1f2d6eed06a581` | Accept HTTPS shorthand in Connect without relaxing stored or WebView URL checks. |
 | `rsCoding` | Matato Testing | `a252a51744b15ee415b7f901032a216850ed1352` | Add a read-only `show-report` CLI command using the existing report contract. |
 | `rsReview` | Matato Testing | `a252a51744b15ee415b7f901032a216850ed1352` | Review a synthetic Markdown scenario-heading patch against the documented preflight contract. |
 | `exReview` | Beer Game | `141c8d40764677e3df348183491fdebe3f5ff3e4` | Review a synthetic session-store patch that suppresses duplicate updates. |
@@ -135,7 +135,7 @@ The latest revision adds a second evidence pass over the top findings: verify th
 | Case | Project | Pinned revision | Task |
 | --- | --- | --- | --- |
 | `evidenceDataAudit` | VU | `622c72917ebcf5bec501653cd037d4f4878df29b` | Audit Python ZIP-to-manifest conversion and trace affected data into downstream TypeScript. |
-| `evidenceAppAudit` | Matato Pi | `72c3394f2a09886f82ca70b86eab0c713010873e` | Audit edits to recurring automations from save through scheduled execution. |
+| `evidenceAppAudit` | Matato | `72c3394f2a09886f82ca70b86eab0c713010873e` | Audit edits to recurring automations from save through scheduled execution. |
 
 | Evidence revision case | Matato / 10 | Ponytail / 10 | Blind triage |
 | --- | ---: | ---: | --- |
