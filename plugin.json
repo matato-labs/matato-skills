@@ -1,0 +1,5 @@
+{
+  "name": "matato-skills",
+  "description": "Matato skills for code review, validation, testing, and research.",
+  "skills": "./skills/"
+}
