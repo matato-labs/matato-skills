@@ -12,3 +12,10 @@ Review the complete work. Depending on the user's input, it can consist of stage
 2) Review code that it makes sense to share.
 3) Remove dead code, identify shortcuts in the change, and implement them properly.
 4) Remove leftovers from previous versions.
+5) Remove unnecessary intermediate variables, transformations,
+   wrappers and abstractions. Prefer existing language primitives
+   and direct expressions when they remain readable.
+
+6) Review your own simplifications. Remove any complexity you
+   introduced and repeat until no further meaningful
+   simplifications remain.
